@@ -1,7 +1,10 @@
 ---
 title: Benvenuti su Beto’s Guide to Everything
-description: Il primo articolo di prova. Cancellalo o modificalo quando vuoi.
+description: Il primo articolo di prova. Cancellalo o modificalo quando vuoi. si modifico
 date: 2026-12-06
+immagine: ''
+immagine_alt: ''
+bozza: false
 ---
 
 Questo è un articolo di esempio. Il testo si scrive in **Markdown**: un modo semplice per formattare con pochi simboli.
