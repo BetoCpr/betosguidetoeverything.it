@@ -47,19 +47,21 @@ Le immagini vanno in `src/assets/articoli/` (meglio JPG o WebP sotto i 300 KB).
 In `src/_data/annunci.json` ogni annuncio ha immagine, testo alternativo e link.
 Con `"attivo": true` compare nella colonna laterale (su telefono, in fondo alla pagina).
 
-## Pubblicazione su Cloudflare Pages
+## Pubblicazione su Cloudflare
 
-Da configurare una volta sola, nel pannello Cloudflare:
-**Workers & Pages → Create → Pages → Connect to Git**, scegli questo repository e imposta:
+Il file `wrangler.jsonc` dice a Cloudflare di pubblicare la cartella `_site`.
+Configurazione (una volta sola): **Workers & Pages → Create → Import a repository**,
+scegli questo repository e imposta:
 
 | Impostazione | Valore |
 |---|---|
-| Production branch | `main` |
+| Project name | `betosguidetoeverything-it` (uguale a `name` in `wrangler.jsonc`) |
 | Build command | `npm run build` |
-| Build output directory | `_site` |
-| Variabile d’ambiente | `NODE_VERSION` = `22` |
+| Deploy command | `npx wrangler deploy` |
 
-Poi in **Custom domains** aggiungi `betosguidetoeverything.it`.
+La versione di Node è indicata in `.nvmrc`. A ogni modifica su `main` il sito si ripubblica da solo.
+
+Poi, nelle impostazioni del progetto, **Domains & Routes → Add → Custom domain** con `betosguidetoeverything.it`.
 Prima di spostare i DNS su Cloudflare, ricrea lì i record della posta di OVH (MX, SPF, eventuali TXT/CNAME):
 altrimenti l’email smette di funzionare.
 

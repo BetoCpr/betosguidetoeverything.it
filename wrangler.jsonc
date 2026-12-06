@@ -1,0 +1,10 @@
+{
+  // Pubblicazione su Cloudflare: il sito generato da Eleventy (cartella _site)
+  // viene servito come file statici.
+  "name": "betosguidetoeverything-it",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    "not_found_handling": "404-page"
+  }
+}
