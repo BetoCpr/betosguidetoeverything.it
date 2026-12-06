@@ -4,6 +4,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/fumble");
   eleventyConfig.addPassthroughCopy("src/_headers");
   eleventyConfig.addPassthroughCopy("src/manifest.webmanifest");
+  eleventyConfig.addPassthroughCopy("src/favicon.ico");
   // Fu.mble è già un sito completo: non va elaborato come template
   eleventyConfig.ignores.add("src/fumble/**");
 
