@@ -5,6 +5,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/_headers");
   eleventyConfig.addPassthroughCopy("src/manifest.webmanifest");
   eleventyConfig.addPassthroughCopy("src/favicon.ico");
+  // Pannello per scrivere gli articoli (Sveltia CMS)
+  eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.ignores.add("src/admin/**");
   // Fu.mble è già un sito completo: non va elaborato come template
   eleventyConfig.ignores.add("src/fumble/**");
 

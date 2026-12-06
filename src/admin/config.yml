@@ -1,0 +1,54 @@
+backend:
+  name: github
+  repo: BetoCpr/betosguidetoeverything.it
+  branch: main
+  commit_messages:
+    create: "Nuovo articolo: {{slug}}"
+    update: "Modifica: {{slug}}"
+    delete: "Eliminato: {{slug}}"
+    uploadMedia: "Immagine: {{path}}"
+    deleteMedia: "Immagine eliminata: {{path}}"
+
+site_url: https://betosguidetoeverything.it
+media_folder: src/assets/articoli
+public_folder: /assets/articoli
+
+collections:
+  - name: articoli
+    label: Articoli
+    label_singular: Articolo
+    folder: src/articoli
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{date}} · {{title}}"
+    preview_path: "articoli/{{slug}}/"
+    fields:
+      - { name: title, label: Titolo, widget: string }
+      - { name: description, label: Riassunto, widget: text, hint: "Una frase: compare nell’elenco e nelle anteprime dei link" }
+      - { name: date, label: Data, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { name: immagine, label: Immagine di copertina, widget: image, required: false }
+      - { name: immagine_alt, label: Descrizione dell’immagine, widget: string, required: false }
+      - { name: bozza, label: Bozza (non pubblicare ancora), widget: boolean, default: false, required: false }
+      - { name: body, label: Testo, widget: markdown }
+
+  - name: impostazioni
+    label: Annunci
+    files:
+      - name: annunci
+        label: Annunci pubblicitari
+        file: src/_data/annunci.json
+        format: json
+        fields:
+          - name: annunci
+            label: Annunci
+            widget: list
+            root: true
+            fields:
+              - { name: attivo, label: Visibile sul sito, widget: boolean, default: true }
+              - { name: immagine, label: Immagine, widget: image }
+              - { name: testo_alternativo, label: Descrizione dell’immagine, widget: string }
+              - { name: link, label: Link, widget: string }
+              - { name: posizione, label: Posizione, widget: hidden, default: laterale }
