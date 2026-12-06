@@ -1,7 +1,7 @@
 <ul class="app">
 {%- for w in webapp %}
   <li>
-    <a href="{{ w.url }}">
+    <a href="{{ w.url }}" target="_blank" rel="noopener">
       <img src="{{ w.icona }}" alt="" width="64" height="64" loading="lazy">
       <span><strong>{{ w.nome }}</strong> <small>{{ w.lingue }}</small><br>{{ w.descrizione }}</span>
     </a>
