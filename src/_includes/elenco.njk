@@ -1,0 +1,13 @@
+<ul class="elenco">
+{%- for a in lista %}
+  <li>
+    <a href="{{ a.url }}">
+      <span class="data"><time datetime="{{ a.date | dataIso }}">{{ a.date | dataIt }}</time></span>
+      <span class="titolo">{{ a.data.title }}</span>
+      {%- if a.data.description %}<span class="sommario">{{ a.data.description }}</span>{% endif %}
+    </a>
+  </li>
+{%- else %}
+  <li class="vuoto">Ancora nessun articolo.</li>
+{%- endfor %}
+</ul>

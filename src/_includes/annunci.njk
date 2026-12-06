@@ -1,0 +1,11 @@
+{%- set attivi = [] %}
+{%- for a in annunci %}{% if a.attivo %}{% set attivi = (attivi.push(a), attivi) %}{% endif %}{% endfor %}
+{%- if attivi.length %}
+<aside class="annunci" aria-label="Annunci">
+  {%- for a in attivi %}
+  <a class="annuncio" href="{{ a.link }}" rel="sponsored noopener" target="_blank">
+    <img src="{{ a.immagine }}" alt="{{ a.testo_alternativo }}" loading="lazy">
+  </a>
+  {%- endfor %}
+</aside>
+{%- endif %}

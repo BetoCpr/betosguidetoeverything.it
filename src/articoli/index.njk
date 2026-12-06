@@ -1,0 +1,9 @@
+---
+layout: base.njk
+title: Articoli
+permalink: /articoli/
+eleventyExcludeFromCollections: true
+---
+<h1>Articoli</h1>
+{%- set lista = collections.articoli %}
+{% include "elenco.njk" %}

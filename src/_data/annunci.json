@@ -1,0 +1,9 @@
+[
+  {
+    "attivo": false,
+    "immagine": "/assets/annunci/esempio.jpg",
+    "testo_alternativo": "Descrizione dell'annuncio",
+    "link": "https://esempio.it",
+    "posizione": "laterale"
+  }
+]

@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+<section class="intro">
+  <h1>{{ sito.nome }}</h1>
+  <p>{{ sito.descrizione }}</p>
+</section>
+
+<section>
+  <h2>Ultimi articoli</h2>
+  {%- set lista = collections.articoli | primi(5) %}
+  {%- include "elenco.njk" %}
+  <p><a href="/articoli/">Tutti gli articoli →</a></p>
+</section>
+
+<section>
+  <h2>Web app</h2>
+  {%- include "app.njk" %}
+</section>

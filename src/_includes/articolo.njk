@@ -1,0 +1,15 @@
+---
+layout: base.njk
+---
+<article class="articolo">
+  <header>
+    <p class="data"><time datetime="{{ page.date | dataIso }}">{{ page.date | dataIt }}</time></p>
+    <h1>{{ title }}</h1>
+    {%- if description %}<p class="sommario">{{ description }}</p>{% endif %}
+  </header>
+  {%- if immagine %}<img class="copertina" src="{{ immagine }}" alt="{{ immagine_alt or '' }}">{% endif %}
+  <div class="testo">
+{{ content | safe }}
+  </div>
+</article>
+<p class="indietro"><a href="/articoli/">← Tutti gli articoli</a></p>
