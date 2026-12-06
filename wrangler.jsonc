@@ -3,6 +3,14 @@
   // viene servito come file statici.
   "name": "betosguidetoeverything-it",
   "compatibility_date": "2026-12-01",
+  // Il sito risponde solo su betosguidetoeverything.it e www (configurati in Cloudflare):
+  // l'indirizzo provvisorio .workers.dev e le anteprime sono spenti.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "betosguidetoeverything.it", "custom_domain": true },
+    { "pattern": "www.betosguidetoeverything.it", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./_site",
     "not_found_handling": "404-page"
