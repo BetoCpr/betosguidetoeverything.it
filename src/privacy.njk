@@ -7,24 +7,38 @@ eleventyExcludeFromCollections: true
 <h1 class="pagina-titolo">Informativa sulla privacy</h1>
 <div class="testo">
 
-<p><em>Testo di base da verificare: non sostituisce una consulenza legale.</em></p>
+<p>Informativa sul trattamento dei dati personali ai sensi dell’art. 13 del Regolamento UE 2016/679 (GDPR).<br>
+<em>Ultimo aggiornamento: 7 dicembre 2026.</em></p>
 
-<h2>Titolare del trattamento</h2>
-<p>{{ contatti.nome }}{% if contatti.indirizzo %}, {{ contatti.indirizzo }}{% endif %} — email: <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>.</p>
+<h2>1. Titolare del trattamento</h2>
+<p>Il titolare del trattamento è {{ contatti.nome }}{% if contatti.indirizzo %}, {{ contatti.indirizzo }}{% endif %}. Puoi scrivere a <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>{% if contatti.telefono %} o chiamare il {{ contatti.telefono }}{% endif %}.</p>
 
-<h2>Quali dati raccogliamo</h2>
-<p>Il sito non usa cookie di profilazione né strumenti di tracciamento pubblicitario. Raccoglie dati personali solo quando li invii tu tramite il modulo di contatto: nome, indirizzo email e testo del messaggio.</p>
+<h2>2. Quali dati trattiamo e perché</h2>
+<p>Il sito raccoglie dati personali solo quando li invii tu con il <a href="/contatti/">modulo di contatto</a>: nome, indirizzo email e testo del messaggio. Questi dati servono soltanto a leggere il tuo messaggio e a risponderti. Non vengono usati per newsletter, pubblicità o profilazione.</p>
+<p>Compilare il modulo è facoltativo, ma senza nome, email e messaggio non è possibile risponderti.</p>
 
-<h2>Perché e per quanto tempo</h2>
-<p>I dati del modulo servono solo a rispondere al tuo messaggio. Sono conservati per il tempo necessario a gestire la richiesta e non vengono ceduti a terzi per finalità commerciali.</p>
+<h2>3. Base giuridica</h2>
+<p>Trattiamo i dati del modulo perché ce li hai inviati tu chiedendo una risposta: la base giuridica è il legittimo interesse del titolare a dare riscontro alle richieste che riceve (art. 6, par. 1, lett. f del GDPR). Se il tuo messaggio riguarda una collaborazione che vuoi avviare, la base è anche l’esecuzione di misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b).</p>
 
-<h2>Fornitori che trattano i dati</h2>
+<h2>4. Come e per quanto tempo conserviamo i dati</h2>
+<p>I dati sono trattati con strumenti informatici e protetti con misure adeguate contro perdita, accessi non autorizzati o usi illeciti.</p>
+<p>I messaggi ricevuti dal modulo sono conservati per un massimo di <strong>12 mesi</strong> dall’ultimo scambio, poi vengono cancellati. Possono essere conservati più a lungo solo se lo richiede la legge o per difendere un diritto in caso di contestazione.</p>
+
+<h2>5. Chi riceve i dati e trasferimenti fuori dall’UE</h2>
+<p>I dati non vengono venduti né diffusi. Per far funzionare il sito e il modulo ci appoggiamo a questi fornitori, che trattano i dati per nostro conto:</p>
 <ul>
-<li><strong>Cloudflare</strong>, che ospita il sito e gestisce il traffico (registri tecnici delle connessioni).</li>
-<li><strong>Web3Forms</strong>, che recapita via email i messaggi inviati con il modulo di contatto.</li>
+<li><strong>Cloudflare, Inc.</strong>: ospita il sito e gestisce il traffico; registra dati tecnici delle connessioni (per esempio l’indirizzo IP) per sicurezza e funzionamento.</li>
+<li><strong>Web3Forms</strong>: riceve i dati del modulo di contatto e li inoltra via email.</li>
+<li><strong>Google (Gmail)</strong>: il servizio di posta su cui arrivano e vengono conservati i messaggi.</li>
 </ul>
+<p>Questi fornitori possono trattare i dati anche fuori dall’Unione europea, in particolare negli Stati Uniti. In questi casi il trasferimento avviene con le garanzie previste dal GDPR (artt. 44 e seguenti), come le decisioni di adeguatezza della Commissione europea o le clausole contrattuali standard.</p>
 
-<h2>I tuoi diritti</h2>
-<p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli o cancellarli scrivendo a <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali.</p>
+<h2>6. Cookie e dati salvati nel browser</h2>
+<p>Il sito non usa cookie di profilazione, strumenti di statistica o pubblicità. I caratteri tipografici sono ospitati sul sito stesso, senza servizi esterni.</p>
+<p>La web app <a href="/fumble/">Fu.MBLE</a> salva nel tuo browser solo la lingua scelta (localStorage) e una copia dei propri file per funzionare anche offline. Sono dati tecnici che restano sul tuo dispositivo, non vengono inviati a noi, e puoi cancellarli in qualsiasi momento dalle impostazioni del browser.</p>
+
+<h2>7. I tuoi diritti</h2>
+<p>In qualsiasi momento puoi esercitare i diritti previsti dagli articoli 15–22 del GDPR: chiedere l’accesso ai tuoi dati, la rettifica o la cancellazione, la limitazione del trattamento, opporti al trattamento e richiedere la portabilità dei dati. Basta scrivere a <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>.</p>
+<p>Se ritieni che il trattamento violi il GDPR, puoi proporre reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
 
 </div>
