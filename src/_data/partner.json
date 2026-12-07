@@ -1,6 +1,14 @@
 {
   "partner": [
-    { "nome": "Odin Ludopub", "logo": "/assets/partner/odin.webp", "link": "" },
-    { "nome": "Nido Retold", "logo": "/assets/partner/nido-retold.webp", "link": "" }
+    {
+      "nome": "Odin Ludopub",
+      "logo": "/assets/partner/odin.webp",
+      "link": "https://www.odinludopub.it"
+    },
+    {
+      "nome": "Nido Retold",
+      "logo": "/assets/partner/nido-retold.webp",
+      "link": "https://chat.whatsapp.com/InKUkcN21LoGc5I1YbpeC8"
+    }
   ]
 }

@@ -1,10 +1,22 @@
 {
   "categorie": [
-    { "nome": "Setting" },
-    { "nome": "Avventure" },
-    { "nome": "Risorse & Homebrew" },
-    { "nome": "News & Update" },
-    { "nome": "D&D Beyond Drops" },
-    { "nome": "Unearthed Arcana" }
+    {
+      "nome": "Settings"
+    },
+    {
+      "nome": "Avventure"
+    },
+    {
+      "nome": "Risorse & Homebrew"
+    },
+    {
+      "nome": "News & Update"
+    },
+    {
+      "nome": "D&D Beyond Drops"
+    },
+    {
+      "nome": "Unearthed Arcana"
+    }
   ]
 }

@@ -14,7 +14,7 @@
     <h2 class="titoletto">Categorie</h2>
     <ul>
       {%- for c in elenco_categorie.categorie %}
-      <li><a href="/categorie/{{ c.nome | slugCat }}/">&gt; {{ c.nome }}</a></li>
+      <li><a href="/categorie/{{ c.nome | slugCat }}/">&gt; {{ c.nome }} <span class="conteggio">({{ (collections.articoli | perCategoria(c.nome)).length }})</span></a></li>
       {%- endfor %}
     </ul>
   </section>
