@@ -5,7 +5,7 @@ date: 2026-12-07
 categorie:
   - News & Update
 evidenza: true
-immagine: ''
+immagine: /assets/articoli/icon-512.png
 immagine_alt: ''
 bozza: false
 allegati: []
