@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f2f2">
+<meta name="description" content="Fu.mble: carte Fumble casuali compatibili con la 5.5e (Edizione 2024) / Random Fumble cards compatible with 5.5e (2024 Edition)">
+<title>Fu.mble</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fu.MBLE">
+<meta property="og:title" content="Fu.MBLE">
+<meta property="og:description" content="Fu.mble: carte Fumble casuali compatibili con la 5.5e (Edizione 2024) / Random Fumble cards compatible with 5.5e (2024 Edition)">
+<meta property="og:url" content="https://betosguidetoeverything.it/fumble/">
+<meta property="og:image" content="https://betosguidetoeverything.it/fumble/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fu.MBLE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fu.MBLE">
+<meta name="twitter:description" content="Fu.mble: carte Fumble casuali compatibili con la 5.5e (Edizione 2024) / Random Fumble cards compatible with 5.5e (2024 Edition)">
+<meta name="twitter:image" content="https://betosguidetoeverything.it/fumble/og.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="__FAVICON__">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fu.MBLE">
+<style>
+__FONTS__
+:root{--bg:#f2f2f2;--ink:#1d1830;--muted:#5b5578;--accent:#025868;--purple:#613dc1;--on-accent:#fff;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+main{max-width:30rem;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(1.5rem + env(safe-area-inset-top,0px)) calc(1rem + env(safe-area-inset-right,0px)) calc(1.25rem + env(safe-area-inset-bottom,0px)) calc(1rem + env(safe-area-inset-left,0px))}
+h1.logo{margin:.25rem auto 0;width:86%;line-height:0}
+h1.logo img{width:100%;height:auto;display:block}
+.tag{margin:.55rem auto 0;width:86%;line-height:0}
+.tag svg{display:block;width:100%;height:auto}
+.tag[hidden]{display:none}
+.cat:focus-visible,.flag:focus-visible,.pp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.actions{width:min(100%,28rem);margin:1.2rem auto 0;padding:.5rem 0 0;position:sticky;bottom:calc(.5rem + env(safe-area-inset-bottom,0px));z-index:2;background:var(--bg)}
+.head{margin:0 0 .45rem;text-align:center;font:500 clamp(.95rem,4.4vw,1.15rem)/1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
+.dm{display:flex;gap:.4rem;margin:0 0 .5rem}
+.dm[hidden]{display:none}
+.dmx{flex:0 0 auto;padding:0 .8rem;min-height:2.6rem;border:0;border-radius:.7rem;background:var(--ink);color:#fff;font:500 .95rem/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em;cursor:pointer}
+.roll{flex:1;min-width:0;min-height:2.6rem;padding:0 .8rem;border:2px solid var(--ink);border-radius:.7rem;background:#fff;color:var(--ink);font:600 1.25rem/1 Oswald,"Arial Narrow",sans-serif;text-align:center;letter-spacing:.06em}
+.roll::placeholder{color:#9a96a6;font-weight:500;letter-spacing:.02em}
+.roll[aria-invalid="true"]{border-color:#b3261e}
+.head.err{color:#b3261e}
+.dmx:focus-visible,.roll:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.dm-on .cc{display:none}
+body.dm-on .cat{min-height:3rem}
+.rng{margin:0 0 .6em;font:400 .75em/1 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.06em;color:#767282}
+.beto{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.cat{min-height:3.5rem;padding:.5rem .1rem .45rem;border:0;border-radius:.7rem;color:#fff;font:500 clamp(.78rem,3.7vw,1rem)/1.1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;box-shadow:0 .3rem .9rem rgba(0,0,0,.16)}
+.cn{display:block}
+body.dm-on #card{max-width:max(15rem,min(22rem,calc((100vh - 25.4rem)/1.5098)));max-width:max(15rem,min(22rem,calc((100svh - 25.4rem)/1.5098)))}
+.cc{display:block;margin-top:.25rem;font:400 .7rem/1 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.03em;opacity:.92;text-transform:none}
+.cat[data-k="melee"]{background:#7a3550}
+.cat[data-k="ranged"]{background:#b05a05}
+.cat[data-k="magic"]{background:#2b7388}
+.cat[data-k="natural"]{background:#2f7d4f}
+.cat[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+#card{width:100%;max-width:max(15rem,min(22rem,calc((100vh - 23.2rem)/1.5098)));max-width:max(15rem,min(22rem,calc((100svh - 23.2rem)/1.5098)));aspect-ratio:1632/2464;margin:2rem auto 0;overflow:hidden;padding:6% 5%;display:flex;flex-direction:column;border-radius:3.09%/2.05%;box-shadow:0 .5rem 1.4rem rgba(40,25,90,.22);background:linear-gradient(rgba(250,248,242,.72),rgba(250,248,242,.72)),url("__PATTERN__") center/cover,#faf8f2}
+#card.is-back{display:block;padding:0;background:none}
+#card.is-back img{display:block;width:100%;height:auto;aspect-ratio:1632/2464}
+.row{display:flex;flex:1 1 auto;min-height:0}
+.body{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;display:flex;padding:.6em .7em;background:#fff;text-align:center;color:var(--ink)}
+.txt{margin:auto 0;width:100%}
+.tab{width:2rem;display:flex;align-items:center;justify-content:center}
+.row[data-k="melee"] .tab{background:#e0cdd0;color:#5a2f44}
+.row[data-k="ranged"] .tab{background:#f8e5d0;color:#e0923d}
+.row[data-k="magic"] .tab{background:#d3dfe7;color:#2f7f93}
+.row[data-k="natural"] .tab{background:#d9e8db;color:#4aa36b}
+.tabl{writing-mode:vertical-rl;font:600 clamp(1.1rem,5vw,1.35rem)/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em}
+.q{margin:0 0 .5em;font:italic 700 1.2em/1.25 Lora,Georgia,serif;overflow-wrap:anywhere}
+.e{margin:0;font:400 1em/1.45 Lora,Georgia,serif;overflow-wrap:anywhere}
+#card.flip-out{animation:flipOut .2s cubic-bezier(.5,0,.9,.6) forwards}
+#card.flip-in{animation:flipIn .38s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes flipOut{from{transform:perspective(1200px) rotateY(0) scale(1)}to{transform:perspective(1200px) rotateY(90deg) scale(1.05)}}
+@keyframes flipIn{from{transform:perspective(1200px) rotateY(-90deg) scale(1.05)}to{transform:perspective(1200px) rotateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){#card.flip-out,#card.flip-in{animation:none}}
+footer{margin-top:auto;padding-top:2rem;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.4rem}
+.home{margin:1.4rem auto 0;text-align:center;font:500 .9rem/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+.home a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;padding:.4rem .2rem;display:inline-block}
+.legal{margin:1.1rem auto 0;max-width:26rem;text-align:center;font:400 .72rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:#767282}
+.legal a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+.flags{display:flex;gap:.6rem}
+.flag{padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:.3rem}
+.flag svg{width:2.1rem;aspect-ratio:3/2;height:auto;border-radius:.3rem;display:block;overflow:hidden}
+.flag[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:3px}
+.beto{width:4.2rem;height:auto;display:block}
+.pp{justify-self:end;display:flex;align-items:center;gap:.4rem;padding:.5rem .75rem;border-radius:2rem;background:#ddd;color:#111;text-decoration:none;font:500 clamp(.6rem,2.9vw,.8rem)/1.05 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;white-space:nowrap}
+.pp img{width:.95rem;height:auto;display:block}
+.pp span{display:block}
+@media (max-width:359px){footer{grid-template-columns:auto minmax(0,1fr);row-gap:1rem}.beto{grid-column:1/-1;grid-row:2;justify-self:center}.pp{grid-column:2;grid-row:1}}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="logo"><img id="logo" src="__LOGOINIT__" alt="Fu.mble"></h1>
+  <div class="tag" id="tag" hidden></div>
+  <section id="play">
+    <article id="card" class="is-back" aria-live="polite"></article>
+    <div class="actions"><div class="dm" id="dm" hidden><button type="button" class="dmx" id="dmx">DM MODE ✕</button><input class="roll" id="roll" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="done" placeholder="d100"></div><p class="head" id="head" aria-live="polite"></p><div class="cats" role="group" aria-labelledby="head"><button type="button" class="cat" data-k="melee" aria-pressed="false"></button><button type="button" class="cat" data-k="ranged" aria-pressed="false"></button><button type="button" class="cat" data-k="magic" aria-pressed="false"></button><button type="button" class="cat" data-k="natural" aria-pressed="false"></button></div></div>
+  </section>
+  <footer>
+    <div class="flags" role="group" aria-label="Lingua / Language">
+      <button class="flag" type="button" data-l="it" aria-label="Italiano" aria-pressed="true">__ITFLAG__</button>
+      <button class="flag" type="button" data-l="en" aria-label="English" aria-pressed="false">__UKFLAG__</button>
+    </div>
+    <img class="beto" src="__BETO__" alt="Beto’s Guide to Everything">
+    <a class="pp" id="pp" href="__PAYPAL__" target="_blank" rel="noopener noreferrer"><img src="__PP__" alt=""><div id="ppt"></div></a>
+  </footer>
+  <p class="home"><a id="home" href="https://betosguidetoeverything.it/"></a></p>
+  <p class="legal" id="legal"></p>
+</main>
+<script>
+(function(){
+"use strict";
+var CATS=["melee","ranged","magic","natural"];
+var DATA=__DATA__;
+var BACK="__BACK__";
+var LOGO={it:"__LOGO__",en:"__LOGOCROP__"};
+var UI={
+  it:{tag:"Perché “manchi il bersaglio” era troppo gentile",logoAlt:"Fu.mble — Perché “manchi il bersaglio” era troppo gentile",head:"Pesca un fumble:",home:"← Torna su betosguidetoeverything.it",dmHead:"Tira il d100, poi la categoria:",dmErr:"Numero non valido (1–100)",dmLabel:"Risultato del d100",dmExit:"Esci dalla modalità DM",legal:'Fu.mble è un contenuto amatoriale non ufficiale, non approvato né sponsorizzato da Wizards of the Coast. Compatibile con la 5.5e (edizione 2024).<br>Quest’opera include materiale tratto dal <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer">System Reference Document 5.2.1</a> (“SRD 5.2.1”) di Wizards of the Coast LLC. L’SRD 5.2.1 è concesso in licenza <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International</a>.',back:"Retro di una carta Fu.mble",
+      cat:{melee:"Mischia",ranged:"Distanza",magic:"Magia",natural:"Naturale"},coffee:["Ti va di offrirmi","un caffè?"],ql:"«",qr:"»"},
+  en:{tag:"Because ‘you miss the target’ was too gentle",logoAlt:"Fu.mble",head:"Draw a fumble:",home:"← Back to betosguidetoeverything.it",dmHead:"Roll d100, then pick a category:",dmErr:"Invalid number (1–100)",dmLabel:"d100 result",dmExit:"Exit DM mode",legal:'Fu.mble is unofficial fan content, not approved or sponsored by Wizards of the Coast. Compatible with 5.5e (2024 Edition).<br>This work includes material from the <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer">System Reference Document 5.2.1</a> (“SRD 5.2.1”) by Wizards of the Coast LLC. The SRD 5.2.1 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International License</a>.',back:"Back of a Fu.mble card",
+      cat:{melee:"Melee",ranged:"Ranged",magic:"Magic",natural:"Natural"},coffee:["Wanna buy me","a coffee?"],ql:"“",qr:"”"}
+};
+var KEY="fumble-lang";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function initialLang(){
+  try{var s=localStorage.getItem(KEY);if(s==="it"||s==="en")return s;}catch(e){}
+  var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"it").toLowerCase();
+  return n.indexOf("it")===0?"it":"en";
+}
+var lang=initialLang();
+var PPURL=document.getElementById("pp").getAttribute("href");
+var cur=null,last={},decks={};
+
+function newDeck(k){
+  var n=DATA.it[k].length,a=[],i,j,t;
+  for(i=0;i<n;i++)a.push(i);
+  for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
+  if(n>1&&a[0]===last[k]){t=a[0];a[0]=a[1];a[1]=t;}
+  return {order:a,pos:0};
+}
+function pick(k){
+  var d=decks[k];
+  if(!d||d.pos>=d.order.length)d=decks[k]=newDeck(k);
+  return d.order[d.pos++];
+}
+function left(k){
+  var d=decks[k],n=DATA.it[k].length;
+  return d?d.order.length-d.pos:n;
+}
+function updateCounts(){
+  var cs=document.querySelectorAll(".cat");
+  for(var i=0;i<cs.length;i++){
+    var k=cs[i].getAttribute("data-k");
+    cs[i].querySelector(".cc").textContent=left(k)+"/"+DATA.it[k].length;
+  }
+}
+function faceHTML(){
+  var u=UI[lang],k=cur.k,c=DATA[lang][k][cur.i];
+  return '<div class="row" data-k="'+k+'"><div class="body"><div class="txt">'+
+    (cur.dm?'<p class="rng">d100 · '+(cur.i*2+1)+'–'+(cur.i*2+2)+'</p>':'')+
+    '<p class="q">'+u.ql+esc(c[0])+u.qr+'</p><p class="e">'+esc(c[1])+'</p></div></div>'+
+    '<div class="tab"><div class="tabl" aria-hidden="true">'+esc(u.cat[k].toUpperCase())+'</div></div></div>';
+}
+function fit(){
+  var card=$("card"),b=card.querySelector(".body");
+  if(!b)return;
+  var size=Math.max(12,card.clientWidth*.052);
+  b.style.fontSize=size+"px";
+  while(b.scrollHeight>b.clientHeight+1&&size>10){size-=.5;b.style.fontSize=size+"px";}
+}
+function showBack(){
+  var card=$("card");
+  card.classList.add("is-back");
+  card.innerHTML='<img src="'+BACK+'" alt="'+esc(UI[lang].back)+'" width="1632" height="2464">';
+}
+function renderFace(){
+  var card=$("card");
+  card.classList.remove("is-back");
+  card.innerHTML=faceHTML();
+  fit();
+}
+function markPressed(){
+  var bs=document.querySelectorAll(".cat");
+  for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",cur&&bs[i].getAttribute("data-k")===cur.k?"true":"false");
+}
+var busy=false;
+function reduced(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+function flipTo(swap){
+  if(busy)return;
+  if(reduced()){swap(false);return;}
+  var card=$("card");
+  busy=true;
+  card.classList.add("flip-out");
+  setTimeout(function(){
+    card.classList.remove("flip-out");
+    swap(true);
+    card.classList.add("flip-in");
+    setTimeout(function(){card.classList.remove("flip-in");busy=false;},400);
+  },200);
+}
+function applyLang(){
+  var u=UI[lang];
+  document.documentElement.lang=lang;
+  var logo=$("logo");logo.src=LOGO[lang];logo.alt=u.logoAlt;
+  var tag=$("tag");
+  if(lang==="it"){tag.hidden=true;tag.innerHTML="";}
+  else{tag.hidden=false;tag.innerHTML='<svg viewBox="0 0 725.59 38" role="img" aria-label="'+esc(u.tag)+'"><text x="0" y="29.3" font-family="Oswald,Arial Narrow,sans-serif" font-weight="600" font-size="32" fill="#613dc1" aria-hidden="true">'+esc(u.tag.toUpperCase())+'</text></svg>';}
+  setHead(false);
+  $("roll").setAttribute("aria-label",u.dmLabel);
+  $("dmx").setAttribute("aria-label",u.dmExit);
+  var cs=document.querySelectorAll(".cat");
+  for(var j=0;j<cs.length;j++)cs[j].innerHTML='<span class="cn">'+esc(u.cat[cs[j].getAttribute("data-k")])+'</span><span class="cc"></span>';
+  updateCounts();
+  $("pp").setAttribute("href",lang==="en"?PPURL.replace("locale.x=it_IT","locale.x=en_US"):PPURL);
+  $("home").textContent=u.home;
+  $("legal").innerHTML=u.legal;
+  $("ppt").innerHTML="<span>"+esc(u.coffee[0])+"</span><span>"+esc(u.coffee[1])+"</span>";
+  var flags=document.querySelectorAll(".flag");
+  for(var i=0;i<flags.length;i++)flags[i].setAttribute("aria-pressed",flags[i].getAttribute("data-l")===lang?"true":"false");
+  if(cur)renderFace();else showBack();
+  markPressed();
+}
+
+document.querySelector(".cats").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".cat"):null;
+  if(!b||busy)return;
+  var k=b.getAttribute("data-k");
+  if(dm){
+    var n=parseRoll($("roll").value);
+    if(n===null){setHead(true);$("roll").focus();return;}
+    $("roll").blur();
+    var di=Math.ceil(n/2)-1;
+    flipTo(function(){
+      cur={k:k,i:di,dm:true};
+      renderFace();
+      markPressed();
+    });
+    return;
+  }
+  var i=pick(k);
+  last[k]=i;
+  flipTo(function(){
+    cur={k:k,i:i};
+    renderFace();
+    markPressed();
+    updateCounts();
+  });
+});
+window.addEventListener("resize",fit);
+var dm=false,taps=0,lastTap=0;
+function setHead(err){
+  var h=$("head"),u=UI[lang];
+  h.textContent=err?u.dmErr:(dm?u.dmHead:u.head);
+  h.classList.toggle("err",!!err);
+  $("roll").setAttribute("aria-invalid",err?"true":"false");
+}
+function parseRoll(v){
+  v=String(v).replace(/\s+/g,"");
+  if(!/^(\d{1,2}|100)$/.test(v))return null;
+  var n=parseInt(v,10);
+  return n===0?100:n;
+}
+function setDM(on){
+  dm=on;
+  document.body.classList.toggle("dm-on",on);
+  $("dm").hidden=!on;
+  $("roll").value="";
+  setHead(false);
+  if(cur){cur.dm=false;if(!on)renderFace();}
+  setTimeout(fit,0);
+}
+document.querySelector(".beto").addEventListener("click",function(){
+  if(dm)return;
+  var t=Date.now();
+  taps=(t-lastTap<900)?taps+1:1;
+  lastTap=t;
+  if(taps>=6){taps=0;setDM(true);}
+});
+$("dmx").addEventListener("click",function(){setDM(false);});
+$("roll").addEventListener("input",function(){
+  this.value=this.value.replace(/\D+/g,"").slice(0,3);
+  if($("head").classList.contains("err"))setHead(false);
+});
+$("roll").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();this.blur();}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+document.querySelector(".flags").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".flag"):null;
+  if(!b)return;
+  var l=b.getAttribute("data-l");
+  if(l!==lang&&UI[l]){
+    lang=l;
+    try{localStorage.setItem(KEY,lang);}catch(err){}
+    applyLang();
+  }
+});
+applyLang();
+try{
+  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+  }
+}catch(err){}
+})();
+</script>
+</body>
+</html>

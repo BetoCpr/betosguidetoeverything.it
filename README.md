@@ -1,5 +1,7 @@
 # Beto’s Guide to Everything
 
+> Per Claude: leggi prima `CLAUDE.md`. Sorgenti di Fu.MBLE: `fumble-sorgenti/`.
+
 Sito di **betosguidetoeverything.it**: blog in italiano, annunci propri e web app (Fu.MBLE).
 È un sito statico generato con [Eleventy](https://www.11ty.dev/) e pubblicato su Cloudflare Pages.
 
@@ -12,7 +14,7 @@ src/
   categoria.njk        Una pagina per ogni categoria (/categorie/…/)
   contatti/            Contatti con modulo (Web3Forms) e pagina di ringraziamento
   cerca.njk, privacy.njk, web-app.njk
-  fumble/              Fu.MBLE, copiato così com’è (non modificare a mano)
+  fumble/              Fu.MBLE pubblicato (non modificare a mano: vedi fumble-sorgenti/)
   admin/               Pannello (Sveltia CMS)
   _data/               Dati modificabili dal pannello: sito, categorie, uscite,
                        profilo, contatti, partner, annunci, web app

@@ -1,0 +1,810 @@
+{
+ "melee": [
+  [
+   "Complimenti. Gli hai appena servito la testa su un piatto.",
+   "Il bersaglio può usare la propria reazione per effettuare un attacco in mischia contro di te."
+  ],
+  [
+   "Il nemico del mio nemico… aspetta, quello è il mio compagno!",
+   "Se un tuo alleato si trova entro la tua portata, scegli quello più vicino al bersaglio originale. Effettua contro di lui un attacco in mischia usando lo stesso modificatore dell'attacco fallito."
+  ],
+  [
+   "Hai trovato un'apertura. E ci hai infilato tutta l'arma.",
+   "La tua arma rimane impigliata nel bersaglio. Non puoi effettuare altri attacchi con quell'arma finché non la liberi usando un'azione bonus. Se non puoi usare un'azione bonus, puoi liberarla con un'Azione o con Attacco Extra."
+  ],
+  [
+   "La postura era impeccabile. La guardia, un po' meno.",
+   "Fino all'inizio del tuo prossimo turno, la tua CA diminuisce di 2."
+  ],
+  [
+   "Il colpo era basso. La tua dignità è finita ancora più in basso.",
+   "Il bersaglio può spingerti di 1,5 metri, se ne ha la possibilità. Se vieni spinto, effettua un tiro salvezza su Destrezza contro la tua CA. Se fallisci, cadi Prono."
+  ],
+  [
+   "Nessun danno. Nessuna conseguenza. Nessuna dignità, ma quella era già persa.",
+   "Non succede nient'altro. L'attacco manca, non subisci ulteriori penalità e non si applicano altri effetti."
+  ],
+  [
+   "Una dimostrazione magistrale di combattimento orizzontale.",
+   "Effettua un tiro salvezza su Destrezza contro la tua CA. Se fallisci, sei Prono."
+  ],
+  [
+   "La tua carriera militare procede bene. Quella finanziaria, un po' meno.",
+   "La tua scarsella si rompe e le monete cadono in un'area entro 1,5 metri da te. Se indossi una borsa chiusa o custodisci le monete in modo sicuro, il DM può sostituire l'effetto con la perdita di un oggetto."
+  ],
+  [
+   "La mano funziona. Ha solo deciso di non collaborare.",
+   "Fino all'inizio del tuo prossimo turno, hai Svantaggio alle prove di Forza effettuate per mantenere una presa, afferrare o spingere una creatura. Questa penalità non si applica ai tiri per colpire."
+  ],
+  [
+   "Hai combattuto come una leggenda. Peccato che la leggenda fosse quella sbagliata.",
+   "Fino all'inizio del tuo prossimo turno, la tua CA diminuisce di 4. Questo effetto sostituisce, e non si somma a, eventuali penalità alla CA provenienti da altre carte Fumble."
+  ],
+  [
+   "Aspetta… perché avevo tirato fuori la spada?",
+   "Fino alla fine del tuo prossimo turno, non puoi effettuare attacchi di opportunità."
+  ],
+  [
+   "Le gambe hanno deciso di ritirarsi dal combattimento. Senza avvisarti.",
+   "Fino alla fine del tuo prossimo turno, la tua velocità è dimezzata."
+  ],
+  [
+   "Il suono era promettente. Il contenuto della tua testa, meno.",
+   "Se un tuo alleato si trova entro la tua portata, scegli quello più vicino al bersaglio originale. Effettua contro di lui un attacco in mischia usando lo stesso modificatore dell'attacco fallito."
+  ],
+  [
+   "Hai appena inventato una nuova tecnica: indicare al nemico dove colpire.",
+   "Il prossimo tiro per colpire effettuato contro di te prima dell'inizio del tuo prossimo turno ha Vantaggio."
+  ],
+  [
+   "Quel C-L-A-N-G era così potente!",
+   "Sei Assordato fino all'inizio del tuo prossimo turno."
+  ],
+  [
+   "Sipario. Applausi non pervenuti.",
+   "Non puoi effettuare un'azione bonus fino alla fine del tuo prossimo turno. Puoi comunque muoverti, effettuare azioni e usare reazioni normalmente."
+  ],
+  [
+   "La mano non è rotta. È semplicemente in sciopero.",
+   "Nel tuo prossimo turno puoi effettuare al massimo un attacco, indipendentemente dal numero di attacchi che normalmente potresti effettuare con l'azione Attaccare."
+  ],
+  [
+   "Hai scoperto un nuovo stile di combattimento: quello da fermo.",
+   "Fino alla fine del tuo prossimo turno, non puoi effettuare movimento."
+  ],
+  [
+   "Non stai piangendo. È solo sudore.",
+   "Il prossimo tiro per colpire che effettui prima della fine del tuo prossimo turno ha Svantaggio."
+  ],
+  [
+   "Non bastava sbagliare. Dovevi anche assicurarti che lui si divertisse.",
+   "Fino all'inizio del tuo prossimo turno, il bersaglio originale ha Vantaggio al primo tiro per colpire che effettua contro di te."
+  ],
+  [
+   "Non è l'arma a essere bloccata. È la tua carriera.",
+   "La tua arma rimane incastrata in una superficie vicina. Per liberarla devi usare un'Azione e superare una prova di Forza (Atletica) con CD pari alla tua CA. Se fallisci, l'arma rimane incastrata e puoi riprovare nel turno successivo. Se non esiste una superficie plausibile, lasci cadere l'arma."
+  ],
+  [
+   "Non hai colpito nessuno, ma che eleganza!",
+   "Il prossimo tiro per colpire che effettui prima della fine del tuo prossimo turno ha una penalità di -2."
+  ],
+  [
+   "Hai dubitato della tua tecnica. Poi della tua strategia. Poi del motivo per cui sei qui.",
+   "Sottrai 1d4 al prossimo tiro salvezza che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "La rabbia è un ottimo carburante. Peccato che il volante sia sparito.",
+   "Se hai un alleato entro la portata della tua arma, devi effettuare immediatamente un attacco in mischia contro di lui."
+  ],
+  [
+   "Hai fallito l'attacco, ma almeno hai ritrovato te stesso, forse?!",
+   "La tua esitazione non ti fa ritrovare la calma. Hai Svantaggio al prossimo tiro salvezza che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Il tuo corpo ha presentato una richiesta di pausa. È stata approvata.",
+   "Effettua un tiro salvezza su Costituzione contro la tua CA. Se fallisci, ottieni un livello di Indebolimento."
+  ],
+  [
+   "Se avessi avuto altri cinque minuti, avresti sbagliato con molta più eleganza.",
+   "Fino alla fine del tuo prossimo turno, non puoi effettuare l'azione Scattare e la tua velocità è ridotta di 3 metri."
+  ],
+  [
+   "Hai la forza di un drago. Un drago appena nato e molto stanco.",
+   "Il prossimo attacco con arma che colpisce e che effettui prima della fine del tuo prossimo turno infligge 1d6 danni in meno, fino a un minimo di 1 danno."
+  ],
+  [
+   "La tua incompetenza è talmente impressionante da ispirare fiducia negli avversari.",
+   "Fino all'inizio del tuo prossimo turno, il bersaglio originale può ritirare un tiro per colpire, una prova di caratteristica o un tiro salvezza effettuato contro di te se il d20 mostra un risultato naturale di 1 o 2. Deve usare il nuovo risultato."
+  ],
+  [
+   "Non è una rivalità personale. Spoiler: è una rivalità personale.",
+   "Fino alla fine del tuo prossimo turno, devi scegliere il bersaglio originale per tutti gli attacchi che effettui. Se non è possibile raggiungerlo o attaccarlo, perdi l'azione."
+  ],
+  [
+   "La presa era salda. Per circa mezzo secondo.",
+   "Effettua un tiro salvezza su Destrezza contro la tua CA. Se fallisci, l'arma cade a 1d6 × 1,5 metri da te. Tira 1d4 per la direzione (1 davanti, 2 destra, 3 dietro, 4 sinistra)."
+  ],
+  [
+   "Era un colpo o una carezza? Il bersaglio non ne è ancora sicuro.",
+   "Il prossimo attacco con arma che colpisce e che effettui prima della fine del tuo prossimo turno infligge soltanto metà dei danni totali, arrotondando per difetto."
+  ],
+  [
+   "Non sai cosa sia finito nei tuoi occhi. E, francamente, non vuoi saperlo.",
+   "Sei Accecato fino all'inizio del tuo prossimo turno."
+  ],
+  [
+   "Una capriola impeccabile. Peccato che nessuno l'avesse richiesta.",
+   "Effettua un tiro salvezza su Destrezza contro la tua CA. Se fallisci, ti sposti di 3 metri in una direzione casuale. Se superi, ti sposti soltanto di 1,5 metri in una direzione casuale. Questo movimento non provoca attacchi di opportunità."
+  ],
+  [
+   "Finalmente hai trovato qualcuno alla tua altezza.",
+   "La tua arma ti colpisce nel tentativo maldestro di recuperare il fendente. Subisci danni pari al dado dell'arma, senza aggiungere modificatori e senza applicare effetti aggiuntivi dell'arma."
+  ],
+  [
+   "La tua tecnica è così leggibile che persino lui ha capito cosa volevi fare.",
+   "Il bersaglio originale ottiene un bonus di +2 alla CA contro il prossimo attacco che effettui contro di lui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Il pavimento ha perso. Tu, tecnicamente, no.",
+   "Il tuo colpo si schianta contro il terreno o una superficie vicina. Fino all'inizio del tuo prossimo turno, non puoi effettuare attacchi di opportunità."
+  ],
+  [
+   "Complimenti per la fiducia: i tuoi riflessi sono in ferie.",
+   "Fino all'inizio del tuo prossimo turno non puoi usare reazioni."
+  ],
+  [
+   "Il bersaglio ringrazia per lo spazio. Non era richiesto, ma apprezza.",
+   "Il bersaglio originale può usare la sua reazione per muoversi fino a metà della sua velocità. Questo movimento non provoca attacchi di opportunità da parte tua."
+  ],
+  [
+   "Hai guardato il nemico negli occhi. Lui ha ricambiato. Molto meglio di te.",
+   "Sei Spaventato dal bersaglio originale fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Tre quarti di fendente e un'intera crisi esistenziale.",
+   "Non puoi effettuare altri attacchi fino alla fine di questo turno."
+  ],
+  [
+   "Hai scoperto un punto debole. Purtroppo, il tuo.",
+   "Il prossimo attacco che colpisce contro di te prima dell'inizio del tuo prossimo turno infligge 1d4 danni extra."
+  ],
+  [
+   "Concentrazione? Credevo fosse una specie di zuppa.",
+   "Se stai mantenendo la Concentrazione su un effetto, effettua un tiro salvezza su Costituzione con CD 10. Se fallisci, la Concentrazione si interrompe."
+  ],
+  [
+   "Eri così vicino che ti ha offerto un abbraccio. Di quelli senza via di fuga.",
+   "Il bersaglio originale può usare la sua reazione per tentare di Afferrarti con un colpo senz’armi."
+  ],
+  [
+   "L'equilibrio è un concetto. Tu lo stai ancora studiando.",
+   "Fino all'inizio del tuo prossimo turno hai Svantaggio ai tiri salvezza su Destrezza."
+  ],
+  [
+   "Non è la lama a essere scheggiata. È il tuo orgoglio. Anche la lama, un po'.",
+   "Fino alla fine del combattimento, i tiri per i danni con l'arma usata hanno -1 (minimo 1 danno)."
+  ],
+  [
+   "Hai urlato \"Alla carica!\" mentre sparivi nell'ombra. Che discrezione.",
+   "Se eri Invisibile o nascosto, vieni rivelato."
+  ],
+  [
+   "Il tuo fallimento è così edificante che il bersaglio si sente già meglio.",
+   "Il bersaglio originale ottiene 1d4 punti ferita temporanei."
+  ],
+  [
+   "Una danza improvvisata. Nessuno aveva chiesto un valzer.",
+   "Tu e il bersaglio originale scambiate posizione, senza provocare attacchi di opportunità. Se il bersaglio è di due o più categorie di taglia diversa dalla tua, non succede nulla."
+  ],
+  [
+   "Hai sbagliato tutto. Ma almeno hai preso appunti.",
+   "Il prossimo tiro per colpire che effettui contro il bersaglio originale prima della fine del tuo prossimo turno ottiene un bonus di +2."
+  ]
+ ],
+ "ranged": [
+  [
+   "Stai scherzando, spero... Hai rotto tutto?",
+   "La corda slitta, il meccanismo si inceppa. Non puoi effettuare attacchi con quell'arma finché non la sistemi con un'azione bonus o un'Azione."
+  ],
+  [
+   "Un tempo ero un avventuriero come te. Poi ho imparato a mirare.",
+   "Ti colpisci al ginocchio. Subisci danni pari al dado dell'arma, senza modificatori. Effettua un TS su Destrezza contro la tua CA: se fallisci, cadi Prono."
+  ],
+  [
+   "Scusa! Credevo... anzi, non pensavo proprio!",
+   "Se un tuo alleato si trova entro 1,5 metri dal bersaglio originale, effettua contro di lui un attacco a distanza con lo stesso modificatore. Altrimenti manchi e basta."
+  ],
+  [
+   "Dov'è finita?! Halaster l'ha presa. Forse.",
+   "Perdi 1d4 munizioni, non recuperabili. Se non usi munizioni, invece non puoi effettuare attacchi di opportunità fino all'inizio del tuo prossimo turno."
+  ],
+  [
+   "Il karma non ha gradito la tua ultima battuta.",
+   "Il prossimo tiro per colpire che effettui prima della fine del tuo prossimo turno ha Svantaggio."
+  ],
+  [
+   "Miope? Presbite? Scegli un difetto e tienitelo.",
+   "Il prossimo tiro per colpire a distanza che effettui prima della fine del tuo prossimo turno ha una penalità di -2."
+  ],
+  [
+   "Tiro difettoso, lotto difettoso.",
+   "Il proiettile si scheggia. Effettua un TS su Destrezza contro la tua CA: se fallisci, subisci 1d4 danni perforanti."
+  ],
+  [
+   "Crampi! Idratati, campione.",
+   "La mano si blocca. Se non usi un'azione bonus o un'Azione per scioglierla, il prossimo tiro per colpire a distanza ha Svantaggio."
+  ],
+  [
+   "Camminaci sopra! Ah no, non puoi.",
+   "Ti colpisci alla gamba. Subisci danni pari al dado dell'arma senza modificatori e la tua velocità è dimezzata fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Mossa da principiante. La corda morde.",
+   "Subisci 1d4 danni taglienti e il prossimo tiro per colpire che effettui ha Svantaggio."
+  ],
+  [
+   "Fissazione. È personale, ammettilo.",
+   "Fino alla fine del tuo prossimo turno, i tiri per colpire contro creature diverse dal bersaglio originale hanno Svantaggio."
+  ],
+  [
+   "Riposizionamento. La luce qui è orribile.",
+   "I tuoi tiri per colpire a distanza hanno Svantaggio finché non ti sposti di almeno 3 metri. Se non puoi muoverti, dura fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Agh! Sangue o sudore? Non voglio saperlo.",
+   "Sei Accecato fino all'inizio del tuo prossimo turno."
+  ],
+  [
+   "Mani sudate, munizioni dispettose.",
+   "Pasticci con le munizioni. Non puoi effettuare un'azione bonus fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Ho sparato e ho mancato... e sparo ancora!",
+   "Ti ostini a incoccare a vuoto. Fino alla fine del tuo prossimo turno, l'unica azione che puoi effettuare è Attaccare."
+  ],
+  [
+   "Ma come ti permetti di mancare così?",
+   "Il prossimo tiro per colpire effettuato contro di te prima dell'inizio del tuo prossimo turno ha Vantaggio."
+  ],
+  [
+   "Ehm... il prossimo giro lo pago io!",
+   "Il colpo sfiora un alleato entro 1,5 metri dal bersaglio: lascia cadere un oggetto che tiene in mano in uno spazio adiacente, a sua scelta. Non subisce danni. Se non c'è nessun alleato, manchi e basta."
+  ],
+  [
+   "Danno collaterale. Soprattutto tuo.",
+   "Smuovi qualcosa sopra di te. Effettua un TS su Destrezza contro la tua CA: se fallisci, subisci 1d6 danni contundenti."
+  ],
+  [
+   "Ma porca...!",
+   "Fai cadere 1d4 munizioni ai tuoi piedi. Non puoi effettuare attacchi con munizioni finché non le raccogli con un'azione bonus o un'Azione. Se non usi munizioni, lasci cadere l'arma."
+  ],
+  [
+   "L'hai colpito DOVE?! Si è sentito fino al nono livello!",
+   "Il colpo fa un CLANG assurdo. Fino all'inizio del tuo prossimo turno hai Svantaggio alle prove di Furtività."
+  ],
+  [
+   "Giuro che è stato un incidente... non guardarmi così!",
+   "Tremi. Se stai mantenendo Concentrazione, effettua un TS su Costituzione con CD 10: se fallisci, la perdi."
+  ],
+  [
+   "Presbite come una talpa anziana.",
+   "Il bersaglio studia la traiettoria. Ottiene +2 alla CA contro il prossimo attacco a distanza che effettui contro di lui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Rimbalzo! La fisica ti odia.",
+   "Il proiettile devia su una creatura casuale entro 3 metri dal bersaglio, a scelta del DM. Effettua contro di lei un attacco con lo stesso modificatore, danni normali. Se non c'è nessuno, manchi."
+  ],
+  [
+   "Vergogna! Copriti la faccia, non la faretra.",
+   "Ti copri per l'imbarazzo. La tua CA è ridotta di 2 fino all'inizio del tuo prossimo turno."
+  ],
+  [
+   "Uff! Il pavimento ti ha fatto lo sgambetto.",
+   "Effettua un TS su Destrezza contro la tua CA: se fallisci, cadi Prono."
+  ],
+  [
+   "Impostore! O forse l'impostore sei tu?",
+   "Vedi doppio. Fino all'inizio del tuo prossimo turno non puoi usare reazioni."
+  ],
+  [
+   "Le mie dita! Anzi, il mio piede!",
+   "Ti infilzi il piede. Subisci danni pari al dado dell'arma senza modificatori. La tua velocità diventa 0 finché non usi un'azione bonus o un'Azione per rimuovere il proiettile."
+  ],
+  [
+   "Errore da novellino. L'orecchio fischia.",
+   "Subisci 1d4 danni taglienti e sei Assordato fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Respira! Devi respirare, genio!",
+   "Trattieni il fiato. Effettua un TS su Costituzione contro la tua CA: se fallisci, hai Svantaggio ai tiri salvezza su Costituzione fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Spettacolare dimostrazione di fallimento!",
+   "Il bersaglio ride di gusto. Ottiene 1d4 punti ferita temporanei."
+  ],
+  [
+   "Disorientamento. Nord? Sud? Su?",
+   "Barcolli. La tua velocità è dimezzata fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Passa il turno. Anzi, rallenta.",
+   "Nel tuo prossimo turno puoi effettuare al massimo un attacco, indipendentemente da quanti ne potresti effettuare."
+  ],
+  [
+   "Rovina di te stesso, gioia per me.",
+   "Sottrai 1d4 al prossimo tiro per colpire che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "L'hai combinata grossa, piccolo mio.",
+   "Fino all'inizio del tuo prossimo turno, il bersaglio originale può ritirare un tiro per colpire, una prova o un TS effettuato contro di te se il d20 mostra 1 o 2. Deve usare il nuovo risultato."
+  ],
+  [
+   "Nice. Halaster approva il nulla cosmico.",
+   "Non succede nient'altro. L'attacco manca senza ulteriori penalità."
+  ],
+  [
+   "Prendi questo! No, aspetta... quello era l'arco!",
+   "Lasci cadere l'arma in uno spazio entro 1,5 metri da te, a scelta del DM."
+  ],
+  [
+   "Esatto... faresti meglio a correre! Ma è lui che corre.",
+   "Il bersaglio originale può usare la sua reazione per muoversi fino a metà della sua velocità. Questo movimento non provoca attacchi di opportunità da parte tua."
+  ],
+  [
+   "Stai fermo, maledizione! Lui no, lui schiva.",
+   "Il prossimo tiro per colpire che effettui contro il bersaglio originale prima della fine del tuo prossimo turno ha Svantaggio."
+  ],
+  [
+   "Caricamento in corso... 99%... errore.",
+   "Ti inchiodi a ricaricare. Fino alla fine del tuo prossimo turno non puoi effettuare movimento."
+  ],
+  [
+   "Grugniti di sforzo, risultati di sussurri.",
+   "Il prossimo attacco a distanza che colpisce e che effettui prima della fine del tuo prossimo turno infligge soltanto metà dei danni totali."
+  ],
+  [
+   "Calibro ridotto, ego ridotto.",
+   "Il prossimo attacco a distanza che colpisce e che effettui prima della fine del tuo prossimo turno infligge 1d6 danni in meno, fino a un minimo di 1."
+  ],
+  [
+   "Ancora cinque minuti... Zzz...",
+   "Effettua un TS su Costituzione contro la tua CA: se fallisci, cadi Prono."
+  ],
+  [
+   "Riflesso accecante! Hai visto un'apertura!",
+   "Il prossimo tiro per colpire che effettui contro il bersaglio originale prima della fine del tuo prossimo turno ottiene un bonus di +2."
+  ],
+  [
+   "Ritorno di fiamma. Letteralmente.",
+   "Il prossimo attacco che ti colpisce prima dell'inizio del tuo prossimo turno infligge 1d4 danni extra."
+  ],
+  [
+   "Protocollo d'emergenza: panico!",
+   "Effettua un TS su Saggezza contro la tua CA: se fallisci, sei Spaventato dal bersaglio originale fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Perdere la vista... e la lucidità.",
+   "Sottrai 1d4 al prossimo tiro salvezza che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Sei un animale! Hai spaventato tutti gli scoiattoli.",
+   "Se eri nascosto o Invisibile, vieni rivelato. Inoltre hai Svantaggio alla prossima prova di Furtività."
+  ],
+  [
+   "Guerriero debilitato, muscolo stirato.",
+   "Hai Svantaggio alla prossima prova di Forza che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Passo falso, caviglia falsa.",
+   "Fino all'inizio del tuo prossimo turno hai Svantaggio ai tiri salvezza su Destrezza."
+  ],
+  [
+   "Visione a tunnel. Peccato fosse quello sbagliato.",
+   "Fino alla fine del tuo prossimo turno non puoi effettuare l'azione Scattare e la tua velocità è ridotta di 3 metri."
+  ]
+ ],
+ "magic": [
+  [
+   "Ehm… Ta-da! Ho evocato… niente!",
+   "Scintille extraplanari innocue ti avvolgono. Se eri nascosto o Invisibile vieni rivelato. Hai Svantaggio alla prossima prova di Furtività."
+  ],
+  [
+   "Oh, ca…volo un’interruzione nella forza!",
+   "Subisci 1d4 danni da Forza. Se mantieni Concentrazione, TS su Costituzione CD 10 come normale."
+  ],
+  [
+   "Sforzo mentale? Più sforzo che mente.",
+   "Subisci 1d4 danni psichici."
+  ],
+  [
+   "Blgh. Il cervello ha chiesto una pausa.",
+   "Fino alla fine del tuo prossimo turno non puoi effettuare un’azione bonus."
+  ],
+  [
+   "Che cavolo ho fatto?! Era quello giusto… no?",
+   "Se un tuo alleato si trova entro 1,5 metri dal bersaglio originale, effettua contro di lui un attacco magico con lo stesso modificatore, danni normali. Altrimenti manchi e basta."
+  ],
+  [
+   "Focus magico. Equilibrio, zero.",
+   "Effettua un TS su Destrezza contro la tua CD del tiro salvezza sull’incantesimo. Se fallisci, cadi Prono."
+  ],
+  [
+   "Lancio Palla di Fuoco! Ah no, aspetta…",
+   "Fiammata di ritorno. Effettua un TS su Destrezza contro la tua CD del tiro salvezza sull’incantesimo: se fallisci subisci 1d6 danni da fuoco, se riesci ne subisci la metà."
+  ],
+  [
+   "Dardi incantati per tutti! Prendetene uno!",
+   "Il DM sceglie una creatura casuale entro 3 metri dal bersaglio, te escluso se possibile. Effettua contro di lei un attacco con lo stesso modificatore, subisce 1d4 danni da Forza. Se non c’è nessuno, manchi."
+  ],
+  [
+   "Sotto sforzo? Sotto shock, direi.",
+   "Fino all’inizio del tuo prossimo turno non puoi usare reazioni."
+  ],
+  [
+   "Morte incarnata… in miniatura.",
+   "Subisci 1d4 danni necrotici."
+  ],
+  [
+   "Prevenire gli incendi arcani. Fallito.",
+   "Bruciacchi il terreno. Il bersaglio originale può usare la sua reazione per muoversi fino a metà della sua velocità. Questo movimento non provoca attacchi di opportunità da parte tua."
+  ],
+  [
+   "Giuro che è stato un incidente. Stavolta.",
+   "Il bersaglio studia la scia. Ottiene +2 alla CA contro il prossimo attacco magico che effettui contro di lui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Potenza limitata. Molto limitata.",
+   "Il prossimo attacco magico che colpisce e che effettui prima della fine del tuo prossimo turno infligge soltanto metà dei danni totali."
+  ],
+  [
+   "Pubblicità ingannevole! Nuovo gusto arcano!",
+   "La scia cambia colore. Il prossimo tiro per colpire magico che effettui prima della fine del tuo prossimo turno ha -2."
+  ],
+  [
+   "Beh… sì, fantastico. Un coniglio!",
+   "Appare un piccolo oggetto innocuo o animaletto a 1,5 metri da te fino all’inizio del tuo prossimo turno. Nessun altro effetto, l’attacco manca."
+  ],
+  [
+   "Fantasia creativa! Halaster approva.",
+   "Nella tua testa il nome dell’incantesimo cambia di una lettera. Nessun altro effetto, l’attacco manca."
+  ],
+  [
+   "Amici? Nemici? Deciditi!",
+   "Il bersaglio è rinvigorito dal tuo errore. Ottiene 1d4 punti ferita temporanei."
+  ],
+  [
+   "Oscurità! Anzi, abbaglio!",
+   "Sei Accecato fino all’inizio del tuo prossimo turno."
+  ],
+  [
+   "Resettaggio. Hai provato a spegnere e riaccendere?",
+   "Se mantieni Concentrazione, effettua un TS su Costituzione CD 10 o la perdi. Inoltre non puoi effettuare attacchi di opportunità fino all’inizio del tuo prossimo turno."
+  ],
+  [
+   "A-aspetta, no… io… ehm…",
+   "Nel tuo prossimo turno puoi effettuare al massimo un attacco, indipendentemente da quanti ne potresti effettuare."
+  ],
+  [
+   "Paralisi da analisi. Classica.",
+   "Fino alla fine del tuo prossimo turno la tua velocità è 0. Puoi comunque agire normalmente."
+  ],
+  [
+   "Le api no! Le api no!",
+   "Effettua un TS su Saggezza contro la tua CD del tiro salvezza sull’incantesimo. Se fallisci, sei Spaventato dal bersaglio originale fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Bastoni e pietre! Solo parole, niente danni.",
+   "Trattieni il colpo per sgridarlo. Il prossimo attacco magico che colpisce e che effettui prima della fine del tuo prossimo turno infligge 1d6 danni in meno, minimo 1."
+  ],
+  [
+   "Servono i sottotitoli? Perché io non ti capisco.",
+   "Farfugli arcano. Sottrai 1d4 al prossimo tiro salvezza che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Certo, prendetevela con l’intellettuale!",
+   "Il prossimo tiro per colpire effettuato contro di te prima dell’inizio del tuo prossimo turno ha Vantaggio."
+  ],
+  [
+   "Nebbia mentale. Parole… dove?",
+   "Fino alla fine del tuo prossimo turno non puoi lanciare incantesimi che richiedono di parlare."
+  ],
+  [
+   "Radicato. Molto… botanico.",
+   "Fino alla fine del tuo prossimo turno non puoi effettuare l’azione Scattare e la tua velocità è ridotta di 3 metri."
+  ],
+  [
+   "Fredda accoglienza, calda figuraccia.",
+   "Subisci 1d4 danni da freddo."
+  ],
+  [
+   "Va tutto bene, davvero. Ardente.",
+   "Prendi fuoco. Subisci 1d4 danni da fuoco all’inizio del tuo prossimo turno, a meno che prima non usi un’azione bonus o un’Azione per spegnere le fiamme."
+  ],
+  [
+   "Pronti per una cefalea a grappolo!?",
+   "Subisci 1d6 danni psichici."
+  ],
+  [
+   "Accecato dalla luce! Vedi la luce?",
+   "Subisci 1d4 danni radiosi. Se eri nascosto o Invisibile vieni rivelato."
+  ],
+  [
+   "Shock tossico. Muco gratis!",
+   "Subisci 1d4 danni da acido."
+  ],
+  [
+   "Calice di tossine. Cin-cin!",
+   "Subisci 1d6 danni da veleno."
+  ],
+  [
+   "Ritorsione mortale. Quasi.",
+   "Subisci 1d6 danni necrotici."
+  ],
+  [
+   "Nice. Halaster approva il nulla cosmico.",
+   "Non succede nient’altro. L’attacco manca senza ulteriori penalità."
+  ],
+  [
+   "Sotto la luce giusta… sembra quasi amico!",
+   "Esiti. Il prossimo tiro per colpire che effettui contro il bersaglio originale prima della fine del tuo prossimo turno ha Svantaggio."
+  ],
+  [
+   "COSA?! Parla più forte!",
+   "Sei Assordato fino all’inizio del tuo prossimo turno."
+  ],
+  [
+   "Lavoro estenuante. Fai stretching, mago.",
+   "Effettua un TS su Costituzione contro la tua CD del tiro salvezza sull’incantesimo. Se fallisci, cadi Prono."
+  ],
+  [
+   "Ahh! L’ho spaventato? No, mi sono spaventato.",
+   "Il prossimo attacco che ti colpisce prima dell’inizio del tuo prossimo turno infligge 1d4 danni extra."
+  ],
+  [
+   "Attonito. Bocca aperta, cervello chiuso.",
+   "Non puoi effettuare altri attacchi fino alla fine di questo turno."
+  ],
+  [
+   "Ora mi vedi… anzi, ora lo vedono tutti!",
+   "La tua magia delinea il bersaglio. Il prossimo tiro per colpire effettuato contro di lui prima dell’inizio del tuo prossimo turno ha Vantaggio, chiunque lo effettui."
+  ],
+  [
+   "Lasciatemi in pace! Gambe, non voi.",
+   "Ti irrigidisci. La tua CA è ridotta di 2 fino all’inizio del tuo prossimo turno."
+  ],
+  [
+   "Toccare il fondo. Letteralmente pietra.",
+   "Le gambe si appesantiscono. Fino all’inizio del tuo prossimo turno hai Svantaggio ai tiri salvezza su Destrezza."
+  ],
+  [
+   "Deficit di attenzione. Eh?",
+   "Sottrai 1d4 al prossimo tiro per colpire magico che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Eh-vabbè. Hai sbagliato con stile.",
+   "Il prossimo tiro per colpire che effettui contro il bersaglio originale prima della fine del tuo prossimo turno ottiene +2."
+  ],
+  [
+   "Ah- ti ho visto! Dice lui.",
+   "Il bersaglio ha studiato la tua magia. Ha Vantaggio al prossimo tiro salvezza contro un tuo incantesimo effettuato prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Piedi di piombo. Suole Appiccicose.",
+   "La tua velocità è dimezzata fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Tesoro, mi si è ristretto il mago!",
+   "Rimpicciolisci per un attimo. Hai Svantaggio alla prossima prova di Forza che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Ninjutsu? Più… ramoscello-jutsu.",
+   "Fino all’inizio del tuo prossimo turno sembri un ramoscello. Hai Svantaggio alla prossima prova di Carisma."
+  ],
+  [
+   "Arco-Dio!",
+   "Scarica: la creatura più vicina a te entro 9 metri, a scelta del DM in caso di parità, effettua un TS su Destrezza contro la tua CD del tiro salvezza sull’incantesimo. Se fallisce subisce 1d6 danni da Forza ed è spinta di 1,5 metri lontano da te. Se non c’è nessuno, non succede altro."
+  ]
+ ],
+ "natural": [
+  [
+   "Oh-oh. Il pranzo vuole uscire a salutare.",
+   "Effettua un TS su Costituzione contro la tua CA. Se fallisci, il prossimo tiro per colpire che effettui ha Svantaggio."
+  ],
+  [
+   "Posizione persa. Artiglio in sciopero.",
+   "Non puoi usare quello specifico attacco naturale fino alla fine del tuo prossimo turno. Puoi usare altri attacchi normalmente."
+  ],
+  [
+   "Crack. L'unghia è andata.",
+   "Subisci 1d4 danni perforanti. Non puoi usare quell'attacco naturale fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Un assaggino... all'amico sbagliato!",
+   "Se un tuo alleato si trova entro 1,5 metri dal bersaglio originale, effettua contro di lui un attacco naturale con lo stesso modificatore, danni normali. Altrimenti manchi e basta."
+  ],
+  [
+   "Pugno incontra faccia. La tua.",
+   "Il colpo ti rimbalza addosso. Subisci 1d4 danni contundenti."
+  ],
+  [
+   "Morso alla lingua. Il sapore della sconfitta.",
+   "Sottrai 1d4 al prossimo tiro salvezza che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Troppo slancio, piccolo mio.",
+   "Il bersaglio originale può usare la sua reazione per muoversi fino a metà della sua velocità. Questo movimento non provoca attacchi di opportunità da parte tua."
+  ],
+  [
+   "Elegante... come un orso sui pattini.",
+   "Effettua un TS su Destrezza contro la tua CA. Se fallisci, cadi Prono."
+  ],
+  [
+   "Smettila di picchiarti da solo!",
+   "Subisci i danni di un solo dado di danno del tuo attacco naturale, senza modificatori e senza effetti aggiuntivi."
+  ],
+  [
+   "Nodo alla zampa. Anzi, alla tua anatomia.",
+   "Ti impigli. La tua velocità diventa 0 fino alla fine del tuo prossimo turno. Puoi terminare l'effetto prima usando un'azione bonus o un'Azione."
+  ],
+  [
+   "Orgoglio ferito. Vendetta personale.",
+   "Fino alla fine del tuo prossimo turno, i tiri per colpire contro creature diverse dal bersaglio originale hanno Svantaggio."
+  ],
+  [
+   "Calma, tigre. Respira.",
+   "Sottrai 1d4 al prossimo tiro per colpire che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Nocche sbucciate. Complimenti.",
+   "Subisci 1d4 danni taglienti."
+  ],
+  [
+   "Guardia aperta. Molto aperta.",
+   "La tua CA è ridotta di 2 fino all'inizio del tuo prossimo turno."
+  ],
+  [
+   "Strappetto. Hai stirato l'ego.",
+   "Hai Svantaggio alla prossima prova di Forza che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Spalancato! Entrate pure!",
+   "Il prossimo tiro per colpire effettuato contro di te prima dell'inizio del tuo prossimo turno ha Vantaggio."
+  ],
+  [
+   "Che fatica... per niente.",
+   "Fino alla fine del tuo prossimo turno non puoi effettuare l'azione Scattare."
+  ],
+  [
+   "Meno muscoli, più delicatezza.",
+   "Il prossimo attacco naturale che colpisce e che effettui prima della fine del tuo prossimo turno infligge 1d6 danni in meno, fino a un minimo di 1."
+  ],
+  [
+   "Storta. La caviglia, e la fortuna.",
+   "Fino all'inizio del tuo prossimo turno hai Svantaggio ai tiri salvezza su Destrezza."
+  ],
+  [
+   "Troppo vicino per i miei gusti.",
+   "Il bersaglio originale può usare la sua reazione per tentare di Afferrarti."
+  ],
+  [
+   "Formicolio. Il braccio dorme.",
+   "Il prossimo tiro per colpire che effettui prima della fine del tuo prossimo turno ha Svantaggio."
+  ],
+  [
+   "Che ruggito! Peccato per le tue orecchie.",
+   "Sei Assordato fino all'inizio del tuo prossimo turno."
+  ],
+  [
+   "Testa che gira? Normale.",
+   "Hai Svantaggio alla prossima prova di caratteristica che effettui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Troppa foga. Rallenta, bestia.",
+   "Nel tuo prossimo turno puoi effettuare al massimo un attacco, indipendentemente da quanti ne potresti effettuare."
+  ],
+  [
+   "Osso contro armatura. Vince l'armatura.",
+   "Subisci 1d4 danni contundenti."
+  ],
+  [
+   "Vortice della vergogna!",
+   "Il DM sceglie una creatura casuale entro 1,5 metri da te, diversa dal bersaglio originale. Effettua contro di lei un attacco naturale con lo stesso modificatore, danni normali. Se non c'è nessuno, manchi."
+  ],
+  [
+   "Testa incontra muro. Muro vince.",
+   "Effettua un TS su Costituzione contro la tua CA. Se fallisci, cadi Prono."
+  ],
+  [
+   "Ferocia incontrollata. Amici inclusi.",
+   "Se un tuo alleato si trova entro la portata del tuo attacco naturale, effettua contro di lui un attacco con lo stesso modificatore, danni normali. Altrimenti manchi e basta."
+  ],
+  [
+   "Polvere! Tanta polvere!",
+   "Sei Accecato fino all'inizio del tuo prossimo turno."
+  ],
+  [
+   "Capocciata filosofica.",
+   "Non puoi effettuare altri attacchi fino alla fine di questo turno."
+  ],
+  [
+   "Preso al volo. Letteralmente.",
+   "Il bersaglio originale può usare la sua reazione per spingerti di 1,5 metri, se ne ha la possibilità."
+  ],
+  [
+   "Lui punge. Tu sanguini.",
+   "Subisci 1d6 danni perforanti."
+  ],
+  [
+   "Etciù! Salute!",
+   "Fino all'inizio del tuo prossimo turno non puoi usare reazioni."
+  ],
+  [
+   "Unghia incarnita. Anima ferita.",
+   "Il prossimo tiro per colpire che effettui con quell'attacco naturale ha una penalità di -2."
+  ],
+  [
+   "Hai infilato la zampa nella bocca sbagliata.",
+   "Il bersaglio originale può usare la sua reazione per effettuare un colpo senz’armi contro di te."
+  ],
+  [
+   "Barcolli come dopo tre boccali.",
+   "La tua velocità è dimezzata fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Che botta! Per entrambi.",
+   "Il prossimo attacco che ti colpisce prima dell'inizio del tuo prossimo turno infligge 1d4 danni extra."
+  ],
+  [
+   "Nervo pizzicato. Zampa corta.",
+   "Fino alla fine del tuo prossimo turno, i tiri per colpire con attacchi naturali contro creature a più di 1,5 metri da te hanno Svantaggio."
+  ],
+  [
+   "Troppi pensieri, pochi morsi.",
+   "Il bersaglio originale ottiene +2 alla CA contro il prossimo attacco che effettui contro di lui prima della fine del tuo prossimo turno."
+  ],
+  [
+   "Piede bucato. Passo accorciato.",
+   "Fino alla fine del tuo prossimo turno non puoi effettuare l'azione Scattare e la tua velocità è ridotta di 3 metri."
+  ],
+  [
+   "Pellicina? No, artiglio penzolante.",
+   "Se non usi un'azione bonus o un'Azione per sistemarti, il prossimo tiro per colpire con quell'attacco naturale ha Svantaggio."
+  ],
+  [
+   "Bleah! Che schifo hai morso?",
+   "Effettua un TS su Costituzione contro la tua CA. Se fallisci, il prossimo tiro per colpire che effettui ha Svantaggio. Se mantieni Concentrazione, effettua anche un TS su Costituzione CD 10 o la perdi."
+  ],
+  [
+   "Non era il punto debole. Era il punto duro.",
+   "Fino all'inizio del tuo prossimo turno non puoi effettuare attacchi di opportunità."
+  ],
+  [
+   "Crack. Un dentino in meno.",
+   "Il prossimo attacco naturale che colpisce e che effettui prima della fine del tuo prossimo turno infligge soltanto metà dei danni totali."
+  ],
+  [
+   "Strizza gli occhi. Mira peggio.",
+   "Il prossimo tiro per colpire che effettui prima della fine del tuo prossimo turno ha una penalità di -2."
+  ],
+  [
+   "Danza involontaria.",
+   "L'inerzia ti travolge. Ti sposti di 3 metri in una direzione casuale a scelta del DM. Questo movimento non provoca attacchi di opportunità."
+  ],
+  [
+   "Brucia, eh?",
+   "La fitta ti distrae. Non puoi effettuare un'azione bonus fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Non grattarti. Bravo, non è successo niente.",
+   "Non succede nient'altro. L'attacco manca senza ulteriori penalità."
+  ],
+  [
+   "Il coraggioso sviene? Che tenerezza.",
+   "Effettua un TS su Saggezza contro la tua CA. Se fallisci, sei Spaventato dal bersaglio originale fino alla fine del tuo prossimo turno."
+  ],
+  [
+   "Liscio! Ma hai preso appunti.",
+   "Il prossimo tiro per colpire che effettui contro il bersaglio originale prima della fine del tuo prossimo turno ottiene un bonus di +2."
+  ]
+ ]
+}
