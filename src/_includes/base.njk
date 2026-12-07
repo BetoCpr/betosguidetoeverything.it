@@ -3,48 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- set titoloPagina = (title + " · " + sito.nome) if title else sito.nome %}
+{%- set titoloPagina = (title + " · " + sito.nome) if (title and page.url != "/") else sito.nome %}
 <title>{{ titoloPagina }}</title>
 <meta name="description" content="{{ description or sito.descrizione }}">
 <link rel="canonical" href="{{ sito.url }}{{ page.url }}">
-<meta property="og:type" content="{{ 'article' if layout == 'articolo.njk' else 'website' }}">
+<meta property="og:type" content="{{ 'article' if tipo == 'articolo' else 'website' }}">
+<meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="{{ sito.nome }}">
 <meta property="og:title" content="{{ title or sito.nome }}">
 <meta property="og:description" content="{{ description or sito.descrizione }}">
 <meta property="og:url" content="{{ sito.url }}{{ page.url }}">
 {%- if immagine %}
-<meta property="og:image" content="{{ sito.url }}{{ immagine }}">
+<meta property="og:image" content="{{ immagine if (immagine.startsWith('http')) else (sito.url + immagine) }}">
 <meta name="twitter:card" content="summary_large_image">
 {%- endif %}
 <link rel="icon" href="/assets/icone/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/icone/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Beto’s Guide">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#111014">
+<link rel="preload" href="/assets/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/stile.css">
+{%- if pagefind %}
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+{%- endif %}
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
-  <div class="riga">
-    <a class="marchio" href="/"><img src="/assets/beto.svg" alt="{{ sito.nome }}" width="120" height="60"></a>
-    <nav aria-label="Menu principale">
-      <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a>
-      <a href="/articoli/" {% if page.url.startsWith("/articoli/") %}aria-current="page"{% endif %}>Articoli</a>
-      <a href="/web-app/" {% if page.url == "/web-app/" %}aria-current="page"{% endif %}>Web app</a>
+  <div class="testata-img">
+    <a class="marchio" href="/"><img src="/assets/img/logo-testata.webp" alt="{{ sito.nome }} – Home" width="342" height="220"></a>
+    <nav class="menu" aria-label="Menu principale">
+      {%- for v in sito.menu %}
+      <a href="{{ v.url }}"{% if (v.url == "/" and page.url == "/") or (v.url != "/" and page.url.startsWith(v.url)) or (v.url == "/articoli/" and tipo == "articolo") %} aria-current="page"{% endif %}>{{ v.testo }}</a>
+      {%- endfor %}
     </nav>
   </div>
 </header>
-<div class="riga corpo">
-  <main id="contenuto">
+{%- if slider %}{% include "slider.njk" %}{% endif %}
+<div class="colonne">
+  <main id="contenuto" class="centro">
 {{ content | safe }}
   </main>
-  {%- include "annunci.njk" %}
+  {%- include "colonna-destra.njk" %}
+  {%- include "colonna-sinistra.njk" %}
 </div>
-<footer class="piede">
-  <div class="riga">
-    <p>© {{ "now" | dataAnno }} {{ sito.nome }}</p>
-  </div>
-</footer>
+{%- include "piede.njk" %}
+<script src="/assets/sito.js" defer></script>
 </body>
 </html>

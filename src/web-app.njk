@@ -1,9 +1,14 @@
 ---
 layout: base.njk
-title: Web app
-description: Le piccole web app di Beto’s Guide to Everything, utilizzabili anche senza connessione.
+title: Web App
+description: Le web app di Beto’s Guide to Everything per le tue sessioni, utilizzabili anche senza connessione.
 permalink: /web-app/
 ---
-<h1>Web app</h1>
-<p>Piccoli strumenti da usare dal browser. Si possono anche installare sul telefono come app.</p>
-{% include "app.njk" %}
+<h1 class="pagina-titolo">Web App</h1>
+<p>Piccoli strumenti per le tue sessioni, da usare dal browser. Si possono anche installare sul telefono come app.</p>
+{%- for w in webapp %}
+<a class="app-banner" href="{{ w.url }}" target="_blank" rel="noopener">
+  {%- if w.banner %}<img src="{{ w.banner }}" alt="{{ w.nome }}" width="587" height="140" loading="lazy">{% endif %}
+</a>
+<p class="app-descrizione"><strong>{{ w.nome }}</strong> <small>{{ w.lingue }}</small> — {{ w.descrizione }}</p>
+{%- endfor %}

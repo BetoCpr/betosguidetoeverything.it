@@ -1,0 +1,22 @@
+<aside class="laterale sinistra" aria-label="Supporto e uscite">
+  <section class="supporto">
+    <h2 class="supporto-titolo">Ti va di supportare<br>il mio lavoro?</h2>
+    <a class="pill-paypal" href="{{ sito.paypal }}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="{{ icone.paypal }}"/></svg>
+      Offrimi un caffè &lt;3
+    </a>
+  </section>
+  {%- if uscite.mesi and uscite.mesi.length %}
+  <section class="uscite">
+    <h2 class="titoletto">Uscite in programma &amp; recenti</h2>
+    {%- for m in uscite.mesi %}
+    <h3 class="mese">{{ m.mese }}</h3>
+    {%- for l in m.libri %}
+      {%- if l.link %}<a class="copertina-uscita" href="{{ l.link }}" target="_blank" rel="sponsored noopener">{% else %}<span class="copertina-uscita">{% endif %}
+        <img src="{{ l.immagine }}" alt="{{ l.titolo }}" width="245" height="325" loading="lazy">
+      {%- if l.link %}</a>{% else %}</span>{% endif %}
+    {%- endfor %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+</aside>

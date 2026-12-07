@@ -1,0 +1,41 @@
+<footer class="piede">
+  <div class="fascia">
+    <p>{{ sito.nome }} è un blog amatoriale non ufficiale, non approvato né sponsorizzato da Wizards of the Coast.<br>
+    Tutto il materiale all’interno è compatibile con la 5.5e (edizione 2024).<br>
+    Questo blog include materiale tratto dal <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">System Reference Document 5.2.1</a> (“SRD 5.2.1”) di Wizards of the Coast LLC. L’SRD 5.2.1 è concesso in licenza <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International</a>.</p>
+  </div>
+  <div class="piede-colonne">
+    <section>
+      <h2 class="titoletto">{{ sito.nome }}</h2>
+      <p>{{ sito.descrizione }}</p>
+      {%- include "social.njk" %}
+    </section>
+    <section>
+      <h2 class="titoletto">Link veloci</h2>
+      <ul class="link-veloci">
+        {%- for v in sito.menu %}<li><a href="{{ v.url }}">{{ v.testo }}</a></li>{% endfor %}
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="titoletto">Contattami</h2>
+      <address>
+        {%- if contatti.nome %}{{ contatti.nome }}<br>{% endif %}
+        {%- if contatti.indirizzo %}{{ contatti.indirizzo }}{% endif %}
+      </address>
+      <dl class="recapiti">
+        {%- if contatti.telefono %}<dt>Telefono</dt><dd><a href="tel:{{ contatti.telefono | replace(' ', '') }}">{{ contatti.telefono }}</a></dd>{% endif %}
+        {%- if contatti.email %}<dt>Email</dt><dd><a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a></dd>{% endif %}
+      </dl>
+    </section>
+    <section>
+      <h2 class="titoletto">Partner</h2>
+      <ul class="partner">
+        {%- for p in partner.partner %}
+        <li>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{% endif %}<img src="{{ p.logo }}" alt="{{ p.nome }}" loading="lazy">{% if p.link %}</a>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </div>
+  <p class="copyright">Copyright {{ "now" | dataAnno }} © {{ sito.nome }}. Tutti i diritti riservati.</p>
+</footer>

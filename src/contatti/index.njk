@@ -1,0 +1,27 @@
+---
+layout: base.njk
+title: Contatti
+description: Scrivi a Beto per collaborazioni, domande o proposte.
+permalink: /contatti/
+---
+<h1 class="pagina-titolo">Contatti</h1>
+<p>Per collaborazioni, domande o proposte scrivimi qui: ti rispondo appena posso.</p>
+{%- if contatti.chiave_modulo %}
+<form class="modulo" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="{{ contatti.chiave_modulo }}">
+  <input type="hidden" name="subject" value="Nuovo messaggio dal sito {{ sito.nome }}">
+  <input type="hidden" name="from_name" value="{{ sito.nome }}">
+  <input type="hidden" name="redirect" value="{{ sito.url }}/contatti/grazie/">
+  <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off">
+  <label for="m-nome">Nome</label>
+  <input id="m-nome" type="text" name="name" required autocomplete="name">
+  <label for="m-email">Email</label>
+  <input id="m-email" type="email" name="email" required autocomplete="email">
+  <label for="m-msg">Messaggio</label>
+  <textarea id="m-msg" name="message" rows="7" required></textarea>
+  <label class="consenso"><input type="checkbox" name="consenso_privacy" value="sì" required> Ho letto l’<a href="/privacy/" target="_blank">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta.</label>
+  <button class="pulsante pulsante-pieno" type="submit">Invia messaggio</button>
+</form>
+{%- else %}
+<p class="avviso">Il modulo di contatto sarà attivo a breve. Nel frattempo scrivimi a <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>.</p>
+{%- endif %}

@@ -1,0 +1,21 @@
+{%- set slide = collections.articoli | perSlider %}
+{%- if slide.length %}
+<section class="slider" aria-roledescription="carosello" aria-label="Articoli in evidenza">
+  <div class="slider-binario" tabindex="0">
+    {%- for a in slide %}
+    <a class="slide" href="{{ a.url }}" aria-roledescription="slide" aria-label="{{ loop.index }} di {{ slide.length }}: {{ a.data.title }}">
+      {%- if a.data.immagine %}<img src="{{ a.data.immagine }}" alt="" {% if not loop.first %}loading="lazy"{% endif %}>{% endif %}
+      <span class="slide-testo">
+        <span class="slide-etichetta">{{ "Ultimo articolo" if loop.first else "In evidenza" }}</span>
+        <span class="slide-titolo">{{ a.data.title }}</span>
+        {%- if a.data.description %}<span class="slide-sommario">{{ a.data.description }}</span>{% endif %}
+      </span>
+    </a>
+    {%- endfor %}
+  </div>
+  {%- if slide.length > 1 %}
+  <button class="slider-freccia prec" type="button" aria-label="Slide precedente">‹</button>
+  <button class="slider-freccia succ" type="button" aria-label="Slide successiva">›</button>
+  {%- endif %}
+</section>
+{%- endif %}

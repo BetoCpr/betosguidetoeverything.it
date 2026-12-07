@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: Informativa sulla privacy
+permalink: /privacy/
+eleventyExcludeFromCollections: true
+---
+<h1 class="pagina-titolo">Informativa sulla privacy</h1>
+<div class="testo">
+
+<p><em>Testo di base da verificare: non sostituisce una consulenza legale.</em></p>
+
+<h2>Titolare del trattamento</h2>
+<p>{{ contatti.nome }}{% if contatti.indirizzo %}, {{ contatti.indirizzo }}{% endif %} — email: <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>.</p>
+
+<h2>Quali dati raccogliamo</h2>
+<p>Il sito non usa cookie di profilazione né strumenti di tracciamento pubblicitario. Raccoglie dati personali solo quando li invii tu tramite il modulo di contatto: nome, indirizzo email e testo del messaggio.</p>
+
+<h2>Perché e per quanto tempo</h2>
+<p>I dati del modulo servono solo a rispondere al tuo messaggio. Sono conservati per il tempo necessario a gestire la richiesta e non vengono ceduti a terzi per finalità commerciali.</p>
+
+<h2>Fornitori che trattano i dati</h2>
+<ul>
+<li><strong>Cloudflare</strong>, che ospita il sito e gestisce il traffico (registri tecnici delle connessioni).</li>
+<li><strong>Web3Forms</strong>, che recapita via email i messaggi inviati con il modulo di contatto.</li>
+</ul>
+
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli o cancellarli scrivendo a <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali.</p>
+
+</div>

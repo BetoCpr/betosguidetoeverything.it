@@ -1,3 +1,5 @@
+import markdownIt from "markdown-it";
+
 export default function (eleventyConfig) {
   // File copiati così come sono, senza elaborazione
   eleventyConfig.addPassthroughCopy("src/assets");
@@ -5,25 +7,45 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/_headers");
   eleventyConfig.addPassthroughCopy("src/manifest.webmanifest");
   eleventyConfig.addPassthroughCopy("src/favicon.ico");
+  // Fu.MBLE è già un sito completo: non va elaborato come template
+  eleventyConfig.ignores.add("src/fumble/**");
   // Pannello per scrivere gli articoli (Sveltia CMS)
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.ignores.add("src/admin/**");
-  // Fu.mble è già un sito completo: non va elaborato come template
-  eleventyConfig.ignores.add("src/fumble/**");
 
-  // Articoli: tutti i file .md in src/articoli, dal più recente
+  const md = markdownIt({ html: true, linkify: true, typographer: true });
+  eleventyConfig.addFilter("md", (s) => (s ? md.render(String(s)) : ""));
+
+  // Articoli pubblicati, dal più recente
   eleventyConfig.addCollection("articoli", (api) =>
     api.getFilteredByGlob("src/articoli/*.md")
       .filter((a) => !a.data.bozza)
       .sort((a, b) => b.date - a.date)
   );
 
-  // Data in italiano, es. "6 dicembre 2026"
+  // Slider della home: l'ultimo articolo + fino a 3 articoli "in evidenza"
+  eleventyConfig.addFilter("perSlider", (arr) => {
+    if (!arr.length) return [];
+    const [primo, ...resto] = arr;
+    return [primo, ...resto.filter((a) => a.data.evidenza).slice(0, 3)];
+  });
+  eleventyConfig.addFilter("perCategoria", (arr, nome) =>
+    arr.filter((a) => Array.isArray(a.data.categorie) && a.data.categorie.includes(nome))
+  );
+
+  // Indirizzo di una categoria: "Risorse & Homebrew" -> "risorse-homebrew"
+  eleventyConfig.addFilter("slugCat", (n) =>
+    String(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+  );
+
   const fmt = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Rome" });
   eleventyConfig.addFilter("dataIt", (d) => fmt.format(d));
   eleventyConfig.addFilter("dataIso", (d) => d.toISOString().slice(0, 10));
   eleventyConfig.addFilter("dataAnno", () => new Date().getFullYear());
   eleventyConfig.addFilter("primi", (arr, n) => arr.slice(0, n));
+  eleventyConfig.addFilter("dopo", (arr, n) => arr.slice(n));
+  eleventyConfig.addFilter("nomeFile", (p) => String(p).split("/").pop());
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

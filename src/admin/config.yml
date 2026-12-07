@@ -29,14 +29,105 @@ collections:
       - { name: title, label: Titolo, widget: string }
       - { name: description, label: Riassunto, widget: text, hint: "Una frase: compare nell’elenco e nelle anteprime dei link" }
       - { name: date, label: Data, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - name: categorie
+        label: Categorie
+        widget: relation
+        collection: impostazioni
+        file: categorie
+        value_field: "categorie.*.nome"
+        search_fields: ["categorie.*.nome"]
+        display_fields: ["categorie.*.nome"]
+        multiple: true
+        required: false
+      - { name: evidenza, label: In evidenza nello slider della home, widget: boolean, default: false, required: false }
       - { name: immagine, label: Immagine di copertina, widget: image, required: false }
       - { name: immagine_alt, label: Descrizione dell’immagine, widget: string, required: false }
       - { name: bozza, label: Bozza (non pubblicare ancora), widget: boolean, default: false, required: false }
       - { name: body, label: Testo, widget: markdown }
+      - name: allegati
+        label: File da scaricare
+        label_singular: File
+        widget: list
+        required: false
+        fields:
+          - { name: nome, label: Nome del file da mostrare, widget: string }
+          - { name: file, label: File, widget: file, media_folder: /src/assets/download, public_folder: /assets/download }
 
   - name: impostazioni
-    label: Annunci
+    label: Impostazioni
     files:
+      - name: categorie
+        label: Categorie
+        file: src/_data/elenco_categorie.json
+        format: json
+        fields:
+          - name: categorie
+            label: Categorie
+            label_singular: Categoria
+            widget: list
+            fields:
+              - { name: nome, label: Nome, widget: string, hint: "Se cambi il nome di una categoria, ricordati di aggiornarla negli articoli che la usano" }
+      - name: uscite
+        label: Uscite in programma & recenti
+        file: src/_data/uscite.json
+        format: json
+        media_folder: /src/assets/uscite
+        public_folder: /assets/uscite
+        fields:
+          - name: mesi
+            label: Mesi
+            label_singular: Mese
+            widget: list
+            fields:
+              - { name: mese, label: Mese, widget: string, hint: "Es. Gennaio 2027" }
+              - name: libri
+                label: Uscite del mese
+                label_singular: Uscita
+                widget: list
+                fields:
+                  - { name: titolo, label: Titolo, widget: string }
+                  - { name: immagine, label: Copertina, widget: image, media_folder: /src/assets/uscite, public_folder: /assets/uscite }
+                  - { name: link, label: Link per acquistarlo, widget: string, required: false }
+      - name: profilo
+        label: Chi sono e social
+        file: src/_data/profilo.json
+        format: json
+        fields:
+          - { name: titolo, label: Titolo, widget: string }
+          - { name: foto, label: Foto, widget: image }
+          - { name: testo, label: Testo, widget: markdown }
+          - name: social
+            label: Social
+            widget: list
+            allow_add: false
+            fields:
+              - { name: rete, label: Rete, widget: select, options: [facebook, instagram, tiktok, linkedin] }
+              - { name: url, label: Indirizzo del profilo, widget: string, required: false }
+      - name: contatti
+        label: Contatti
+        file: src/_data/contatti.json
+        format: json
+        fields:
+          - { name: nome, label: Nome, widget: string }
+          - { name: indirizzo, label: Indirizzo, widget: string, required: false }
+          - { name: telefono, label: Telefono, widget: string, required: false }
+          - { name: email, label: Email, widget: string }
+          - { name: chiave_modulo, label: Chiave del modulo di contatto (Web3Forms), widget: string, required: false }
+      - name: partner
+        label: Partner
+        file: src/_data/partner.json
+        format: json
+        media_folder: /src/assets/partner
+        public_folder: /assets/partner
+        fields:
+          - name: partner
+            label: Partner
+            label_singular: Partner
+            widget: list
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: logo, label: Logo, widget: image, media_folder: /src/assets/partner, public_folder: /assets/partner }
+              - { name: link, label: Link, widget: string, required: false }
       - name: annunci
         label: Annunci pubblicitari
         file: src/_data/annunci.json

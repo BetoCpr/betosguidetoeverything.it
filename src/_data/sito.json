@@ -1,6 +1,14 @@
 {
   "nome": "Beto’s Guide to Everything",
   "url": "https://betosguidetoeverything.it",
-  "descrizione": "Notizie, idee e piccole web app di Beto.",
-  "lingua": "it"
+  "descrizione": "Il blog di Beto su D&D: setting, avventure, risorse, homebrew e notizie.",
+  "lingua": "it",
+  "paypal": "https://www.paypal.com/paypalme/betocap?locale.x=it_IT&country.x=IT",
+  "menu": [
+    { "testo": "Home", "url": "/" },
+    { "testo": "Articoli", "url": "/articoli/" },
+    { "testo": "Risorse", "url": "/categorie/risorse-homebrew/" },
+    { "testo": "Web App", "url": "/web-app/" },
+    { "testo": "Contatti", "url": "/contatti/" }
+  ]
 }

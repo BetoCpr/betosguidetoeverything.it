@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Cerca
+permalink: /cerca/
+pagefind: true
+eleventyExcludeFromCollections: true
+---
+<h1 class="pagina-titolo">Cerca negli articoli</h1>
+<div id="ricerca"></div>
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    var ui = new PagefindUI({ element: "#ricerca", showSubResults: true, showImages: true, resetStyles: false,
+      translations: { clear_search: "Cancella", placeholder: "Cerca negli articoli…" } });
+    var q = new URLSearchParams(location.search).get("q");
+    if (q) ui.triggerSearch(q);
+  });
+</script>

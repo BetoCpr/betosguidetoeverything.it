@@ -1,0 +1,14 @@
+{#- Elenco di articoli: il primo grande (se primoGrande), gli altri a due colonne. Variabile: lista #}
+{%- if lista.length %}
+  {%- if primoGrande %}
+    {%- set a = lista[0] %}{% set grande = true %}{% include "scheda.njk" %}{% set grande = false %}
+    {%- set resto = lista | dopo(1) %}
+  {%- else %}{% set resto = lista %}{% endif %}
+  {%- if resto.length %}
+  <div class="griglia">
+    {%- for a in resto %}{% include "scheda.njk" %}{% endfor %}
+  </div>
+  {%- endif %}
+{%- else %}
+  <p class="vuoto">Ancora nessun articolo.</p>
+{%- endif %}

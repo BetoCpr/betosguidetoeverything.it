@@ -1,19 +1,21 @@
 ---
 layout: base.njk
+slider: true
 ---
-<section class="intro">
-  <h1>{{ sito.nome }}</h1>
-  <p>{{ sito.descrizione }}</p>
-</section>
+<h1 class="vh">{{ sito.nome }}</h1>
+{#- Il primo articolo è già nello slider: l'elenco parte dal secondo #}
+{%- set lista = collections.articoli | dopo(1) | primi(7) %}
+{%- set primoGrande = true %}
+{% include "griglia.njk" %}
+{%- if collections.articoli.length > 8 %}
+<p class="altri"><a class="pulsante pulsante-largo" href="/articoli/pagina/2/">Altri articoli</a></p>
+{%- endif %}
 
-<section>
-  <h2>Ultimi articoli</h2>
-  {%- set lista = collections.articoli | primi(5) %}
-  {%- include "elenco.njk" %}
-  <p><a href="/articoli/">Tutti gli articoli →</a></p>
-</section>
-
-<section>
-  <h2>Web app</h2>
-  {%- include "app.njk" %}
+<section class="app-home">
+  <h2 class="titoletto-centro">Hai già provato le mie App per le tue sessioni?</h2>
+  {%- for w in webapp %}
+  <a class="app-banner" href="{{ w.url }}" target="_blank" rel="noopener">
+    {%- if w.banner %}<img src="{{ w.banner }}" alt="{{ w.nome }}: {{ w.descrizione }}" width="587" height="140" loading="lazy">{% else %}<span>{{ w.nome }}</span>{% endif %}
+  </a>
+  {%- endfor %}
 </section>

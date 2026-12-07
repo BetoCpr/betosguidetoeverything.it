@@ -3,6 +3,7 @@
     "nome": "Fu.MBLE",
     "url": "/fumble/",
     "icona": "/assets/fumble-icon.png",
+    "banner": "/assets/img/fumble-banner.webp",
     "descrizione": "Carte Fumble casuali compatibili con la 5.5e (Edizione 2024). In italiano e in inglese.",
     "lingue": "IT · EN"
   }

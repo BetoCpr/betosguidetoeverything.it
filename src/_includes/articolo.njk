@@ -1,15 +1,27 @@
 ---
 layout: base.njk
+tipo: articolo
 ---
-<article class="articolo">
-  <header>
-    <p class="data"><time datetime="{{ page.date | dataIso }}">{{ page.date | dataIt }}</time></p>
-    <h1>{{ title }}</h1>
-    {%- if description %}<p class="sommario">{{ description }}</p>{% endif %}
-  </header>
-  {%- if immagine %}<img class="copertina" src="{{ immagine }}" alt="{{ immagine_alt or '' }}">{% endif %}
+<article class="articolo" data-pagefind-body>
+  {%- if immagine %}<img class="articolo-copertina" src="{{ immagine }}" alt="{{ immagine_alt or '' }}" data-pagefind-meta="image[src]">{% else %}<span hidden data-pagefind-meta="image:/assets/img/logo-testata.webp"></span>{% endif %}
+  <p class="scheda-meta" data-pagefind-ignore>
+    {%- for c in categorie %}<a href="/categorie/{{ c | slugCat }}/" data-pagefind-ignore>{{ c }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    {%- if categorie and categorie.length %} · {% endif %}<time datetime="{{ page.date | dataIso }}">{{ page.date | dataIt }}</time>
+  </p>
+  <h1 class="articolo-titolo">{{ title }}</h1>
+  {%- if description %}<p class="articolo-sommario">{{ description }}</p>{% endif %}
   <div class="testo">
 {{ content | safe }}
   </div>
+  {%- if allegati and allegati.length %}
+  <section class="allegati" data-pagefind-ignore>
+    <h2 class="titoletto">Da scaricare</h2>
+    <ul>
+      {%- for f in allegati %}{% if f.file %}
+      <li><a class="pulsante pulsante-scarica" href="{{ f.file }}" download>⬇ {{ f.nome or (f.file | nomeFile) }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </section>
+  {%- endif %}
 </article>
 <p class="indietro"><a href="/articoli/">← Tutti gli articoli</a></p>

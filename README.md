@@ -7,45 +7,35 @@ Sito di **betosguidetoeverything.it**: blog in italiano, annunci propri e web ap
 
 ```
 src/
-  index.njk            Home
-  articoli/            Un file .md per articolo
-  web-app.njk          Pagina delle web app
+  index.njk            Home (slider, articoli, app)
+  articoli/            Un file .md per articolo (+ elenco paginato)
+  categoria.njk        Una pagina per ogni categoria (/categorie/…/)
+  contatti/            Contatti con modulo (Web3Forms) e pagina di ringraziamento
+  cerca.njk, privacy.njk, web-app.njk
   fumble/              Fu.MBLE, copiato così com’è (non modificare a mano)
-  _data/
-    sito.json          Nome, indirizzo e descrizione del sito
-    webapp.json        Elenco delle web app
-    annunci.json       Banner pubblicitari
-  _includes/           Modelli delle pagine
-  assets/              Stile, logo, immagini
+  admin/               Pannello (Sveltia CMS)
+  _data/               Dati modificabili dal pannello: sito, categorie, uscite,
+                       profilo, contatti, partner, annunci, web app
+  _includes/           Modelli: testata, colonne laterali, schede, slider, footer
+  assets/              Stile, font, immagini, file da scaricare
 ```
 
-## Scrivere un articolo (da GitHub, anche dal telefono)
+## Scrivere articoli e modificare il sito: il pannello
 
-1. Apri la cartella `src/articoli` su GitHub e scegli **Add file → Create new file**.
-2. Chiama il file con il nome che vuoi nell’indirizzo, ad esempio `nuova-campagna.md`
-   (minuscole, trattini, niente spazi né accenti). L’articolo sarà su `/articoli/nuova-campagna/`.
-3. In cima al file metti:
+Vai su **https://betosguidetoeverything.it/admin** e accedi con **Sign In Using Access Token**
+(token GitHub "fine-grained" con permesso *Contents: Read and write* solo su questo repository).
 
-   ```
-   ---
-   title: Il titolo dell’articolo
-   description: Una frase di riassunto (compare nell’elenco e nelle anteprime dei link)
-   date: 2026-12-06
-   ---
+Dal pannello si gestiscono:
+- **Articoli**: titolo, riassunto, data, categorie, immagine, "in evidenza nello slider", bozza, testo, file da scaricare;
+- **Impostazioni**: categorie, uscite in programma (copertine e link), chi sono e social, contatti
+  (compresa la chiave del modulo Web3Forms), partner, annunci.
 
-   Qui il testo dell’articolo.
-   ```
+Ogni salvataggio ripubblica il sito in circa un minuto.
 
-4. Facoltativi: `immagine: /assets/articoli/foto.jpg` (copertina e anteprima del link),
-   `immagine_alt: descrizione della foto`, `bozza: true` (l’articolo non viene pubblicato).
-5. Salva con **Commit changes**: dopo un paio di minuti l’articolo è online.
-
-Le immagini vanno in `src/assets/articoli/` (meglio JPG o WebP sotto i 300 KB).
-
-## Annunci
-
-In `src/_data/annunci.json` ogni annuncio ha immagine, testo alternativo e link.
-Con `"attivo": true` compare nella colonna laterale (su telefono, in fondo alla pagina).
+### Come funziona la home
+- Lo **slider** mostra l'ultimo articolo pubblicato più fino a 3 articoli segnati "in evidenza".
+- Sotto, gli articoli successivi (il primo grande, gli altri a due colonne).
+- La **ricerca** (Pagefind) indicizza solo gli articoli, a ogni pubblicazione.
 
 ## Pubblicazione su Cloudflare
 

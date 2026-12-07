@@ -1,0 +1,9 @@
+{%- set conLink = [] %}
+{%- for s in profilo.social %}{% if s.url %}{% set conLink = (conLink.push(s), conLink) %}{% endif %}{% endfor %}
+{%- if conLink.length %}
+<ul class="social">
+  {%- for s in conLink %}
+  <li><a href="{{ s.url }}" target="_blank" rel="noopener me" aria-label="{{ s.rete | capitalize }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icone[s.rete] }}"/></svg></a></li>
+  {%- endfor %}
+</ul>
+{%- endif %}

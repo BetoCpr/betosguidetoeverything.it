@@ -1,9 +1,20 @@
 ---
 layout: base.njk
 title: Articoli
-permalink: /articoli/
+pagination:
+  data: collections.articoli
+  size: 10
+  alias: lista
+permalink: "articoli/{% if pagination.pageNumber > 0 %}pagina/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
 eleventyExcludeFromCollections: true
 ---
-<h1>Articoli</h1>
-{%- set lista = collections.articoli %}
-{% include "elenco.njk" %}
+<h1 class="pagina-titolo">Articoli{% if pagination.pageNumber > 0 %} <small>· pagina {{ pagination.pageNumber + 1 }}</small>{% endif %}</h1>
+{%- set primoGrande = false %}
+{% include "griglia.njk" %}
+{%- if pagination.pages.length > 1 %}
+<nav class="paginazione" aria-label="Pagine degli articoli">
+  {%- if pagination.href.previous %}<a class="pulsante" href="{{ pagination.href.previous }}">← Più recenti</a>{% endif %}
+  <span>Pagina {{ pagination.pageNumber + 1 }} di {{ pagination.pages.length }}</span>
+  {%- if pagination.href.next %}<a class="pulsante" href="{{ pagination.href.next }}">Meno recenti →</a>{% endif %}
+</nav>
+{%- endif %}

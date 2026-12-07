@@ -1,0 +1,15 @@
+---
+layout: base.njk
+pagination:
+  data: elenco_categorie.categorie
+  size: 1
+  alias: cat
+permalink: "categorie/{{ cat.nome | slugCat }}/"
+eleventyComputed:
+  title: "{{ cat.nome }}"
+eleventyExcludeFromCollections: true
+---
+<h1 class="pagina-titolo"><small>Categoria</small> {{ cat.nome }}</h1>
+{%- set lista = collections.articoli | perCategoria(cat.nome) %}
+{%- set primoGrande = false %}
+{% include "griglia.njk" %}

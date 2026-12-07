@@ -1,0 +1,18 @@
+{#- Scheda di un articolo. Variabili: a (articolo), grande (true/false) #}
+<article class="scheda{% if grande %} scheda-grande{% endif %}">
+  <a class="scheda-img" href="{{ a.url }}" tabindex="-1" aria-hidden="true">
+    {%- if a.data.immagine %}
+    <img src="{{ a.data.immagine }}" alt="" loading="lazy">
+    {%- else %}
+    <span class="segnaposto"><img src="/assets/img/logo-testata.webp" alt=""></span>
+    {%- endif %}
+  </a>
+  <p class="scheda-meta">
+    {%- set cats = a.data.categorie if (a.data.categorie and a.data.categorie.length is defined and a.data.categorie.length) else [] %}
+    {%- for c in cats %}<a href="/categorie/{{ c | slugCat }}/">{{ c }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    {%- if cats.length %} · {% endif %}<time datetime="{{ a.date | dataIso }}">{{ a.date | dataIt }}</time>
+  </p>
+  <h3 class="scheda-titolo"><a href="{{ a.url }}">{{ a.data.title }}</a></h3>
+  {%- if a.data.description %}<p class="scheda-sommario">{{ a.data.description }}</p>{% endif %}
+  <a class="pulsante" href="{{ a.url }}">Leggi<span class="vh"> “{{ a.data.title }}”</span></a>
+</article>
