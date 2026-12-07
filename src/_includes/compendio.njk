@@ -15,7 +15,7 @@ layout: base.njk
   {%- if g.nome %}<h2 class="compendio-gruppo">{{ etichetta_gruppo + ": " if etichetta_gruppo }}{{ g.nome }} <small>({{ g.voci.length }})</small></h2>{% endif %}
   <div class="tabella-scorre">
   <table class="tabella">
-    <thead><tr><th scope="col">Nome</th><th scope="col">Manuale</th>{% if conNote %}<th scope="col">{{ etichetta_note or "Note" }}</th>{% endif %}</tr></thead>
+    <thead><tr><th scope="col">Nome</th><th scope="col">{{ etichetta_fonte or "Manuale" }}</th>{% if conNote %}<th scope="col">{{ etichetta_note or "Note" }}</th>{% endif %}</tr></thead>
     <tbody>
       {%- for v in g.voci %}
       <tr>
