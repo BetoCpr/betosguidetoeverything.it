@@ -1,58 +1,238 @@
 ---
-title: "Tutte le specie di D&D 5.5e"
-description: "Tutte le specie giocabili della 5.5e (edizione 2024), divise per manuale, con le sottospecie e se sono ammesse in Adventurers League."
-ordine: 1
+title: Tutte le specie di D&D 5.5e
+description: Tutte le specie giocabili della 5.5e (edizione 2024), divise per manuale, con le sottospecie e se sono ammesse in Adventurers League.
 aggiornato: 2026-12-07
-bozza: true
-etichetta_gruppo: ""
-etichetta_fonte: "Sottospecie"
-etichetta_note: "Adventurers League"
+ordine: 1
+bozza: false
+etichetta_gruppo: ''
+etichetta_note: Adventurers League
 voci:
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Aasimar", fonte: "—", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Dragonborn", fonte: "Colorazioni metalliche o cromatiche", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Dwarf", fonte: "—", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Elf", fonte: "Drow, High Elf, Wood Elf", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Gnome", fonte: "Forest Gnome, Rock Gnome", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Goliath", fonte: "Discendenza dei giganti: nuvole, fuoco, ghiaccio, colline, pietra, tempesta", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Halfling", fonte: "—", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Human", fonte: "—", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Orc", fonte: "—", note: "Sì" }
-  - { gruppo: "Manuale del Giocatore 2024 (PHB 2024)", nome: "Tiefling", fonte: "Abyssal, Chthonic, Infernal", note: "Sì" }
-  - { gruppo: "Ravenloft: The Horror Within", nome: "Dhampir", fonte: "—", note: "Sì" }
-  - { gruppo: "Ravenloft: The Horror Within", nome: "Hexblood", fonte: "—", note: "Sì" }
-  - { gruppo: "Ravenloft: The Horror Within", nome: "Lupin", fonte: "—", note: "Sì" }
-  - { gruppo: "Ravenloft: The Horror Within", nome: "Reborn", fonte: "—", note: "Sì" }
-  - { gruppo: "Lorwyn: First Light", nome: "Boggart", fonte: "—", note: "Sì" }
-  - { gruppo: "Lorwyn: First Light", nome: "Elf", fonte: "—", note: "Sì" }
-  - { gruppo: "Lorwyn: First Light", nome: "Faerie", fonte: "—", note: "Sì" }
-  - { gruppo: "Lorwyn: First Light", nome: "Flamekin", fonte: "—", note: "Sì" }
-  - { gruppo: "Lorwyn: First Light", nome: "Kithkin", fonte: "—", note: "Sì" }
-  - { gruppo: "Lorwyn: First Light", nome: "Lorwyn Changeling", fonte: "—", note: "Sì" }
-  - { gruppo: "Lorwyn: First Light", nome: "Rimekin", fonte: "—", note: "Sì" }
-  - { gruppo: "Eberron: Forge of the Artificer", nome: "Changeling", fonte: "—", note: "Sì" }
-  - { gruppo: "Eberron: Forge of the Artificer", nome: "Kalashtar", fonte: "—", note: "Sì" }
-  - { gruppo: "Eberron: Forge of the Artificer", nome: "Khoravar (l’ex Mezzelfo)", fonte: "—", note: "Sì" }
-  - { gruppo: "Eberron: Forge of the Artificer", nome: "Shifter", fonte: "—", note: "Sì" }
-  - { gruppo: "Eberron: Forge of the Artificer", nome: "Warforged", fonte: "—", note: "Sì" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Dracthyr", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Draenei", fonte: "Draenei, Krokul, Lightforged", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Dwarf", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Earthen", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Elf", fonte: "Blood Elf, High Elf, Night Elf, Nightborne, Void Elf", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Forsaken", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Gnome", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Goblin", fonte: "—", note: "Sì" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Haranir", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Human", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Mechagnome", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Orc", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Pandaren", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Tauren", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Troll", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Vulpera", fonte: "—", note: "No" }
-  - { gruppo: "D&D: World of Warcraft", nome: "Worgen", fonte: "—", note: "No" }
-  - { gruppo: "D&D Beyond Drops", nome: "Bariaur", fonte: "—", note: "Sì" }
-  - { gruppo: "D&D Beyond Drops", nome: "Duskling", fonte: "—", note: "Sì" }
+  - nome: Aasimar
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Dragonborn
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: Colorazioni metalliche o cromatiche
+    link: ''
+    note: Sì
+  - nome: Dwarf
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Elf
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: Drow, High Elf, Wood Elf
+    link: ''
+    note: Sì
+  - nome: Gnome
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: Forest Gnome, Rock Gnome
+    link: ''
+    note: Sì
+  - nome: Goliath
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: 'Discendenza dei giganti: nuvole, fuoco, ghiaccio, colline, pietra, tempesta'
+    link: ''
+    note: Sì
+  - nome: Halfling
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Human
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Orc
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Tiefling
+    gruppo: Manuale del Giocatore 2024 (PHB 2024)
+    fonte: Abyssal, Chthonic, Infernal
+    link: ''
+    note: Sì
+  - nome: Dhampir
+    gruppo: 'Ravenloft: The Horror Within'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Hexblood
+    gruppo: 'Ravenloft: The Horror Within'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Lupin
+    gruppo: 'Ravenloft: The Horror Within'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Reborn
+    gruppo: 'Ravenloft: The Horror Within'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Boggart
+    gruppo: 'Lorwyn: First Light'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Elf
+    gruppo: 'Lorwyn: First Light'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Faerie
+    gruppo: 'Lorwyn: First Light'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Flamekin
+    gruppo: 'Lorwyn: First Light'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Kithkin
+    gruppo: 'Lorwyn: First Light'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Lorwyn Changeling
+    gruppo: 'Lorwyn: First Light'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Rimekin
+    gruppo: 'Lorwyn: First Light'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Changeling
+    gruppo: 'Eberron: Forge of the Artificer'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Kalashtar
+    gruppo: 'Eberron: Forge of the Artificer'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Khoravar (l’ex Mezzelfo)
+    gruppo: 'Eberron: Forge of the Artificer'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Shifter
+    gruppo: 'Eberron: Forge of the Artificer'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Warforged
+    gruppo: 'Eberron: Forge of the Artificer'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Dracthyr
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Draenei
+    gruppo: 'D&D: World of Warcraft'
+    fonte: Draenei, Krokul, Lightforged
+    link: ''
+    note: 'No'
+  - nome: Dwarf
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Earthen
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Elf
+    gruppo: 'D&D: World of Warcraft'
+    fonte: Blood Elf, High Elf, Night Elf, Nightborne, Void Elf
+    link: ''
+    note: 'No'
+  - nome: Forsaken
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Gnome
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Goblin
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Haranir
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Human
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Mechagnome
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Orc
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Pandaren
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Tauren
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Troll
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Vulpera
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Worgen
+    gruppo: 'D&D: World of Warcraft'
+    fonte: —
+    link: ''
+    note: 'No'
+  - nome: Bariaur
+    gruppo: D&D Beyond Drops
+    fonte: —
+    link: ''
+    note: Sì
+  - nome: Duskling
+    gruppo: D&D Beyond Drops
+    fonte: —
+    link: ''
+    note: Sì
+etichetta_fonte: Sottospecie
 ---
 
 Facciamo subito chiarezza: nella 5.5e (edizione 2024) le **Razze** sono diventate **Specie**. Perché? Perché “Razza” suonava razzista, mentre “Specie” è… *specieale*. Ok, la smetto.
