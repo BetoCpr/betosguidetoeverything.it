@@ -51,7 +51,7 @@ Ultimo aggiornamento: 7 dicembre 2026.
   **Risorse** nel menu = categoria “Risorse & Homebrew”.
 - `compendio/*.md` pagine del Compendio 5.5e (tabelle raggruppate per `gruppo`, colonne con titolo configurabile);
   `compendio/index.njk` indice.
-- `contatti/` modulo + pagina “grazie”; `cerca.njk` ricerca; `privacy.njk` informativa (testo base, da far verificare);
+- `contatti/` modulo + pagina “grazie”; `cerca.njk` ricerca; `privacy.njk` informativa (art. 13 GDPR, aggiornata il 7/12/2026);
   `web-app.njk`; `404.njk`.
 - `_data/`: `sito.json` (nome, descrizione, PayPal, **menu**), `elenco_categorie.json` (si chiama così per non scontrarsi
   con il campo `categorie` degli articoli), `uscite.json`, `profilo.json` (bio e social), `contatti.json`, `partner.json`,
