@@ -13,6 +13,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.ignores.add("src/admin/**");
 
+  // Articoli e pagine segnati come bozza: non vengono proprio pubblicati
+  eleventyConfig.addPreprocessor("bozze", "md", (data) => {
+    if (data.bozza) return false;
+  });
+
   const md = markdownIt({ html: true, linkify: true, typographer: true });
   eleventyConfig.addFilter("md", (s) => (s ? md.render(String(s)) : ""));
 
@@ -22,6 +27,25 @@ export default function (eleventyConfig) {
       .filter((a) => !a.data.bozza)
       .sort((a, b) => b.date - a.date)
   );
+
+  // Pagine del Compendio 5.5e pubblicate, nell'ordine scelto
+  eleventyConfig.addCollection("compendio", (api) =>
+    api.getFilteredByGlob("src/compendio/*.md")
+      .filter((p) => !p.data.bozza)
+      .sort((a, b) => (a.data.ordine || 99) - (b.data.ordine || 99))
+  );
+  // Voci del compendio raggruppate (es. sottoclassi per classe), nell'ordine in cui compaiono
+  eleventyConfig.addFilter("gruppi", (voci) => {
+    const out = [];
+    for (const v of voci || []) {
+      const nome = (v.gruppo || "").trim();
+      let g = out.find((x) => x.nome === nome);
+      if (!g) out.push((g = { nome, voci: [] }));
+      g.voci.push(v);
+    }
+    return out;
+  });
+  eleventyConfig.addFilter("conNote", (voci) => (voci || []).some((v) => v.note));
 
   // Slider della home: l'ultimo articolo + fino a 3 articoli "in evidenza"
   eleventyConfig.addFilter("perSlider", (arr) => {

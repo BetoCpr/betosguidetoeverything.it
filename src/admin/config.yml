@@ -53,6 +53,38 @@ collections:
           - { name: nome, label: Nome del file da mostrare, widget: string }
           - { name: file, label: File, widget: file, media_folder: /src/assets/download, public_folder: /assets/download }
 
+  - name: compendio
+    label: Compendio 5.5e
+    label_singular: Pagina del compendio
+    folder: src/compendio
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [ordine, title]
+    summary: "{{title}}"
+    preview_path: "compendio/{{slug}}/"
+    fields:
+      - { name: title, label: Titolo, widget: string }
+      - { name: description, label: Descrizione, widget: text }
+      - { name: aggiornato, label: Aggiornato al, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { name: ordine, label: Ordine nella pagina Compendio, widget: number, value_type: int, default: 10 }
+      - { name: bozza, label: Bozza (non pubblicare ancora), widget: boolean, default: true, required: false }
+      - { name: etichetta_gruppo, label: Nome dei gruppi (es. Classe), widget: string, required: false, hint: "Le voci con lo stesso gruppo finiscono nella stessa tabella. Lascia vuoto per un'unica tabella." }
+      - { name: etichetta_note, label: Titolo della colonna note, widget: string, required: false, default: Note }
+      - { name: body, label: Testo introduttivo (facoltativo), widget: markdown, required: false }
+      - name: voci
+        label: Voci
+        label_singular: Voce
+        widget: list
+        summary: "{{fields.gruppo}} · {{fields.nome}}"
+        fields:
+          - { name: nome, label: Nome, widget: string }
+          - { name: gruppo, label: Gruppo (es. la classe), widget: string, required: false }
+          - { name: fonte, label: Manuale, widget: string, required: false }
+          - { name: link, label: Link alla fonte, widget: string, required: false }
+          - { name: note, label: Note, widget: string, required: false }
+
   - name: impostazioni
     label: Impostazioni
     files:

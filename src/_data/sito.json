@@ -8,6 +8,7 @@
     { "testo": "Home", "url": "/" },
     { "testo": "Articoli", "url": "/articoli/" },
     { "testo": "Risorse", "url": "/categorie/risorse-homebrew/" },
+    { "testo": "Compendio 5.5e", "url": "/compendio/" },
     { "testo": "Web App", "url": "/web-app/" },
     { "testo": "Contatti", "url": "/contatti/" }
   ]

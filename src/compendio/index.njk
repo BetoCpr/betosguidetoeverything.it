@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Compendio 5.5e
+description: Elenchi aggiornati di specie, sottoclassi e manuali di D&D 5.5e (edizione 2024), per non doverli cercare in giro.
+permalink: /compendio/
+eleventyExcludeFromCollections: true
+---
+<h1 class="pagina-titolo">Compendio 5.5e</h1>
+<p>Elenchi aggiornati delle uscite di D&amp;D 5.5e (edizione 2024), per non doverli cercare in giro.</p>
+{%- if collections.compendio.length %}
+<ul class="compendio-elenco">
+  {%- for p in collections.compendio %}
+  <li><a href="{{ p.url }}"><strong>{{ p.data.title }}</strong>{% if p.data.voci and p.data.voci.length %} <small>({{ p.data.voci.length }})</small>{% endif %}<span>{{ p.data.description }}</span></a></li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="avviso">Gli elenchi sono in preparazione: torna a trovarci presto.</p>
+{%- endif %}

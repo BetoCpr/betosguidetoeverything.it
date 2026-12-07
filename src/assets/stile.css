@@ -149,6 +149,22 @@ a.copertina-uscita:hover img{opacity:.9}
 .modulo .consenso input{margin-top:.25rem}
 .modulo button{justify-self:start}
 
+/* Compendio */
+.compendio-elenco{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.compendio-elenco a{display:block;padding:1rem 1.1rem;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.compendio-elenco a:hover{border-color:var(--accento)}
+.compendio-elenco strong{font:600 1.15rem/1.2 var(--titoli)}
+.compendio-elenco small{color:var(--muted)}
+.compendio-elenco span{display:block;margin-top:.3rem;font-size:.9rem;color:var(--muted)}
+.compendio-gruppo{font:600 1.3rem/1.2 var(--titoli);margin:2rem 0 .6rem}
+.compendio-gruppo small{color:var(--muted);font-size:.85rem}
+.tabella-scorre{overflow-x:auto;margin-bottom:1.2rem}
+.tabella{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}
+.tabella th:nth-child(1){width:40%}.tabella th:nth-child(2){width:32%}
+.tabella th{text-align:left;font:600 .95rem/1.2 var(--titoli);background:var(--viola);color:#fff;padding:.55rem .7rem}
+.tabella td{padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tabella tr:nth-child(even) td{background:#faf9fc}
+
 /* ---------- Footer ---------- */
 .piede{margin-top:2rem}
 .fascia{background:var(--viola-scuro) url(/assets/img/fascia-dadi.webp) center/auto 100% repeat-x;min-height:13.25rem;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}

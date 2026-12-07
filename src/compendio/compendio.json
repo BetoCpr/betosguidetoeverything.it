@@ -1,0 +1,5 @@
+{
+  "layout": "compendio.njk",
+  "permalink": "/compendio/{{ page.fileSlug }}/",
+  "tipo": "compendio"
+}
