@@ -101,8 +101,8 @@ Ultimo aggiornamento: 7 dicembre 2026.
 
 ## In sospeso
 
-- Pagina **Specie** del Compendio: scritta in bozza, da far rileggere a Beto (verificare Goblin di World of Warcraft
-  “Adventurers League: Sì”, e dove si trova la regola di conversione delle vecchie razze).
+- Pagina **Specie** del Compendio: pubblicata. Il dato Adventurers League del Goblin di World of Warcraft è stato confermato corretto. Le voci non hanno ancora link.
 - Pagine **Sottoclassi** e **Manuali** del Compendio: vuote, in bozza.
-- Articoli di prova “Benvenuti” e “Prova”: da cancellare quando arrivano i primi articoli veri.
+- “Bentornati” (`benvenuto.md`) è un articolo vero, pubblicato. “Prova” (`prova.md`, in bozza, contiene solo “XXX”) è una prova: da sistemare o cancellare, non è una priorità.
+- Informativa privacy: mostra ancora “Testo di base da verificare”, da completare.
 - Eventuale menu a tendina se si aggiungono altre voci (su telefono il menu va già su due righe).
