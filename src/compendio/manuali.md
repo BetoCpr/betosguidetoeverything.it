@@ -3,7 +3,7 @@ title: "Tutti i manuali di D&D 5.5e"
 description: "Tutte le uscite della 5.5e (edizione 2024), in inglese e in italiano, in ordine cronologico."
 ordine: 3
 aggiornato: 2026-12-08
-bozza: true
+bozza: false
 formato: uscite
 amazon_avviso: "In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei."
 voci:
