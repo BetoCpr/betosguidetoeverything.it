@@ -74,7 +74,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969776?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/guida-del-dungeon-master-2024.webp
     data: 2025-06-30
     lingua: it
     tipologia: Manuale base
