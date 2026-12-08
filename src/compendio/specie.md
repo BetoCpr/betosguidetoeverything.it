@@ -58,22 +58,22 @@ voci:
     link: ''
     note: Sì
   - nome: Dhampir
-    gruppo: 'Ravenloft: The Horror Within'
+    gruppo: 'Ravenloft: The Horrors Within'
     fonte: —
     link: ''
     note: Sì
   - nome: Hexblood
-    gruppo: 'Ravenloft: The Horror Within'
+    gruppo: 'Ravenloft: The Horrors Within'
     fonte: —
     link: ''
     note: Sì
   - nome: Lupin
-    gruppo: 'Ravenloft: The Horror Within'
+    gruppo: 'Ravenloft: The Horrors Within'
     fonte: —
     link: ''
     note: Sì
   - nome: Reborn
-    gruppo: 'Ravenloft: The Horror Within'
+    gruppo: 'Ravenloft: The Horrors Within'
     fonte: —
     link: ''
     note: Sì

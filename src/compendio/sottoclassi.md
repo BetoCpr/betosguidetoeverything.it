@@ -28,7 +28,7 @@ voci:
     gruppo: Artefice
     fonte: 'Eberron: Forge of the Artificer'
     link: ''
-    note: 'Perché andare in mischia da solo come uno sfigato quando puoi portarti dietro un robot incazzato che morde le caviglie alla gente? Tu picchi col martello, lui picchia con tutto il resto. Ottimo secondo marziale che il Master sottovaluta finché non lo triti.'
+    note: 'Perché andare in mischia da solo come uno sfigato quando puoi portarti dietro un robot incazzato che morde le caviglie alla gente? Tu picchi col martello, lui picchia con tutto il resto. Ottimo secondo marziale che il DM sottovaluta finché non lo triti.'
   - nome: 'Cartographer'
     gruppo: Artefice
     fonte: 'Eberron: Forge of the Artificer'
@@ -43,7 +43,7 @@ voci:
     gruppo: Barbaro
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei un barbaro normale? No, sei una mietitrebbia sotto steroidi in piena frenesia. Entri in rage e meni più forte di qualsiasi altro barbaro al tavolo, punto. Il cervello spento, l’ascia accesa.'
+    note: 'Sei un barbaro normale? No, sei un trattore sotto steroidi in piena frenesia. Entri in rage e meni più forte di qualsiasi altro barbaro al tavolo, punto. Il cervello spento, l’ascia accesa.'
   - nome: 'Path of the Elements'
     gruppo: Barbaro
     fonte: 'D&D: World of Warcraft'
@@ -73,7 +73,7 @@ voci:
     gruppo: Bardo
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei un Monaco che ha sbagliato classe e si è iscritto a danza. Balli in mezzo alle spade, schivi tutto a tempo di musica e tiri calci volanti in faccia al boss mentre buffi il party. Non suoni, picchi a ritmo. Bodyguard in tutù.'
+    note: 'Sei un Monaco che ha sbagliato classe e si è iscritto a danza. Balli in mezzo alle spade, schivi tutto a tempo di musica e tiri calci volanti al boss mentre buffi il party. Non suoni, picchi a ritmo. Bodyguard in tutù.'
   - nome: 'College of Glamour'
     gruppo: Bardo
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -83,7 +83,7 @@ voci:
     gruppo: Bardo
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Il secchione che ha letto tutti i manuali e rompe il cazzo al Master con un “tecnicaaamente...”. Rubi incantesimi dalle altre liste, tagli le parole ai nemici e mandi a puttane i loro tiri migliori.'
+    note: 'Il secchione che ha letto tutti i manuali e rompe il cazzo al DM con un “tecnicaaamente...”. Rubi incantesimi dalle altre liste, tagli le parole ai nemici e mandi a puttane i loro tiri migliori.'
   - nome: 'College of Spirits'
     gruppo: Bardo
     fonte: 'Ravenloft: The Horrors Within'
@@ -93,7 +93,7 @@ voci:
     gruppo: Bardo
     fonte: 'Forgotten Realms: Heroes of Faerûn'
     link: ''
-    note: 'Ti sei fatto il bagno nei Moonwell e sei tornato che curi e sciogli facce con la luce lunare. Fai il Chierico senza la noia mortale e il blaster senza essere un Mago sfigato. La luna ti carica, tu carichi il party e radi al suolo il resto.'
+    note: 'Ti sei fatto il bagno nei Moonwell e sei tornato che curi e sciogli facce con la luce lunare. Fai il Chierico senza la noia mortale e il blaster senza essere un Mago sfigato. La luna ti carica, tu carichi il party e bruci il resto.'
   - nome: 'College of Valor'
     gruppo: Bardo
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -108,17 +108,17 @@ voci:
     gruppo: Chierico
     fonte: 'D&D: World of Warcraft'
     link: ''
-    note: 'Il prete schizofrenico importato da WoW: con una mano curi, con l’altra sciogli facce. Mischi luce sacra e ombra putrida nello stesso turno tremendamente produttivo e tieni in piedi i compagni menandoli pure tu. Non scegli tra fare il buono o il bastardo, fai entrambi e spacchi tutto.'
+    note: 'Il prete schizofrenico importato da WoW: con una mano curi, con l’altra sciogli facce. Mischi luce sacra e ombra putrida nello stesso turno e tieni in piedi i compagni menandoli pure tu. Non scegli tra fare il buono o il bastardo, fai entrambi e spacchi tutto.'
   - nome: 'Grave Domain'
     gruppo: Chierico
     fonte: 'Ravenloft: The Horrors Within'
     link: ''
-    note: 'Sei il buttafuori della Morte. Decidi tu chi crepa e chi no: cancelli i critici in faccia al boss, tiri su gli alleati a 1 HP con una parola e marchi il nemico così il prossimo colpo lo manda dritto nella fossa. Il becchino sacro del party, e una delle armi di sterminazione di massa con la cotta addosso.'
+    note: 'Sei il buttafuori della Morte. Decidi tu chi crepa e chi no: cancelli i critici del boss, tiri su gli alleati a 1 PF con una parola e marchi il nemico così il prossimo colpo lo manda dritto nella fossa. Il becchino sacro del party, con la pala benedetta sempre in mano.'
   - nome: 'Knowledge Domain'
     gruppo: Chierico
     fonte: 'Forgotten Realms: Heroes of Faerûn'
     link: ''
-    note: 'Sei Wikipedia con la cotta di maglia e il simbolo sacro. Sai tutte le lingue, tutte le skill, leggi la mente e sgami le bugie prima ancora che il Master le dica. In combattimento sembri quello che sta a guardare, poi tiri fuori il Channel e mandi a puttane l’incontro perché tu “lo sapevi già”.'
+    note: 'Sei Wikipedia con la cotta di maglia e il simbolo sacro. Sai tutte le lingue, tutte le skill, leggi la mente e sgami le bugie prima ancora che il DM le dica. In combattimento sembri quello che sta a guardare, poi tiri fuori il Channel e ribalti l’incontro perché tu “lo sapevi già”.'
   - nome: 'Life Domain'
     gruppo: Chierico
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -128,12 +128,12 @@ voci:
     gruppo: Chierico
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Hai visto Stregone e Monaco radere al suolo tutto e hai detto “tengo il passo, cazzo”. Sei un Evoker che ha trovato Dio: Fireball santa in faccia, raggi radianti che sciolgono vampiri e ombre, e accechi mezza mappa se qualcuno ti guarda storto. Il Chierico-cannone, benedici e incenerisci.'
+    note: 'Hai visto Stregone e Monaco fare piazza pulita e hai detto “tengo il passo, cazzo”. Sei un Evoker che ha trovato Dio: Fireball santa, raggi radianti che sciolgono vampiri e ombre, e accechi mezza mappa se qualcuno ti guarda storto. Il Chierico-cannone, benedici e incenerisci.'
   - nome: 'Shadow Domain'
     gruppo: Chierico
     fonte: 'D&D: World of Warcraft'
     link: ''
-    note: 'Il Chierico che ha litigato con la luce e si è dato all’emo cosmico. Sparisci nel buio, non ti beccano mai e dal vuoto tiri fuori danni necrotici che fanno piangere i paladini. Elusivo, bastardo e distruttivo: la versione ombra di quelle armi di sterminazione di massa, ma che colpisce alle spalle. Ok, Batman.'
+    note: 'Il Chierico che ha litigato con la luce e si è dato all’emo cosmico. Sparisci nel buio, non ti beccano mai e dal vuoto tiri fuori danni necrotici che fanno piangere i paladini. Elusivo, bastardo e distruttivo: il Chierico che colpisce alle spalle.'
   - nome: 'Trickery Domain'
     gruppo: Chierico
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -153,7 +153,7 @@ voci:
     gruppo: Druido
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'In 5e eri già forte, in 5.5e sei una fottuta mietitrebbia pelosa. Wild Shape come bonus action, forme più grosse, più HP, più danni, e nello stesso turno tremendamente produttivo ti trasformi, carichi e sbrani. Tanki come un Barbaro, meni come un Monaco, e ti curi dentro l’orso.'
+    note: 'In 5e eri già forte, in 5.5e sei una fottuta mietitrebbia pelosa. Wild Shape come azione bonus, forme più grosse, più PF, più danni, e nello stesso turno tremendamente produttivo ti trasformi, carichi e sbrani. Tanki come un Barbaro, meni come un Monaco, e ti curi dentro l’orso.'
   - nome: 'Circle of the Sea'
     gruppo: Druido
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -163,7 +163,7 @@ voci:
     gruppo: Druido
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Hai guardato le stelle e le stelle ti hanno detto “trasformati in cannone”. Ti accendi in forma stellare, tiri Guiding Bolt gratis come caramelle, curi meglio di un Chierico scarso e non sbagli mai un cazzo di tiro di Concentrazione. Il druido astrologo che sembra mistico e invece trita a distanza senza pietà. Paolo Foxy.'
+    note: 'Hai guardato le stelle e le stelle ti hanno detto “trasformati in cannone”. Ti accendi in forma stellare, tiri Guiding Bolt gratis come caramelle, curi meglio di un Chierico scarso e non sbagli mai un cazzo di tiro di Concentrazione. Il druido astrologo che sembra mistico e invece trita a distanza senza pietà.'
   - nome: 'Circle of Vermin'
     gruppo: Druido
     fonte: 'D&D Beyond Drops'
@@ -173,7 +173,7 @@ voci:
     gruppo: Guerriero
     fonte: 'Arcana Unleashed'
     link: ''
-    note: 'Sei Legolas che ha rubato due pagine al Mago sfigato e ha detto “mo faccio io”. Non tiri frecce, tiri missili guidati: una acceca, una bandisce, una esplode in faccia al boss. Due colpi a round, ma entrambi fanno un casino tremendamente produttivo.'
+    note: 'Sei Legolas che ha rubato due pagine al Mago e ha detto “mo faccio io”. Non tiri frecce, tiri missili guidati: una acceca, una bandisce, una esplode addosso al boss. Due colpi a round, ma ognuno fa un casino da solo.'
   - nome: 'Banneret'
     gruppo: Guerriero
     fonte: 'Forgotten Realms: Heroes of Faerûn'
@@ -208,27 +208,27 @@ voci:
     gruppo: Monaco
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei il Monaco che picchia per curare, non per ammazzare. Dai cazzotti che ricuciono, togli veleni e malattie a sberle, tiri su quelli stesi meglio di un Chierico scarso e quando ti rompi i coglioni della pace, scarichi necrotico in faccia. Sembravi il pacifista del gruppo, invece sei una delle armi di sterminazione di massa con il camice addosso.'
+    note: 'Sei il Monaco che picchia per curare, non per ammazzare. Dai cazzotti che ricuciono, togli veleni e malattie a sberle, tiri su quelli stesi meglio di un infermiere e quando ti rompi i coglioni della pace, scarichi necrotico sui denti. Sembravi il pacifista del gruppo, invece sei una delle tre armi di sterminio di massa, col camice addosso.'
   - nome: 'Warrior of Mystic Brews'
     gruppo: Monaco
     fonte: 'D&D: World of Warcraft'
     link: ''
-    note: 'Sei Jackie Chan ubriaco lercio e meni meglio da sbronzo che gli altri da sobri. Barcolli, schivi tutto, redirigi gli attacchi a vuoto e ti rialzi gratis come se niente fosse. Imprevedibile, inafferrabile e impossibile da prendere sul serio finché non ti ha tritato di pugni in un turno tremendamente produttivo.'
+    note: 'Sei Jackie Chan ubriaco lercio e meni meglio da sbronzo che gli altri da sobri. Barcolli, schivi tutto, redirigi gli attacchi a vuoto e ti rialzi gratis come se niente fosse. Imprevedibile, inafferrabile e impossibile da prendere sul serio finché non ti ha tritato di pugni.'
   - nome: 'Warrior of Shadow'
     gruppo: Monaco
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei il ninja fatto e finito, altro che rogue wannabe. Ti teletrasporti da ombra a ombra con la bonus action, spegni le luci, ammutolisci i caster e appari dietro al boss per scaricargli quattro pugni nei reni. Il Monaco emo che il Mago sfigato sogna di essere quando gioca con le ombre finte.'
+    note: 'Sei il ninja fatto e finito, altro che rogue wannabe. Ti teletrasporti da ombra a ombra con l’azione bonus, spegni le luci, sparisci nel buio e appari dietro al boss per scaricargli quattro pugni nei reni. Il Monaco emo che il Mago sogna di essere quando gioca con le ombre finte.'
   - nome: 'Warrior of the Elements'
     gruppo: Monaco
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Quello che nel 2014 era una merda ingiocabile e in 5.5e è diventato il motivo per cui il Monaco è una fottuta mietitrebbia. Spari fuoco, gelo e tuoni a distanza, fai AoE, voli e meni con l’elemento in pugno. Non sei più l’Avatar dei poveri, sei il disastro naturale calvo che rasa al suolo tutto.'
+    note: 'Quello che nel 2014 era una merda ingiocabile e in 5.5e è diventato il motivo per cui il Monaco fa paura. Spari fuoco, gelo e tuoni a distanza, fai AoE, voli e meni con l’elemento in pugno. Non sei più l’Avatar dei poveri, sei il disastro naturale calvo.'
   - nome: 'Warrior of the Mystic Arts'
     gruppo: Monaco
     fonte: 'Arcana Unleashed'
     link: ''
-    note: 'Hai guardato il Mago e hai detto “bello, ma fallo menando”. Tessi pugni e magia insieme, ti buffi da solo, spari trucchetti mentre fai Flurry e incastri slot e cazzotti nello stesso turno. Praticamente quello che gli sfigati col libro vorrebbero fare senza crepare con un colpo di tosse.'
+    note: 'Hai guardato il Mago e hai detto “bello, ma fallo menando”. Tessi pugni e magia insieme, ti buffi da solo, spari trucchetti mentre fai Flurry e incastri slot e cazzotti nello stesso turno. Praticamente quello che gli sfigati col libro vorrebbero fare senza morire al primo graffio.'
   - nome: 'Warrior of the Open Hand'
     gruppo: Monaco
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -238,17 +238,17 @@ voci:
     gruppo: Paladino
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei il paladino boy-scout, quello della luce, della legge e delle frasi tipo “mi batterò con onore”. Solo che in 5.5e l’onore mena di brutto: Aura pompata, Smite a gratis e turni tremendamente produttivi dove tanki, curi e sciogli la faccia al boss nello stesso round. Il buono che non sta più a guardare.'
+    note: 'Sei il paladino boy-scout, quello della luce, della legge e delle frasi tipo “mi batterò con onore”. Solo che in 5.5e l’onore mena di brutto: Aura pompata, Smite a gratis e turni in cui tanki, curi e sciogli la faccia al boss nello stesso round. Il buono che non sta più a guardare.'
   - nome: 'Oath of Glory'
     gruppo: Paladino
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei l’olimpionico con l’armatura lucidata e l’ego più grosso della spada. Hai giurato di vincere tutto, passare alla storia e farti urlare il nome, e per farlo buffi te stesso e quelle fottute mietitrebbia dei tuoi compagni fino a farli correre più veloci, saltare più in alto e menare più forte. Un coach motivazionale che ti spacca i denti a colpi di Divine Smite.'
+    note: 'Sei l’olimpionico con l’armatura lucidata e l’ego più grosso della spada. Hai giurato di vincere tutto, passare alla storia e farti urlare il nome, e per farlo buffi te stesso e quei bruti dei tuoi compagni fino a farli correre più veloci, saltare più in alto e menare più forte. Un coach motivazionale che ti spacca i denti a colpi di Divine Smite.'
   - nome: 'Oath of the Ancients'
     gruppo: Paladino
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei l’hippie corazzato innamorato degli alberi, delle fate e della luce. Sembreresti quello pacifico finché non ti arriva addosso mezza magia nemica e tu incassi tutto e ridi grazie all’aura più rotta del gioco. Tieni in piedi il party da solo mentre la natura fa il resto, e il Mago sfigato ti guarda e piange.'
+    note: 'Sei l’hippie corazzato innamorato degli alberi, delle fate e della luce. Sembreresti quello pacifico finché non ti arriva addosso mezza magia nemica e tu incassi tutto e ridi grazie all’aura più rotta del gioco. Tieni in piedi il party da solo mentre la natura fa il resto, e il Mago ti guarda e piange.'
   - nome: 'Oath of the Ebon Blade'
     gruppo: Paladino
     fonte: 'D&D: World of Warcraft'
@@ -258,12 +258,12 @@ voci:
     gruppo: Paladino
     fonte: 'D&D: World of Warcraft'
     link: ''
-    note: 'Sei la flebo ambulante con lo spadone. Hai preso il voto di virtù e rettitudine e il tuo lavoro è uno solo: impedire il TPK mentre gli altri fanno i buchi. Curi ad area, pulisci veleni e malattie con uno sguardo e quando qualcuno ti tocca un alleato gli rispondi con uno Smite santissimo in faccia.'
+    note: 'Sei il pronto soccorso con lo spadone. Hai preso il voto di virtù e rettitudine e il tuo lavoro è uno solo: impedire il TPK mentre gli altri fanno i buchi. Curi ad area, pulisci veleni e malattie con uno sguardo e quando qualcuno ti tocca un alleato gli rispondi con uno Smite santissimo sul muso.'
   - nome: 'Oath of the Noble Genies'
     gruppo: Paladino
     fonte: 'Forgotten Realms: Heroes of Faerûn'
     link: ''
-    note: 'Ti sei fatto raccomandare da un genio elementale e ora meni col permesso degli elementi. Un giorno sputi fuoco, quello dopo voli, quello dopo ancora ti teletrasporti e mandi a puttane i piani del Master. Sei Aladdin con l’armatura pesante e la lampada che picchia per te.'
+    note: 'Ti sei fatto raccomandare da un genio elementale e ora meni col permesso degli elementi. Un giorno sputi fuoco, quello dopo voli, quello dopo ancora ti teletrasporti e sbricioli i piani del DM. Sei Aladdin con l’armatura pesante e la lampada che picchia per te.'
   - nome: 'Oath of Vengeance'
     gruppo: Paladino
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -273,17 +273,17 @@ voci:
     gruppo: Ranger
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Quello che nel 2014 era lo sfigato con il criceto che moriva con uno starnuto. Ora in 5.5e comandi la bestia con la bonus action e menate in due nello stesso turno tremendamente produttivo. Tu scarichi frecce, lei azzanna, tanka e flankeggia: due PG al prezzo di uno.'
+    note: 'Quello che nel 2014 era lo sfigato con il criceto che moriva con uno starnuto. Ora in 5.5e comandi la bestia con l’azione bonus e menate in due nello stesso turno. Tu scarichi frecce, lei azzanna, tanka e flankeggia: due PG al prezzo di uno.'
   - nome: 'Demon Hunter'
     gruppo: Ranger
     fonte: 'D&D: World of Warcraft'
     link: ''
-    note: 'Ti sei iniettato potere demoniaco per ammazzare i demoni, geniale. Vedi al buio magico, resistenze infernali, salti addosso alla preda e la fai a pezzi con odio sacro. Non sei un ranger, sei Illidan con l’arco e seri problemi di gestione della rabbia.'
+    note: 'Ti sei iniettato potere demoniaco per ammazzare i demoni, geniale. Vedi al buio magico, resistenze infernali, salti addosso alla preda e la fai a pezzi con odio sacro. Non sei un ranger, sei Illidan con l’arco e un debole per le corna.'
   - nome: 'Fey Wanderer'
     gruppo: Ranger
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Il ranger che ha sniffato troppo polline fatato. Aggiungi Carisma ai danni, charmi la gente in faccia e la costringi a menarsi tra loro mentre tu ridi. Non cacci le prede, le convinci che è meglio crepare da sole.'
+    note: 'Il ranger che ha sniffato troppo polline fatato. Ogni colpo aggiunge danni psichici da incubo, charmi la gente e la costringi a menarsi tra loro mentre tu ridi. Non cacci le prede, le convinci che è meglio crepare da sole.'
   - nome: 'Gloom Stalker'
     gruppo: Ranger
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -293,22 +293,22 @@ voci:
     gruppo: Ranger
     fonte: 'Ravenloft: The Horrors Within'
     link: ''
-    note: 'Hai fissato troppo a lungo un orrore antico e adesso l’orrore sei tu. Ti trasformi in una roba tentacolosa, incassi botte assurde e restituisci putridume in faccia alla gente. Il ranger body-horror che fa venire gli incubi al Chierico e al Master insieme.'
+    note: 'Hai fissato troppo a lungo un orrore antico e adesso l’orrore sei tu. Ti trasformi in una roba tentacolosa, incassi botte assurde e restituisci putridume a chiunque ti tocchi. Il ranger body-horror che fa venire gli incubi al Chierico e al DM insieme.'
   - nome: 'Hunter'
     gruppo: Ranger
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Il ranger senza fronzoli, senza fate, senza demoni, solo tu e la preda da macellare. Marchi il bersaglio grosso e lo sciogli, fai cleave sull’orda e piazzi trappole da bastardo. Sembra noioso finché non fai più danni di quelle tre armi di sterminio di massa messe insieme.'
+    note: 'Il ranger senza fronzoli, senza fate, senza demoni, solo tu e la preda da macellare. Marchi il bersaglio grosso e lo sciogli, fai cleave sull’orda e ti scrolli di dosso chi prova a circondarti. Sembra noioso finché non fai più danni di quelle tre armi di sterminio di massa messe insieme.'
   - nome: 'Winter Walker'
     gruppo: Ranger
     fonte: 'Forgotten Realms: Heroes of Faerûn'
     link: ''
-    note: 'Elsa con l’arco e il porto d’armi. Vivi nel gelo, te ne fotti del freddo, cammini sulla neve come niente e spari ghiaccio in faccia alla gente. Mentre gli altri marziali si congelano le palle, tu trasformi il campo in una pista di pattinaggio piena di cadaveri.'
+    note: 'Elsa con l’arco e il porto d’armi. Vivi nel gelo, te ne fotti del freddo, cammini sulla neve come niente e spari ghiaccio addosso alla gente. Mentre gli altri marziali si congelano le palle, tu trasformi il campo in una pista di pattinaggio piena di cadaveri.'
   - nome: 'Arcane Trickster'
     gruppo: Ladro
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Il ladro che ha rubato pure il manuale del Mago. Ti intrufoli invisibile, fai i dispetti con la Mage Hand mentre quello sfigato sta ancora a sfogliare le pagine, e poi gli piazzi uno Sneak Attack condito di magia in faccia. Non scassini solo porte, scassini il gioco.'
+    note: 'Il ladro che ha rubato pure il manuale del Mago. Ti intrufoli invisibile, fai i dispetti con la Mage Hand mentre quello sfigato sta ancora a sfogliare le pagine, e poi gli piazzi uno Sneak Attack condito di magia. Non scassini solo porte, scassini il gioco.'
   - nome: 'Assassin'
     gruppo: Ladro
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -343,7 +343,7 @@ voci:
     gruppo: Stregone
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Ti ha toccato il cervello un’aberrazione del Far Realm e ora sei un incubo psionico ambulante. Leggi la mente, tentacoli in faccia, teletrasporti viscidi e roba che fa sanguinare il naso al Master.'
+    note: 'Ti ha toccato il cervello un’aberrazione del Far Realm e ora sei un incubo psionico ambulante. Leggi la mente, tentacoli ovunque, teletrasporti viscidi e roba che fa sanguinare il naso al DM.'
   - nome: 'Clockwork Sorcery'
     gruppo: Stregone
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -353,7 +353,7 @@ voci:
     gruppo: Stregone
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Hai sangue di drago nelle vene e si vede. Squame al posto della pelle, Fireball potenziate in faccia e poi ti spuntano le ali e ciao a tutti. Il classico Stregone che non ha bisogno di fantasia: voli sopra e radi al suolo tutto.'
+    note: 'Hai sangue di drago nelle vene e si vede. Squame al posto della pelle, Fireball potenziate e poi ti spuntano le ali e ciao a tutti. Il classico Stregone che non ha bisogno di fantasia: voli sopra e radi al suolo tutto.'
   - nome: 'Shadow Sorcery'
     gruppo: Stregone
     fonte: 'Ravenloft: The Horrors Within'
@@ -363,27 +363,27 @@ voci:
     gruppo: Stregone
     fonte: 'Forgotten Realms: Heroes of Faerûn'
     link: ''
-    note: 'Tu non usi la Trama, SEI la Trama che cammina. Assorbi magie in faccia, le risputi addosso potenziate e tiri su scudi che nemmeno un Abjurer sfigato. Il contromago definitivo: il Mago ti lancia tutto e tu gli ridi in faccia.'
+    note: 'Tu non usi la Trama, SEI la Trama che cammina. Assorbi le magie nemiche, le risputi addosso potenziate e tiri su scudi che nemmeno un Abjurer. Il contromago definitivo: il Mago ti lancia tutto e tu gli ridi in faccia.'
   - nome: 'Wild Magic Sorcery'
     gruppo: Stregone
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei una slot machine con le gambe e il tasto Surge sempre premuto. Ogni turno può uscire un buff atomico e nessuno al tavolo — Master compreso — sa che cazzo succede. Caotico, imprevedibile, e quando ingrana diventa un’arma di sterminio di massa incontrollabile.'
+    note: 'Sei una slot machine con le gambe e il tasto Surge sempre premuto. Ogni turno può uscire un buff atomico e nessuno al tavolo — DM compreso — sa che cazzo succede. Caotico, imprevedibile, e quando ingrana diventa un’arma di sterminio di massa incontrollabile.'
   - nome: 'Archfey Patron'
     gruppo: Warlock
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Ti sei venduto l’anima a una fata potentissima, capricciosa e completamente fuori di testa. Non fai i numeroni, fai il troll: charmi, sparisci, ricompari dietro al boss e gli mandi a puttane i piani. Il pagliaccio mistico che nessuno prende sul serio finché non ribalta il combattimento.'
+    note: 'Ti sei venduto l’anima a una fata potentissima, capricciosa e completamente fuori di testa. Non fai i numeroni, fai il troll: charmi, sparisci, ricompari dietro al boss e gli smonti i piani. Il pagliaccio mistico che nessuno prende sul serio finché non ribalta il combattimento.'
   - nome: 'Celestial Patron'
     gruppo: Warlock
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Sei il Warlock finito in paradiso per sbaglio. Hai fatto il patto con un angelo invece che col diavolo e ora curi, blasti di luce sacra e fai il Chierico senza la sua noia mortale. Un fottuto psicopatico buono che tira su gli alleati e scioglie i nemici nello stesso turno.'
+    note: 'Sei il Warlock finito in paradiso per sbaglio. Hai fatto il patto con un angelo invece che col diavolo e ora curi, blasti di luce sacra e fai il Chierico senza le sue prediche. Un fottuto psicopatico buono che tira su gli alleati e scioglie i nemici nello stesso turno.'
   - nome: 'Fiend Patron'
     gruppo: Warlock
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Il patto classico: firma col diavolo, danni in faccia a tutti e fanculo. Tiri fuoco a nastro, ti ingozzi di punti ferita temporanei ogni volta che qualcuno crepa e ridi mentre tutto brucia. Semplice, cattivo, spacca tutto.'
+    note: 'Il patto classico: firma col diavolo, danni a tutti e fanculo. Tiri fuoco a nastro, ti ingozzi di punti ferita temporanei ogni volta che qualcuno crepa e ridi mentre tutto brucia. Semplice, cattivo, spacca tutto.'
   - nome: 'Great Old One Patron'
     gruppo: Warlock
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
@@ -408,7 +408,7 @@ voci:
     gruppo: Mago
     fonte: 'Forgotten Realms: Heroes of Faerûn'
     link: ''
-    note: 'L’elfo fighetto che balla con la spada mentre casta. Entri, affetti, esci, e ti schiaffi uno Shield in faccia al boss. Per chi voleva fare il marziale, ma al party serviva il mago.'
+    note: 'L’elfo fighetto che balla con la spada mentre casta. Entri, affetti, esci, e ti schiaffi uno Shield davanti al boss. Per chi voleva fare il marziale, ma al party serviva il mago.'
   - nome: 'Conjurer'
     gruppo: Mago
     fonte: 'Arcana Unleashed'
@@ -418,7 +418,7 @@ voci:
     gruppo: Mago
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Il baro legalizzato al tavolo. Vedi il futuro, riscrivi i tiri e mandi a puttane tutti i piani del Master. Non fai danni, decidi chi li fa. Il più odiato dopo Beto.'
+    note: 'Il baro legalizzato al tavolo. Vedi il futuro, riscrivi i tiri e mandi a puttane tutti i piani del DM. Non fai danni, decidi chi li fa. Il più odiato dopo Beto.'
   - nome: 'Enchanter'
     gruppo: Mago
     fonte: 'Arcana Unleashed'
@@ -433,7 +433,7 @@ voci:
     gruppo: Mago
     fonte: 'Manuale del Giocatore 2024 (PHB 2024)'
     link: ''
-    note: 'Non fai danni veri, fai finta e la gente crepa lo stesso. Draghi finti, muri finti, fosse finte, e il Master che deve improvvisare tutto. Il troll del tavolo con la laurea in magia.'
+    note: 'Non fai danni veri, fai finta e la gente crepa lo stesso. Draghi finti, muri finti, fosse finte, e il DM che deve improvvisare tutto. Il troll del tavolo con la laurea in magia.'
   - nome: 'Necromancer'
     gruppo: Mago
     fonte: 'Arcana Unleashed'
@@ -448,8 +448,8 @@ voci:
 
 Partiamo da un presupposto: se nella 5e gli eroi erano forti… nella 5.5e sono delle fottute mietitrebbia. Difatti la nuova versione porta una sostanziale revisione di molte classi e sottoclassi.
 
-Nel cercare di far brillare alcune classi della vecchia edizione, però, hanno alzato di brutto l'asticella, rendendo tutte le classi più flessibili e dando armi di sterminazione di massa a tre classi specifiche: **Stregone**, **Chierico** e **Monaco**.
+Nel cercare di far brillare alcune classi della vecchia edizione, però, hanno alzato di brutto l'asticella, rendendo tutte le classi più flessibili e dando armi di sterminio di massa a tre classi specifiche: **Stregone**, **Chierico** e **Monaco**.
 
-Sicuramente la 5.5e porta flessibilità e sinergie tra Feat e capacità, rendendo un turno estremamente produttivo anche per le classi marziali che prima rimanevano un po' indietro. Me li immagino seduti a decidere i cambiamenti: “Mmh, le classi marziali non vanno… aspetta, aspetta! Ho un'idea: potenziamole e depotenziamo il Mago, tanto a parte Beto solo gli sfigati giocano il Mago.”
+Sicuramente la 5.5e porta flessibilità e sinergie tra Feat e capacità, rendendo ogni turno produttivo anche per le classi marziali che prima rimanevano un po' indietro. Me li immagino seduti a decidere i cambiamenti: “Mmh, le classi marziali non vanno… aspetta, aspetta! Ho un'idea: potenziamole e depotenziamo il Mago, tanto a parte Beto solo gli sfigati giocano il Mago.”
 
 Tralasciando però i miei pipponi sulle classi base, andiamo a vedere le sottoclassi in maniera pressappochista.
