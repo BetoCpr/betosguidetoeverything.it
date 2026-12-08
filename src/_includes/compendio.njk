@@ -6,6 +6,9 @@ layout: base.njk
   <h1 class="articolo-titolo">{{ title }}</h1>
   {%- if description %}<p class="articolo-sommario">{{ description }}</p>{% endif %}
   {%- if content | trim %}<div class="testo">{{ content | safe }}</div>{% endif %}
+  {%- if formato == "uscite" %}
+  {%- include "compendio-uscite.njk" %}
+  {%- else %}
   {%- set gruppi = voci | gruppi %}
   {%- set conNote = voci | conNote %}
   {%- set lunghe = voci | noteLunghe %}
@@ -29,5 +32,6 @@ layout: base.njk
   </table>
   </div>
   {%- endfor %}
+  {%- endif %}
 </article>
 <p class="indietro"><a href="/compendio/">← Tutto il Compendio 5.5e</a></p>

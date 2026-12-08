@@ -74,6 +74,8 @@ collections:
       - { name: etichetta_nome, label: Titolo della prima colonna, widget: string, required: false, default: Nome, hint: "Es. Nome, oppure Sottoclasse" }
       - { name: etichetta_fonte, label: Titolo della seconda colonna, widget: string, required: false, default: Manuale, hint: "Es. Manuale, oppure Sottospecie" }
       - { name: etichetta_note, label: Titolo della terza colonna, widget: string, required: false, default: Note, hint: "Es. Note, Adventurers League, Descrizione" }
+      - { name: formato, label: Formato delle tabelle, widget: select, required: false, default: standard, options: [{ label: "Standard (nome, manuale, note)", value: standard }, { label: "Uscite (copertina, titolo, tipologia, lingua, data, Amazon) – una tabella per anno", value: uscite }], hint: "Per la pagina Manuali usa Uscite" }
+      - { name: amazon_avviso, label: Dicitura affiliazione Amazon, widget: string, required: false, hint: "Compare sopra le tabelle Uscite solo quando almeno un link Amazon contiene il tuo tag (tag=...)" }
       - { name: body, label: Testo introduttivo (facoltativo), widget: markdown, required: false }
       - name: voci
         label: Voci
@@ -86,6 +88,11 @@ collections:
           - { name: fonte, label: Seconda colonna (es. manuale o sottospecie), widget: string, required: false }
           - { name: link, label: Link alla fonte, widget: string, required: false }
           - { name: note, label: Terza colonna (es. note o descrizione), widget: text, required: false }
+          - { name: tipologia, label: "Solo Uscite: tipologia", widget: string, required: false, hint: "Es. Manuale base, Ambientazione, Avventura" }
+          - { name: lingua, label: "Solo Uscite: lingua", widget: select, required: false, options: [{ label: "🇬🇧 Inglese", value: en }, { label: "🇮🇹 Italiano", value: it }] }
+          - { name: data, label: "Solo Uscite: data di uscita", widget: datetime, format: "YYYY-MM-DD", time_format: false, required: false }
+          - { name: copertina, label: "Solo Uscite: copertina", widget: image, required: false, media_folder: /src/assets/copertine, public_folder: /assets/copertine }
+          - { name: amazon, label: "Solo Uscite: link Amazon", widget: string, required: false, hint: "Es. https://www.amazon.it/dp/0786969512?tag=TUOTAG-21" }
 
   - name: impostazioni
     label: Impostazioni
