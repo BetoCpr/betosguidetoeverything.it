@@ -102,6 +102,7 @@ Ultimo aggiornamento: 7 dicembre 2026.
 ## In sospeso
 
 - Pagina **Specie** del Compendio: pubblicata. Il dato Adventurers League del Goblin di World of Warcraft è stato confermato corretto. Da verificare ancora dove si trova la regola di conversione delle vecchie razze; le voci non hanno ancora link.
-- Pagine **Sottoclassi** e **Manuali** del Compendio: vuote, in bozza.
+- Pagina **Sottoclassi** del Compendio: pubblicata l’8/12/2026 (87 voci, colonne Sottoclasse / Manuale / Descrizione con i testi di Beto). Pagina **Manuali**: vuota, in bozza.
+- Il controllo “Workers Builds” di Cloudflare fallisce sui rami delle PR (anche #1–#3) ma passa su `main`: non blocca la pubblicazione.
 - “Bentornati” (`benvenuto.md`) è un articolo vero, pubblicato. “Prova” (`prova.md`, in bozza, contiene solo “XXX”) è una prova: da sistemare o cancellare, non è una priorità.
 - Eventuale menu a tendina se si aggiungono altre voci (su telefono il menu va già su due righe).
