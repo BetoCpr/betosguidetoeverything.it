@@ -3,7 +3,7 @@ title: "Tutte le sottoclassi di D&D 5.5e"
 description: "Elenco di tutte le sottoclassi della 5.5e (edizione 2024), divise per classe, con il manuale in cui trovarle."
 ordine: 2
 aggiornato: 2026-12-08
-bozza: true
+bozza: false
 etichetta_gruppo: "Classe"
 etichetta_nome: "Sottoclasse"
 etichetta_fonte: "Manuale"
