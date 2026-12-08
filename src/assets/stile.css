@@ -196,7 +196,7 @@ a.copertina-uscita:hover img{opacity:.9}
 @container (max-width:520px){
   .tabella-uscite,.tabella-uscite tbody{display:block;width:auto}
   .tabella-uscite thead{display:none}
-  .tabella-uscite tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"c n n" "c d l";column-gap:.7rem;row-gap:.2rem;align-items:center;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .tabella-uscite tr{display:grid;grid-template-columns:52px 1fr auto;grid-template-areas:"c n n" "c d l";column-gap:.7rem;row-gap:.2rem;align-items:center;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
   .tabella-uscite:not(.con-copertine) tr{grid-template-columns:1fr auto;grid-template-areas:"n n" "d l"}
   .tabella-uscite tr:nth-child(even){background:#faf9fc}
   .tabella-uscite td{display:block;padding:0;border:0;background:none!important}

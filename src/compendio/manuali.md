@@ -14,7 +14,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969512?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/players-handbook-2024.webp
     data: 2024-09-17
     lingua: en
     tipologia: Manuale base
@@ -24,7 +24,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969520?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/dungeon-masters-guide-2024.webp
     data: 2024-11-12
     lingua: en
     tipologia: Manuale base
@@ -44,7 +44,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969547?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/monster-manual-2025.webp
     data: 2025-02-18
     lingua: en
     tipologia: Manuale base
