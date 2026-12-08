@@ -46,6 +46,8 @@ export default function (eleventyConfig) {
     return out;
   });
   eleventyConfig.addFilter("conNote", (voci) => (voci || []).some((v) => v.note));
+  // Terza colonna con testi lunghi (es. descrizioni): tabella impaginata diversamente
+  eleventyConfig.addFilter("noteLunghe", (voci) => (voci || []).some((v) => (v.note || "").length > 80));
 
   // Slider della home: l'ultimo articolo + fino a 3 articoli "in evidenza"
   eleventyConfig.addFilter("perSlider", (arr) => {

@@ -71,8 +71,9 @@ collections:
       - { name: ordine, label: Ordine nella pagina Compendio, widget: number, value_type: int, default: 10 }
       - { name: bozza, label: Bozza (non pubblicare ancora), widget: boolean, default: true, required: false }
       - { name: etichetta_gruppo, label: Nome dei gruppi (es. Classe), widget: string, required: false, hint: "Le voci con lo stesso gruppo finiscono nella stessa tabella. Lascia vuoto per un'unica tabella." }
+      - { name: etichetta_nome, label: Titolo della prima colonna, widget: string, required: false, default: Nome, hint: "Es. Nome, oppure Sottoclasse" }
       - { name: etichetta_fonte, label: Titolo della seconda colonna, widget: string, required: false, default: Manuale, hint: "Es. Manuale, oppure Sottospecie" }
-      - { name: etichetta_note, label: Titolo della terza colonna, widget: string, required: false, default: Note, hint: "Es. Note, oppure Adventurers League" }
+      - { name: etichetta_note, label: Titolo della terza colonna, widget: string, required: false, default: Note, hint: "Es. Note, Adventurers League, Descrizione" }
       - { name: body, label: Testo introduttivo (facoltativo), widget: markdown, required: false }
       - name: voci
         label: Voci
@@ -84,7 +85,7 @@ collections:
           - { name: gruppo, label: Gruppo (es. la classe), widget: string, required: false }
           - { name: fonte, label: Seconda colonna (es. manuale o sottospecie), widget: string, required: false }
           - { name: link, label: Link alla fonte, widget: string, required: false }
-          - { name: note, label: Terza colonna (es. note), widget: string, required: false }
+          - { name: note, label: Terza colonna (es. note o descrizione), widget: text, required: false }
 
   - name: impostazioni
     label: Impostazioni
