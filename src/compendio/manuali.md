@@ -3,7 +3,7 @@ title: Tutti i manuali di D&D 5.5e
 description: Tutte le uscite della 5.5e (edizione 2024), in inglese e in italiano, in ordine cronologico.
 aggiornato: 2026-12-08
 ordine: 3
-bozza: true
+bozza: false
 etichetta_gruppo: ''
 etichetta_fonte: Manuale
 etichetta_note: Note
