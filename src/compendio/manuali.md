@@ -314,7 +314,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-10-13
     lingua: en
     tipologia: Extra
