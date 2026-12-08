@@ -45,6 +45,24 @@ export default function (eleventyConfig) {
     }
     return out;
   });
+  // Pagina "uscite" (es. Manuali): voci in ordine di data, una tabella per anno
+  const dataVoce = (v) => (v.data ? new Date(v.data) : null);
+  eleventyConfig.addFilter("perAnno", (voci) => {
+    const ordinate = [...(voci || [])].sort((a, b) => (dataVoce(a) || 0) - (dataVoce(b) || 0));
+    const out = [];
+    for (const v of ordinate) {
+      const d = dataVoce(v);
+      const nome = d && !isNaN(d) ? String(d.getUTCFullYear()) : "Senza data";
+      let g = out.find((x) => x.nome === nome);
+      if (!g) out.push((g = { nome, voci: [] }));
+      g.voci.push(v);
+    }
+    return out;
+  });
+  const fmtBreve = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  eleventyConfig.addFilter("dataBreve", (d) => (d ? fmtBreve.format(new Date(d)) : ""));
+  eleventyConfig.addFilter("conAffiliazione", (voci) => (voci || []).some((v) => /[?&]tag=/.test(v.amazon || "")));
+  eleventyConfig.addFilter("conCopertine", (voci) => (voci || []).some((v) => v.copertina));
   eleventyConfig.addFilter("conNote", (voci) => (voci || []).some((v) => v.note));
   // Terza colonna con testi lunghi (es. descrizioni): tabella impaginata diversamente
   eleventyConfig.addFilter("noteLunghe", (voci) => (voci || []).some((v) => (v.note || "").length > 80));
