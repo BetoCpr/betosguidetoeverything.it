@@ -54,7 +54,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969679?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/manuale-del-giocatore-2024.webp
     data: 2025-03-31
     lingua: it
     tipologia: Manuale base
@@ -64,7 +64,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/B0FDJFR245?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/heroes-of-the-borderlands.webp
     data: 2025-06-04
     lingua: en
     tipologia: Set introduttivo
@@ -84,7 +84,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969989?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/dragon-delves.webp
     data: 2025-07-08
     lingua: en
     tipologia: Avventura
@@ -94,7 +94,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969725?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/manuale-dei-mostri-2024.webp
     data: 2025-09-30
     lingua: it
     tipologia: Manuale base
@@ -104,7 +104,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/B0FFKL233T?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/stranger-things-hellfire-club.webp
     data: 2025-10-07
     lingua: en
     tipologia: Set introduttivo
@@ -114,7 +114,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969938?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/heroes-of-faerun.webp
     data: 2025-11-11
     lingua: en
     tipologia: Ambientazione
@@ -124,7 +124,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786969954?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/adventures-in-faerun.webp
     data: 2025-11-11
     lingua: en
     tipologia: Ambientazione
@@ -164,7 +164,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786970006?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/eberron-forge-of-the-artificer.webp
     data: 2025-12-09
     lingua: en
     tipologia: Ambientazione
@@ -184,7 +184,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/B0GMXTYC14?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/eroi-delle-terre-di-confine.webp
     data: 2026-03-24
     lingua: it
     tipologia: Set introduttivo
@@ -234,7 +234,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/078697026X?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/eroi-del-faerun.webp
     data: 2026-08-04
     lingua: it
     tipologia: Ambientazione
@@ -244,7 +244,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786970308?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/avventure-nel-faerun.webp
     data: 2026-08-04
     lingua: it
     tipologia: Ambientazione
@@ -284,7 +284,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786970065?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/arcana-unleashed.webp
     data: 2026-09-15
     lingua: en
     tipologia: Supplemento
@@ -294,7 +294,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786970189?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/arcana-unleashed-deadfall.webp
     data: 2026-09-15
     lingua: en
     tipologia: Avventura
@@ -334,7 +334,7 @@ voci:
     link: ''
     note: ''
     amazon: https://www.amazon.it/dp/0786970103?tag=betosguidetoe-21
-    copertina: ''
+    copertina: /assets/copertine/world-of-warcraft.webp
     data: 2026-11-17
     lingua: en
     tipologia: Ambientazione
