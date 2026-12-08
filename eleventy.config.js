@@ -59,7 +59,7 @@ export default function (eleventyConfig) {
     }
     return out;
   });
-  const fmtBreve = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const fmtBreve = new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit", timeZone: "UTC" });
   eleventyConfig.addFilter("dataBreve", (d) => (d ? fmtBreve.format(new Date(d)) : ""));
   eleventyConfig.addFilter("conAffiliazione", (voci) => (voci || []).some((v) => /[?&]tag=/.test(v.amazon || "")));
   eleventyConfig.addFilter("conCopertine", (voci) => (voci || []).some((v) => v.copertina));

@@ -11,14 +11,13 @@
 <table class="tabella tabella-uscite{% if copertine %} con-copertine{% endif %}">
   <thead><tr>
     {%- if copertine %}<th scope="col"><span class="nascosto">Copertina</span></th>{% endif %}
-    <th scope="col">Titolo</th><th scope="col">Tipologia</th><th scope="col">Lingua</th><th scope="col">Data</th><th scope="col"><span class="nascosto">Acquista</span></th>
+    <th scope="col">Titolo</th><th scope="col"><span class="nascosto">Lingua</span></th><th scope="col">Data</th><th scope="col"><span class="nascosto">Acquista</span></th>
   </tr></thead>
   <tbody>
     {%- for v in g.voci %}
     <tr>
       {%- if copertine %}<td class="u-copertina">{% if v.copertina %}<img src="{{ v.copertina }}" alt="Copertina di {{ v.nome }}" width="72" height="92" loading="lazy">{% endif %}</td>{% endif %}
-      <td class="u-nome"><span class="u-bandiera" aria-hidden="true">{% if v.lingua == "it" %}🇮🇹 {% elif v.lingua == "en" %}🇬🇧 {% endif %}</span>{{ v.nome }}</td>
-      <td class="u-tipo">{{ v.tipologia }}</td>
+      <td class="u-nome"><span class="u-bandiera" aria-hidden="true">{% if v.lingua == "it" %}🇮🇹 {% elif v.lingua == "en" %}🇬🇧 {% endif %}</span>{{ v.nome }}{% if v.tipologia %}<small class="u-tipo">{{ v.tipologia }}</small>{% endif %}</td>
       <td class="u-lingua">{% if v.lingua == "it" %}<span title="Italiano">🇮🇹</span>{% elif v.lingua == "en" %}<span title="Inglese">🇬🇧</span>{% endif %}</td>
       <td class="u-data">{% if v.data %}<time datetime="{{ v.data | dataIso }}">{{ v.data | dataBreve }}</time>{% endif %}</td>
       <td class="u-link">{% if v.amazon %}<a class="pill-amazon" href="{{ v.amazon }}" target="_blank" rel="sponsored noopener">Amazon</a>{% elif v.link %}<a href="{{ v.link }}" target="_blank" rel="noopener">Dettagli</a>{% endif %}</td>
