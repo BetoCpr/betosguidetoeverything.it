@@ -164,6 +164,16 @@ a.copertina-uscita:hover img{opacity:.9}
 .tabella th{text-align:left;font:600 .95rem/1.2 var(--titoli);background:var(--viola);color:#fff;padding:.55rem .7rem}
 .tabella td{padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
 .tabella tr:nth-child(even) td{background:#faf9fc}
+.tabella-lunga th:nth-child(1){width:24%}.tabella-lunga th:nth-child(2){width:22%}
+.tabella-lunga td:first-child{font-weight:600}
+@media (max-width:640px){
+  .tabella-lunga,.tabella-lunga tbody,.tabella-lunga tr,.tabella-lunga td{display:block;width:auto}
+  .tabella-lunga thead{display:none}
+  .tabella-lunga tr{padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .tabella-lunga td{padding:0;border:0;background:none!important}
+  .tabella-lunga td:nth-child(2){font-size:.82rem;color:#6b6478;margin:.1rem 0 .35rem}
+  .tabella-lunga tr:nth-child(even){background:#faf9fc}
+}
 
 /* ---------- Footer ---------- */
 .piede{margin-top:2rem}
