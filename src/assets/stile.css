@@ -178,27 +178,30 @@ a.copertina-uscita:hover img{opacity:.9}
 /* Compendio: tabella delle uscite (Manuali) */
 .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nota-affiliazione{font-size:.82rem;color:var(--muted);margin:1rem 0 0}
+.tabella-scorre:has(.tabella-uscite){container-type:inline-size;overflow-x:visible}
 .tabella-uscite th:nth-child(n){width:auto}
-.tabella-uscite th:nth-child(1){width:37%}.tabella-uscite th:nth-child(2){width:19%}.tabella-uscite th:nth-child(3){width:9%}.tabella-uscite th:nth-child(4){width:16%}.tabella-uscite th:nth-child(5){width:19%}
-.tabella-uscite.con-copertine th:nth-child(1){width:68px}.tabella-uscite.con-copertine th:nth-child(2){width:30%}.tabella-uscite.con-copertine th:nth-child(3){width:17%}.tabella-uscite.con-copertine th:nth-child(4){width:8%}.tabella-uscite.con-copertine th:nth-child(5){width:15%}.tabella-uscite.con-copertine th:nth-child(6){width:17%}
+.tabella-uscite th:nth-last-child(3){width:2.6rem}.tabella-uscite th:nth-last-child(2){width:5.2rem}.tabella-uscite th:nth-last-child(1){width:6.4rem}
+.tabella-uscite.con-copertine th:first-child{width:4.6rem}
 .tabella-uscite td{vertical-align:middle}
-.tabella-uscite .u-nome{font-weight:600}
+.tabella-uscite .u-nome{font-weight:600;overflow-wrap:anywhere}
+.u-tipo{display:block;font-weight:400;font-size:.8rem;color:#6b6478;margin-top:.1rem}
 .u-bandiera{display:none}
-.tabella-uscite .u-lingua{font-size:1.2rem;text-align:center}
-.tabella-uscite .u-data{white-space:nowrap}
+.tabella-uscite .u-lingua{font-size:1.15rem;text-align:center;padding-left:0;padding-right:0}
+.tabella-uscite .u-data{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabella-uscite .u-link{text-align:right}
 .u-copertina img{display:block;width:52px;height:auto;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .pill-amazon{display:inline-block;padding:.3rem .7rem;border:2px solid var(--viola);border-radius:999px;color:var(--ink);text-decoration:none;font:600 .85rem/1 var(--titoli);white-space:nowrap}
 .pill-amazon:hover{background:var(--viola);color:#fff}
-@media (max-width:640px){
+/* Quando la colonna centrale è stretta: una scheda per riga */
+@container (max-width:520px){
   .tabella-uscite,.tabella-uscite tbody{display:block;width:auto}
   .tabella-uscite thead{display:none}
-  .tabella-uscite tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"c n n" "c t t" "c d l";column-gap:.7rem;row-gap:.15rem;align-items:center;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
-  .tabella-uscite:not(.con-copertine) tr{grid-template-columns:1fr auto;grid-template-areas:"n n" "t t" "d l"}
+  .tabella-uscite tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"c n n" "c d l";column-gap:.7rem;row-gap:.2rem;align-items:center;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .tabella-uscite:not(.con-copertine) tr{grid-template-columns:1fr auto;grid-template-areas:"n n" "d l"}
   .tabella-uscite tr:nth-child(even){background:#faf9fc}
   .tabella-uscite td{display:block;padding:0;border:0;background:none!important}
   .tabella-uscite .u-copertina{grid-area:c}
   .tabella-uscite .u-nome{grid-area:n}
-  .tabella-uscite .u-tipo{grid-area:t;font-size:.82rem;color:#6b6478}
   .tabella-uscite .u-lingua{display:none}
   .tabella-uscite .u-data{grid-area:d;font-size:.82rem;color:#6b6478}
   .tabella-uscite .u-link{grid-area:l}
