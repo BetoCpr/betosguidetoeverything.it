@@ -203,8 +203,8 @@ voci:
     fonte: ''
     link: ''
     note: ''
-    amazon: ''
-    copertina: ''
+    amazon: https://link.amazon/B01DLl6Qz
+    copertina: /assets/copertine/ravenloft-the-horrors-within.webp
     data: 2026-06-16
     lingua: en
     tipologia: Ambientazione
