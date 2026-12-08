@@ -273,8 +273,8 @@ voci:
     fonte: ''
     link: ''
     note: ''
-    amazon: ''
-    copertina: ''
+    amazon: https://link.amazon/B0cnHJOzx
+    copertina: /assets/copertine/ravenloft-nebbie-del-terrore.webp
     data: 2026-09-08
     lingua: it
     tipologia: Ambientazione
