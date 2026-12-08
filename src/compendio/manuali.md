@@ -134,7 +134,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2025-11-11
     lingua: en
     tipologia: Extra
@@ -144,7 +144,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2025-11-11
     lingua: en
     tipologia: Ambientazione extra
@@ -154,7 +154,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2025-11-18
     lingua: en
     tipologia: Ambientazione extra
@@ -174,7 +174,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-01-28
     lingua: en
     tipologia: Ambientazione extra
@@ -194,7 +194,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-05-07
     lingua: en
     tipologia: Mappe
@@ -224,7 +224,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-07-02
     lingua: en
     tipologia: Mappe
@@ -254,7 +254,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-08-13
     lingua: en
     tipologia: Mappe
@@ -264,7 +264,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-09-03
     lingua: en
     tipologia: Mappe
@@ -304,7 +304,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-10-01
     lingua: en
     tipologia: Mappe
@@ -324,7 +324,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-11-05
     lingua: en
     tipologia: Mappe
@@ -354,7 +354,7 @@ voci:
     link: ''
     note: ''
     amazon: ''
-    copertina: ''
+    copertina: /assets/copertine/dnd-beyond.webp
     data: 2026-11-17
     lingua: en
     tipologia: Avventura
