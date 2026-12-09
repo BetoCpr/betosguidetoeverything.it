@@ -30,11 +30,18 @@ body{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);background:#ebe
 button,input,select,textarea{font:inherit}
 
 /* ---------- Testata ---------- */
-.testata{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.6rem 1rem;background:#2a2140;color:#fff}
+.dentro{max-width:1340px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.testata{padding:.6rem 1rem;background:#2a2140;color:#fff}
 .testata h1{margin:0;font:600 1.5rem/1 Oswald,sans-serif;letter-spacing:.02em}
 .testata h1 small{display:block;font:400 .72rem/1.3 "Source Serif 4",serif;font-style:italic;opacity:.75;letter-spacing:0}
-.testata a{color:#cbbcf2;font:500 .85rem Oswald,sans-serif;text-decoration:none;margin-left:auto}
-.comandi{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.testata a.home{color:#cbbcf2;font:500 .85rem Oswald,sans-serif;text-decoration:none}
+.flags{display:flex;gap:.5rem;margin-left:auto}
+.flag{padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:.25rem}
+.flag svg{width:1.8rem;aspect-ratio:3/2;height:auto;border-radius:.25rem;display:block;overflow:hidden}
+.flag[aria-pressed="true"]{outline:2px solid #cbbcf2;outline-offset:2px}
+.flag[aria-pressed="false"]{opacity:.6}
+.comandi .dentro{gap:.4rem}
+.comandi{padding:.6rem 1rem;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:.4rem .75rem;cursor:pointer;font:500 .9rem Oswald,sans-serif;letter-spacing:.02em}
 .btn:hover{border-color:var(--accento);color:var(--accento)}
 .btn.primario{background:var(--accento);border-color:var(--accento);color:#fff}
@@ -43,13 +50,13 @@ button,input,select,textarea{font:inherit}
 .btn.pericolo:hover{border-color:#b3261e;color:#b3261e}
 
 /* ---------- Layout ---------- */
-.area{display:grid;grid-template-columns:minmax(340px,520px) 1fr;gap:1rem;padding:1rem;align-items:start}
+.area{display:grid;grid-template-columns:minmax(340px,520px) minmax(0,210mm);justify-content:center;gap:1.5rem;padding:1rem;align-items:start;max-width:1340px;margin:0 auto}
 .editor{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem}
 .anteprima{position:sticky;top:3.6rem}
 .avviso{margin:0 0 .6rem;padding:.5rem .75rem;border-radius:6px;font-size:.9rem;background:#fff4d6;border:1px solid #e9cf86}
 .avviso:empty{display:none}
 .info{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
-@media (max-width:900px){.area{grid-template-columns:1fr}.anteprima{position:static}}
+@media (max-width:900px){.area{grid-template-columns:minmax(0,1fr)}.anteprima{position:static}}
 
 /* ---------- Editor ---------- */
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:.9rem 0 .4rem}
@@ -116,15 +123,15 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .sb-riga b,.sb-due b{color:var(--rosso)}
 .sb-due{display:grid;grid-template-columns:1fr 1fr;gap:0 .6em}
 /* tabella delle caratteristiche */
-.sb-car{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;margin:.55em 0 .65em;break-inside:avoid}
-.sb-car table{border-collapse:separate;border-spacing:0 .2em;width:100%;font-size:1em}
-.sb-car th{font:700 .6em Karla,sans-serif;color:var(--rosso);opacity:.75;letter-spacing:.06em;text-align:center;padding:0 .15em .05em}
-.sb-car td{text-align:center;padding:.18em .2em;white-space:nowrap;background:rgba(83,71,151,.07)}
+.sb-car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em;margin:.55em 0 .65em;break-inside:avoid}
+.sb-car table{border-collapse:separate;border-spacing:0 .2em;width:100%;table-layout:fixed;font-size:.92em}
+.sb-car col.cn{width:34%}.sb-car col.cv{width:20%}.sb-car col.cm,.sb-car col.cs{width:23%}
+.sb-car th{font:700 .6em Karla,sans-serif;color:var(--rosso);opacity:.75;letter-spacing:.04em;text-align:center;padding:0 0 .05em;white-space:nowrap;overflow:hidden}
+.sb-car td{text-align:center;padding:.2em .05em;overflow:hidden;white-space:nowrap;background:rgba(83,71,151,.07)}
 .sb-car td:first-child{border-radius:.45em 0 0 .45em}
 .sb-car td:last-child{border-radius:0 .45em .45em 0}
-.sb-car td.n{font-family:"Happy Times","Times New Roman",serif;font-weight:700;color:var(--rosso);text-align:left;font-size:1.12em;padding-left:.45em}
-.sb-car td.v{font-weight:700;text-align:right;padding-right:.35em;border-right:1px solid rgba(83,71,151,.25)}
-.sb-car td.m,.sb-car td.s{min-width:2.2em}
+.sb-car td.n{font-family:"Happy Times","Times New Roman",serif;font-weight:700;color:var(--rosso);text-align:left;font-size:1.12em;padding-left:.35em}
+.sb-car td.v{font-weight:700;text-align:right;padding-right:.3em;border-right:1px solid rgba(83,71,151,.25)}
 .sb-car td.m{font-weight:700}
 .sb-car td.s{background:rgba(83,71,151,.16);font-weight:700;color:#2c2550}
 .sb-sez{font-size:1.5em;font-weight:400;margin:.6em 0 .3em;line-height:1.2}
@@ -149,124 +156,125 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 </style>
 </head>
 <body>
-<header class="testata">
-  <h1>Holee Sheet<small>Horrors Of Limitless Eldritch Evil Sheet</small></h1>
-  <a href="/">← Beto’s Guide to Everything</a>
-</header>
-<nav class="comandi">
-  <button class="btn primario" id="b-stampa" type="button">Stampa / PDF</button>
-  <button class="btn" id="b-jpeg" type="button">Esporta JPEG</button>
-  <button class="btn" id="b-incolla" type="button">Incolla testo</button>
-  <button class="btn" id="b-salva" type="button">Salva file</button>
-  <button class="btn" id="b-apri" type="button">Apri file</button>
-  <button class="btn" id="b-esempio" type="button">Esempio</button>
-  <button class="btn pericolo" id="b-nuovo" type="button">Nuova scheda</button>
+<header class="testata"><div class="dentro">
+  <!-- Qui andrà il logo di Holee Sheet (in arrivo) -->
+  <h1 id="logo">Holee Sheet<small>Horrors Of Limitless Eldritch Evil Sheet</small></h1>
+  <div class="flags" role="group" aria-label="Lingua / Language">
+    <button class="flag" type="button" data-l="it" aria-label="Italiano" aria-pressed="true"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></button>
+    <button class="flag" type="button" data-l="en" aria-label="English" aria-pressed="false"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="hu"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="hv"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#hu)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#hv)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
+  </div>
+  <a href="/" class="home"><span data-t="home"></span> Beto’s Guide to Everything</a>
+</div></header>
+<nav class="comandi"><div class="dentro">
+  <button class="btn primario" id="b-stampa" type="button" data-t="stampa"></button>
+  <button class="btn" id="b-jpeg" type="button" data-t="jpeg"></button>
+  <button class="btn" id="b-incolla" type="button" data-t="incolla"></button>
+  <button class="btn" id="b-salva" type="button" data-t="salva"></button>
+  <button class="btn" id="b-apri" type="button" data-t="apri"></button>
+  <button class="btn" id="b-esempio" type="button" data-t="esempio"></button>
+  <button class="btn pericolo" id="b-nuovo" type="button" data-t="nuovo"></button>
   <input type="file" id="f-apri" accept=".json,application/json" hidden>
-</nav>
+</div></nav>
 
 <main class="area">
 <form class="editor" id="editor" autocomplete="off" onsubmit="return false">
   <fieldset>
-    <legend>Mostro</legend>
-    <label>Nome<input type="text" name="nome" placeholder="Mephit della polvere"></label>
-    <label>Taglia, tipo e allineamento<input type="text" name="tipo" placeholder="Elementale Piccolo, neutrale malvagio"></label>
+    <legend data-t="lMostro"></legend>
+    <label><span data-t="fNome"></span><input type="text" name="nome" data-tp="pNome"></label>
+    <label><span data-t="fTipo"></span><input type="text" name="tipo" data-tp="pTipo"></label>
     <div class="riga">
-      <label>CA<input type="text" name="ca" placeholder="12"></label>
-      <label>Iniziativa
+      <label><span data-t="fCa"></span><input type="text" name="ca" placeholder="12"></label>
+      <label><span data-t="fIniz"></span>
         <select name="iniz">
-          <option value="des">Destrezza</option>
-          <option value="bc">Destrezza + BC</option>
-          <option value="2bc">Destrezza + 2 × BC</option>
-          <option value="man">Scrivo io</option>
+          <option value="des" data-t="oDes"></option>
+          <option value="bc" data-t="oBc"></option>
+          <option value="2bc" data-t="o2bc"></option>
+          <option value="man" data-t="oMan"></option>
         </select>
         <input type="text" name="inizMan" placeholder="+2" style="margin-top:.3rem">
         <span class="calc" id="c-iniz"></span>
       </label>
     </div>
     <div class="riga">
-      <label>Dadi vita<input type="text" name="pfDadi" placeholder="5d6"><span class="calc" id="c-pf"></span></label>
-      <label>PF (vuoto = calcolati)<input type="text" name="pfMan" placeholder="automatici"></label>
+      <label><span data-t="fDadi"></span><input type="text" name="pfDadi" placeholder="5d6"><span class="calc" id="c-pf"></span></label>
+      <label><span data-t="fPf"></span><input type="text" name="pfMan" data-tp="pAuto"></label>
     </div>
-    <label>Velocità<input type="text" name="velocita" placeholder="9 m, volo 9 m"></label>
+    <label><span data-t="fVel"></span><input type="text" name="velocita" data-tp="pVel"></label>
   </fieldset>
 
   <fieldset>
-    <legend>Caratteristiche</legend>
+    <legend data-t="lCar"></legend>
     <div class="car-griglia" id="car-griglia"></div>
-    <p class="info">Spunta “TS” se il mostro è competente in quel tiro salvezza: il bonus di competenza (BC) si aggiunge da solo.</p>
+    <p class="info" data-t="iTs"></p>
   </fieldset>
 
   <fieldset>
-    <legend>Grado di sfida</legend>
+    <legend data-t="lGs"></legend>
     <div class="riga">
-      <label>GS<select name="gs" id="sel-gs"></select><span class="calc" id="c-gs"></span></label>
-      <label>PE (vuoto = da tabella)<input type="text" name="peMan" placeholder="automatici"></label>
+      <label><span data-t="fGs"></span><select name="gs" id="sel-gs"></select><span class="calc" id="c-gs"></span></label>
+      <label><span data-t="fPe"></span><input type="text" name="peMan" data-tp="pAuto"></label>
     </div>
   </fieldset>
 
   <fieldset>
-    <legend>Abilità</legend>
-    <p class="info" style="margin:0 0 .4rem">C = competente, E = maestria. Il bonus si calcola da solo.</p>
+    <legend data-t="lAbil"></legend>
+    <p class="info" style="margin:0 0 .4rem" data-t="iAbil"></p>
     <div class="abil-griglia" id="abil-griglia"></div>
-    <label>Altro (aggiunto così com’è)<input type="text" name="abilExtra" placeholder="es. Arcano +10"></label>
+    <label><span data-t="fAltro"></span><input type="text" name="abilExtra" data-tp="pAltro"></label>
   </fieldset>
 
   <fieldset>
-    <legend>Difese e sensi</legend>
-    <label>Vulnerabilità<input type="text" name="vuln" placeholder="fuoco"></label>
-    <label>Resistenze<input type="text" name="res" placeholder="contundenti, perforanti"></label>
-    <label>Immunità<input type="text" name="imm" placeholder="veleno; avvelenato, indebolimento"></label>
-    <label>Equipaggiamento<input type="text" name="equip" placeholder="lancia, scudo"></label>
-    <label>Sensi (la percezione passiva si aggiunge da sola)<input type="text" name="sensi" placeholder="scurovisione 18 m"></label>
-    <label>Lingue<input type="text" name="lingue" placeholder="Primordiale (Auran, Terran)"></label>
+    <legend data-t="lDif"></legend>
+    <label><span data-t="fVuln"></span><input type="text" name="vuln" data-tp="pVuln"></label>
+    <label><span data-t="fRes"></span><input type="text" name="res" data-tp="pRes"></label>
+    <label><span data-t="fImm"></span><input type="text" name="imm" data-tp="pImm"></label>
+    <label><span data-t="fEquip"></span><input type="text" name="equip" data-tp="pEquip"></label>
+    <label><span data-t="fSensi"></span><input type="text" name="sensi" data-tp="pSensi"></label>
+    <label><span data-t="fLingue"></span><input type="text" name="lingue" data-tp="pLingue"></label>
   </fieldset>
 
   <fieldset>
-    <legend>Tratti e azioni</legend>
+    <legend data-t="lTratti"></legend>
     <details class="aiuto">
-      <summary>Come scrivere i testi</summary>
-      <ul>
-        <li>Le etichette <i>Tiro per colpire in mischia:</i>, <i>Colpito:</i>, <i>Tiro salvezza su Destrezza:</i>, <i>Fallimento:</i>, <i>Successo:</i>, <i>Innesco:</i>, <i>Risposta:</i> vanno in corsivo da sole.</li>
-        <li><code>*corsivo*</code> e <code>**grassetto**</code>; riga vuota = nuovo paragrafo.</li>
-        <li>Calcoli automatici dalle caratteristiche: <code>{tpc:for}</code> → bonus al tiro per colpire (+4), <code>{cd:car}</code> → CD (8 + BC + mod), <code>{mod:des}</code> → modificatore, <code>{danni:1d4+for}</code> → 4 (1d4 + 2).</li>
-      </ul>
+      <summary data-t="aiutoTit"></summary>
+      <ul data-th="aiuto"></ul>
     </details>
     <div id="sezioni"></div>
   </fieldset>
 
   <fieldset>
-    <legend>Immagine</legend>
-    <label>Immagine del mostro<input type="file" id="f-img" accept="image/*"></label>
+    <legend data-t="lImg"></legend>
+    <label><span data-t="fImg"></span><input type="file" id="f-img" accept="image/*"></label>
     <img class="img-anteprima" id="img-mini" alt="" hidden>
     <div class="riga">
-      <label>Posizione
+      <label><span data-t="fPos"></span>
         <select name="imgPos">
-          <option value="alto">In alto, a tutta pagina</option>
-          <option value="colonna">Nella colonna, prima della scheda</option>
-          <option value="dopo">Nella colonna, dopo la scheda</option>
+          <option value="alto" data-t="oAlto"></option>
+          <option value="colonna" data-t="oCol"></option>
+          <option value="dopo" data-t="oDopo"></option>
         </select>
       </label>
-      <label>Altezza (se in alto): <span id="c-imgalt"></span><input type="range" name="imgAlt" min="15" max="60" step="1"></label>
+      <label><span data-t="fAlt"></span> <span id="c-imgalt"></span><input type="range" name="imgAlt" min="15" max="60" step="1"></label>
     </div>
-    <button class="btn piccolo pericolo" type="button" id="b-img-via">Togli immagine</button>
+    <button class="btn piccolo pericolo" type="button" id="b-img-via" data-t="togliImg"></button>
   </fieldset>
 
   <fieldset>
-    <legend>Descrizione</legend>
-    <label>Titolo<input type="text" name="descrTitolo" placeholder="Descrizione"></label>
-    <label>Testo (storia, comportamento, consigli per il DM)<textarea name="descr" rows="5"></textarea></label>
+    <legend data-t="lDescr"></legend>
+    <label><span data-t="fTitolo"></span><input type="text" name="descrTitolo" data-tp="pDescrTit"></label>
+    <label><span data-t="fDescr"></span><textarea name="descr" rows="5"></textarea></label>
   </fieldset>
 
   <fieldset>
-    <legend>Impaginazione</legend>
+    <legend data-t="lImp"></legend>
     <div class="riga">
-      <label>Colonne
-        <select name="colonne"><option value="2">Due</option><option value="1">Una</option></select>
+      <label><span data-t="fCol"></span>
+        <select name="colonne"><option value="2" data-t="oDue"></option><option value="1" data-t="oUna"></option></select>
       </label>
-      <label>Testo
-        <select name="testo"><option value="auto">Dimensione automatica</option><option value="man">Scelgo io</option></select>
+      <label><span data-t="fTesto"></span>
+        <select name="testo"><option value="auto" data-t="oAuto"></option><option value="man" data-t="oScelgo"></option></select>
       </label>
-      <label>Dimensione: <span id="c-fs"></span><input type="range" name="testoMan" min="6.5" max="13" step="0.25"></label>
+      <label><span data-t="fDim"></span> <span id="c-fs"></span><input type="range" name="testoMan" min="6.5" max="13" step="0.25"></label>
     </div>
   </fieldset>
 </form>
@@ -274,60 +282,147 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 <section class="anteprima">
   <p class="avviso" id="avviso"></p>
   <div class="scala-box" id="scala-box"><div class="scala" id="scala"><div class="pagina" id="pagina"></div></div></div>
-  <p class="info">Stampa: scegli “Salva come PDF” oppure la stampante, formato A4, margini “Nessuno”, con la grafica di sfondo attiva. La scheda resta salvata in questo browser.</p>
+  <p class="info" data-t="iStampa"></p>
 </section>
 </main>
 
 <dialog id="dlg">
-  <h2>Incolla il testo di un mostro</h2>
-  <p class="info" style="margin:0 0 .5rem">Incolla un blocco statistiche nel formato del Manuale dei Mostri 2024 in italiano (nome, tipo, CA, PF, caratteristiche, Tratti, Azioni…). L’app prova a riempire i campi da sola: controlla poi il risultato. Sostituisce la scheda attuale, immagine esclusa.</p>
-  <textarea id="dlg-testo" placeholder="Mephit della polvere&#10;Elementale Piccolo, neutrale malvagio&#10;CA 12 Iniziativa +2 (12)&#10;PF 17 (5d6)&#10;…"></textarea>
+  <h2 data-t="dTit"></h2>
+  <p class="info" style="margin:0 0 .5rem" data-t="dInfo"></p>
+  <textarea id="dlg-testo"></textarea>
   <div class="azioni">
-    <button class="btn" type="button" id="dlg-annulla">Annulla</button>
-    <button class="btn primario" type="button" id="dlg-ok">Importa</button>
+    <button class="btn" type="button" id="dlg-annulla" data-t="annulla"></button>
+    <button class="btn primario" type="button" id="dlg-ok" data-t="importa"></button>
   </div>
 </dialog>
 
 <script src="modern-screenshot.js" defer></script>
 <script>
 "use strict";
+/* ================= Lingue ================= */
+const UI = {
+it: {
+  home:"←", stampa:"Stampa / PDF", jpeg:"Esporta JPEG", incolla:"Incolla testo", salva:"Salva file", apri:"Apri file", esempio:"Esempio", nuovo:"Nuova scheda",
+  lMostro:"Mostro", fNome:"Nome", pNome:"Mephit della polvere", fTipo:"Taglia, tipo e allineamento", pTipo:"Elementale Piccolo, neutrale malvagio",
+  fCa:"CA", fIniz:"Iniziativa", oDes:"Destrezza", oBc:"Destrezza + BC", o2bc:"Destrezza + 2 × BC", oMan:"Scrivo io",
+  fDadi:"Dadi vita", fPf:"PF (vuoto = calcolati)", pAuto:"automatici", fVel:"Velocità", pVel:"9 m, volo 9 m",
+  lCar:"Caratteristiche", iTs:"Spunta “TS” se il mostro è competente in quel tiro salvezza: il bonus di competenza (BC) si aggiunge da solo.", ts:"TS",
+  lGs:"Grado di sfida", fGs:"GS", fPe:"PE (vuoto = da tabella)",
+  lAbil:"Abilità", iAbil:"C = competente, E = maestria. Il bonus si calcola da solo.", cC:"C", cE:"E", fAltro:"Altro (aggiunto così com’è)", pAltro:"es. Arcano +10",
+  lDif:"Difese e sensi", fVuln:"Vulnerabilità", pVuln:"fuoco", fRes:"Resistenze", pRes:"contundenti, perforanti", fImm:"Immunità", pImm:"veleno; avvelenato, indebolimento",
+  fEquip:"Equipaggiamento", pEquip:"lancia, scudo", fSensi:"Sensi (la percezione passiva si aggiunge da sola)", pSensi:"scurovisione 18 m", fLingue:"Lingue", pLingue:"Primordiale (Auran, Terran)",
+  lTratti:"Tratti e azioni", aiutoTit:"Come scrivere i testi",
+  aiuto:"<li>Le etichette <i>Tiro per colpire in mischia:</i>, <i>Colpito:</i>, <i>Tiro salvezza su Destrezza:</i>, <i>Fallimento:</i>, <i>Successo:</i>, <i>Innesco:</i>, <i>Risposta:</i> vanno in corsivo da sole.</li><li><code>*corsivo*</code> e <code>**grassetto**</code>; riga vuota = nuovo paragrafo.</li><li>Calcoli automatici dalle caratteristiche: <code>{tpc:for}</code> → bonus al tiro per colpire (+4), <code>{cd:car}</code> → CD (8 + BC + mod), <code>{mod:des}</code> → modificatore, <code>{danni:1d4+for}</code> → 4 (1d4 + 2).</li>",
+  pVoceNome:"Nome (es. Artiglio)", pVoceTesto:"Testo", su:"Su", giu:"Giù", togli:"Togli", aggiungi:"+ Aggiungi a", intro:"Introduzione", pIntro:"Usi delle azioni leggendarie: 3 (4 nella tana)…",
+  lImg:"Immagine", fImg:"Immagine del mostro", fPos:"Posizione", oAlto:"In alto, a tutta pagina", oCol:"Nella colonna, prima della scheda", oDopo:"Nella colonna, dopo la scheda",
+  fAlt:"Altezza (se in alto):", togliImg:"Togli immagine",
+  lDescr:"Descrizione", fTitolo:"Titolo", pDescrTit:"Descrizione", fDescr:"Testo (storia, comportamento, consigli per il DM)",
+  lImp:"Impaginazione", fCol:"Colonne", oDue:"Due", oUna:"Una", fTesto:"Testo", oAuto:"Dimensione automatica", oScelgo:"Scelgo io", fDim:"Dimensione:",
+  iStampa:"Stampa: scegli “Salva come PDF” oppure la stampante, formato A4, margini “Nessuno”, con la grafica di sfondo attiva. La scheda resta salvata in questo browser.",
+  dTit:"Incolla il testo di un mostro", dInfo:"Incolla un blocco statistiche nel formato del Manuale dei Mostri 2024 (in italiano o in inglese): nome, tipo, CA, PF, caratteristiche, Tratti, Azioni… L’app prova a riempire i campi da sola: controlla poi il risultato. Sostituisce la scheda attuale, immagine esclusa.",
+  annulla:"Annulla", importa:"Importa",
+  media:"Media", dadiAiuto:"Scrivi i dadi come 5d6 o 4d8+4", bc:"BC", pe:"PE",
+  confTogli:"Togliere “{x}”?", questaVoce:"questa voce", confNuovo:"Cancellare la scheda attuale e ricominciare? Se ti serve, prima usa “Salva file”.",
+  confEsempio:"Caricare l’esempio al posto della scheda attuale?", noFile:"Questo file non è una scheda di Holee Sheet.",
+  jpegNo:"Esportazione non disponibile: ricarica la pagina e riprova.", jpegAttesa:"Preparo l’immagine…", jpegErr:"Non sono riuscito a creare il JPEG. Prova con un altro browser o usa Stampa / PDF.",
+  avMan:"Il testo non entra nella pagina: abbassa la dimensione, accorcia i testi o rimpicciolisci l’immagine.",
+  avMin:"Anche col testo al minimo la scheda non entra in un foglio A4: accorcia i testi, togli la descrizione o rimpicciolisci l’immagine. Quello che avanza non verrebbe stampato.",
+  avPiccolo:"Il testo è sceso a {x} pt per entrare nella pagina: stampato potrebbe essere piccolo da leggere.",
+  avMem:"Il browser non riesce a salvare la scheda (immagine troppo grande?). Usa “Salva file” per non perderla.",
+  senzaNome:"Senza nome", mostro:"mostro",
+},
+en: {
+  home:"←", stampa:"Print / PDF", jpeg:"Export JPEG", incolla:"Paste text", salva:"Save file", apri:"Open file", esempio:"Example", nuovo:"New sheet",
+  lMostro:"Monster", fNome:"Name", pNome:"Dust Mephit", fTipo:"Size, type and alignment", pTipo:"Small Elemental, Neutral Evil",
+  fCa:"AC", fIniz:"Initiative", oDes:"Dexterity", oBc:"Dexterity + PB", o2bc:"Dexterity + 2 × PB", oMan:"I’ll write it",
+  fDadi:"Hit Dice", fPf:"HP (empty = calculated)", pAuto:"automatic", fVel:"Speed", pVel:"30 ft., Fly 30 ft.",
+  lCar:"Abilities", iTs:"Tick “ST” if the monster is proficient in that saving throw: the Proficiency Bonus (PB) is added automatically.", ts:"ST",
+  lGs:"Challenge rating", fGs:"CR", fPe:"XP (empty = from table)",
+  lAbil:"Skills", iAbil:"P = proficient, E = expertise. The bonus is calculated automatically.", cC:"P", cE:"E", fAltro:"Other (added as is)", pAltro:"e.g. Arcana +10",
+  lDif:"Defenses and senses", fVuln:"Vulnerabilities", pVuln:"Fire", fRes:"Resistances", pRes:"Bludgeoning, Piercing", fImm:"Immunities", pImm:"Poison; Exhaustion, Poisoned",
+  fEquip:"Gear", pEquip:"Spear, Shield", fSensi:"Senses (Passive Perception is added automatically)", pSensi:"Darkvision 60 ft.", fLingue:"Languages", pLingue:"Primordial (Auran, Terran)",
+  lTratti:"Traits and actions", aiutoTit:"How to write the texts",
+  aiuto:"<li>The labels <i>Melee Attack Roll:</i>, <i>Hit:</i>, <i>Dexterity Saving Throw:</i>, <i>Failure:</i>, <i>Success:</i>, <i>Trigger:</i>, <i>Response:</i> are italicized automatically.</li><li><code>*italic*</code> and <code>**bold**</code>; empty line = new paragraph.</li><li>Automatic math from the abilities: <code>{atk:str}</code> → attack bonus (+4), <code>{dc:cha}</code> → DC (8 + PB + mod), <code>{mod:dex}</code> → modifier, <code>{dmg:1d4+str}</code> → 4 (1d4 + 2).</li>",
+  pVoceNome:"Name (e.g. Claw)", pVoceTesto:"Text", su:"Up", giu:"Down", togli:"Remove", aggiungi:"+ Add to", intro:"Introduction", pIntro:"Legendary Action Uses: 3 (4 in Lair)…",
+  lImg:"Image", fImg:"Monster image", fPos:"Position", oAlto:"On top, full width", oCol:"In the column, before the stat block", oDopo:"In the column, after the stat block",
+  fAlt:"Height (if on top):", togliImg:"Remove image",
+  lDescr:"Description", fTitolo:"Title", pDescrTit:"Description", fDescr:"Text (lore, behavior, tips for the DM)",
+  lImp:"Layout", fCol:"Columns", oDue:"Two", oUna:"One", fTesto:"Text", oAuto:"Automatic size", oScelgo:"Let me choose", fDim:"Size:",
+  iStampa:"Printing: choose “Save as PDF” or your printer, A4 paper, margins “None”, with background graphics on. The sheet stays saved in this browser.",
+  dTit:"Paste a monster’s text", dInfo:"Paste a stat block in the 2024 Monster Manual format (English or Italian): name, type, AC, HP, abilities, Traits, Actions… The app tries to fill in the fields: check the result afterwards. It replaces the current sheet, except for the image.",
+  annulla:"Cancel", importa:"Import",
+  media:"Average", dadiAiuto:"Write the dice as 5d6 or 4d8+4", bc:"PB", pe:"XP",
+  confTogli:"Remove “{x}”?", questaVoce:"this entry", confNuovo:"Delete the current sheet and start over? If you need it, use “Save file” first.",
+  confEsempio:"Load the example instead of the current sheet?", noFile:"This file is not a Holee Sheet.",
+  jpegNo:"Export not available: reload the page and try again.", jpegAttesa:"Preparing the image…", jpegErr:"I couldn’t create the JPEG. Try another browser or use Print / PDF.",
+  avMan:"The text doesn’t fit on the page: lower the size, shorten the texts or make the image smaller.",
+  avMin:"Even at the smallest text size the sheet doesn’t fit on an A4 page: shorten the texts, remove the description or make the image smaller. Whatever overflows won’t be printed.",
+  avPiccolo:"The text went down to {x} pt to fit on the page: it may be small to read once printed.",
+  avMem:"The browser can’t save the sheet (image too large?). Use “Save file” so you don’t lose it.",
+  senzaNome:"Unnamed", mostro:"monster",
+}};
+/* Etichette della scheda */
+const SB = {
+  it: {ca:"CA", iniz:"Iniziativa", pf:"PF", vel:"Velocità", mod:"MOD", salv:"SALV", abil:"Abilità", vuln:"Vulnerabilità", res:"Resistenze", imm:"Immunità",
+       equip:"Equipaggiamento", sensi:"Sensi", pp:"Percezione passiva", lingue:"Lingue", gs:"GS", pe:"PE", bc:"BC", descr:"Descrizione",
+       car:{for:["For","Forza"],des:["Des","Destrezza"],cos:["Cos","Costituzione"],int:["Int","Intelligenza"],sag:["Sag","Saggezza"],car:["Car","Carisma"]},
+       sez:{tratti:"Tratti",azioni:"Azioni",bonus:"Azioni bonus",reazioni:"Reazioni",legg:"Azioni leggendarie"}},
+  en: {ca:"AC", iniz:"Initiative", pf:"HP", vel:"Speed", mod:"MOD", salv:"SAVE", abil:"Skills", vuln:"Vulnerabilities", res:"Resistances", imm:"Immunities",
+       equip:"Gear", sensi:"Senses", pp:"Passive Perception", lingue:"Languages", gs:"CR", pe:"XP", bc:"PB", descr:"Description",
+       car:{for:["Str","Strength"],des:["Dex","Dexterity"],cos:["Con","Constitution"],int:["Int","Intelligence"],sag:["Wis","Wisdom"],car:["Cha","Charisma"]},
+       sez:{tratti:"Traits",azioni:"Actions",bonus:"Bonus Actions",reazioni:"Reactions",legg:"Legendary Actions"}}
+};
+const CHIAVE_LINGUA = "holee-sheet-lang";
+function linguaIniziale(){
+  try { const s = localStorage.getItem(CHIAVE_LINGUA); if (s === "it" || s === "en") return s; } catch {}
+  const n = String((navigator.languages && navigator.languages[0]) || navigator.language || "it").toLowerCase();
+  return n.startsWith("it") ? "it" : "en";
+}
+let lang = linguaIniziale();
+const t = (k, x) => String(UI[lang][k] ?? k).replace("{x}", x ?? "");
+const sb = () => SB[lang];
+
 /* ================= Dati di regole (5e 2024) ================= */
-const ABIL = [["for","For","Forza"],["des","Des","Destrezza"],["cos","Cos","Costituzione"],["int","Int","Intelligenza"],["sag","Sag","Saggezza"],["car","Car","Carisma"]];
+const ABIL = ["for","des","cos","int","sag","car"];
+// chiave interna (italiana), caratteristica, nome inglese
 const SKILLS = [
-  ["Acrobazia","des"],["Addestrare animali","sag"],["Arcano","int"],["Atletica","for"],["Furtività","des"],["Indagare","int"],
-  ["Inganno","car"],["Intimidire","car"],["Intrattenere","car"],["Intuizione","sag"],["Medicina","sag"],["Natura","int"],
-  ["Percezione","sag"],["Persuasione","car"],["Rapidità di mano","des"],["Religione","int"],["Sopravvivenza","sag"],["Storia","int"]
+  ["Acrobazia","des","Acrobatics"],["Addestrare animali","sag","Animal Handling"],["Arcano","int","Arcana"],["Atletica","for","Athletics"],
+  ["Furtività","des","Stealth"],["Indagare","int","Investigation"],["Inganno","car","Deception"],["Intimidire","car","Intimidation"],
+  ["Intrattenere","car","Performance"],["Intuizione","sag","Insight"],["Medicina","sag","Medicine"],["Natura","int","Nature"],
+  ["Percezione","sag","Perception"],["Persuasione","car","Persuasion"],["Rapidità di mano","des","Sleight of Hand"],["Religione","int","Religion"],
+  ["Sopravvivenza","sag","Survival"],["Storia","int","History"]
 ];
+const nomeSkill = sk => lang === "en" ? sk[2] : sk[0];
+const skillsOrdinate = () => [...SKILLS].sort((a, b) => nomeSkill(a).localeCompare(nomeSkill(b), lang));
 const GS = ["0","1/8","1/4","1/2"].concat(Array.from({length:30},(_,i)=>String(i+1)));
 const PE = {"0":10,"1/8":25,"1/4":50,"1/2":100,"1":200,"2":450,"3":700,"4":1100,"5":1800,"6":2300,"7":2900,"8":3900,"9":5000,"10":5900,
   "11":7200,"12":8400,"13":10000,"14":11500,"15":13000,"16":15000,"17":18000,"18":20000,"19":22000,"20":25000,"21":33000,"22":41000,
   "23":50000,"24":62000,"25":75000,"26":90000,"27":105000,"28":120000,"29":135000,"30":155000};
-const SEZIONI = [["tratti","Tratti"],["azioni","Azioni"],["bonus","Azioni bonus"],["reazioni","Reazioni"],["legg","Azioni leggendarie"]];
+const SEZIONI = ["tratti","azioni","bonus","reazioni","legg"];
 
 const numGs = g => g.includes("/") ? 0 : Number(g);
 const bcDaGs = g => 2 + Math.floor(Math.max(0, numGs(g) - 1) / 4);
 const modDa = v => Math.floor(((Number(v) || 0) - 10) / 2);
 const segno = n => (n >= 0 ? "+" : "−") + Math.abs(n);
-const fmtNum = n => Number(n).toLocaleString("it-IT");
+const fmtNum = n => Number(n).toLocaleString(lang === "en" ? "en-US" : "it-IT");
 
 /* ================= Stato ================= */
 const CHIAVE = "holee-sheet-v1";
 function vuoto(){
-  const car = {}; ABIL.forEach(([k]) => car[k] = {v:10, s:false});
+  const car = {}; ABIL.forEach(k => car[k] = {v:10, s:false});
   return {v:1, nome:"", tipo:"", ca:"", iniz:"des", inizMan:"", pfDadi:"", pfMan:"", velocita:"",
     car, gs:"1", peMan:"", abil:{}, abilExtra:"", vuln:"", res:"", imm:"", equip:"", sensi:"", lingue:"",
     sez:{tratti:[],azioni:[],bonus:[],reazioni:[],legg:[]}, leggIntro:"",
     img:"", imgPos:"alto", imgAlt:35, descrTitolo:"", descr:"", colonne:"2", testo:"auto", testoMan:10};
 }
-let S = carica() || esempio();
-
 function carica(){
   try { const s = JSON.parse(localStorage.getItem(CHIAVE)); return s && s.v ? Object.assign(vuoto(), s) : null; } catch { return null; }
 }
-let avvisoMemoria = "";
+let S = carica() || esempio();
+let avvisoMemoria = false;
 function salva(){
-  try { localStorage.setItem(CHIAVE, JSON.stringify(S)); avvisoMemoria = ""; }
-  catch { avvisoMemoria = "Il browser non riesce a salvare la scheda (immagine troppo grande?). Usa “Salva file” per non perderla."; }
+  try { localStorage.setItem(CHIAVE, JSON.stringify(S)); avvisoMemoria = false; }
+  catch { avvisoMemoria = true; }
 }
 
 /* ================= Calcoli ================= */
@@ -337,7 +432,7 @@ function iniziativa(){
   if (S.iniz === "man") { const n = parseInt(String(S.inizMan).replace("−","-")); return isNaN(n) ? 0 : n; }
   return mod("des") + (S.iniz === "bc" ? bc() : S.iniz === "2bc" ? 2 * bc() : 0);
 }
-function dadi(expr){ // "5d6", "4d8+4" -> {n,f,bonus|null}
+function dadi(expr){ // "5d6", "4d8+4" -> {n,f,b|null}
   const m = String(expr).replace(/\s/g,"").replace("−","-").match(/^(\d+)d(\d+)([+-]\d+)?$/i);
   return m ? {n:+m[1], f:+m[2], b: m[3] !== undefined ? +m[3] : null} : null;
 }
@@ -361,12 +456,17 @@ function pe(){ return String(S.peMan).trim() || fmtNum(PE[S.gs] ?? 0); }
 
 /* ================= Testo formattato ================= */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ETICHETTE = /(Tiro per colpire (?:in mischia o a distanza|in mischia|a distanza)|Tiro salvezza su (?:Forza|Destrezza|Costituzione|Intelligenza|Saggezza|Carisma)(?: o (?:Forza|Destrezza|Costituzione|Intelligenza|Saggezza|Carisma))?|Fallimento o successo|Primo fallimento|Secondo fallimento|Fallimento|Successo|Colpito o mancato|Colpito|Mancato|Innesco|Risposta):/g;
-const kAbil = s => { s = s.trim().toLowerCase().slice(0,3); return ABIL.some(a => a[0] === s) ? s : null; };
-function token(t){
-  return t.replace(/\{(tpc|cd|mod|danni):([^}]+)\}/gi, (tutto, tipo, arg) => {
+const CAR_IT = "Forza|Destrezza|Costituzione|Intelligenza|Saggezza|Carisma", CAR_EN = "Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma";
+const ETICHETTE = {
+  it: new RegExp(`(Tiro per colpire (?:in mischia o a distanza|in mischia|a distanza)|Tiro salvezza su (?:${CAR_IT})(?: o (?:${CAR_IT}))?|Fallimento o successo|Primo fallimento|Secondo fallimento|Fallimento|Successo|Colpito o mancato|Colpito|Mancato|Innesco|Risposta):`, "g"),
+  en: new RegExp(`(Melee or Ranged Attack Roll|Melee Attack Roll|Ranged Attack Roll|(?:${CAR_EN})(?: or (?:${CAR_EN}))? Saving Throw|Failure or Success|First Failure|Second Failure|Failure|Success|Hit or Miss|Hit|Miss|Trigger|Response):`, "g")
+};
+const ALIAS = {for:"for",str:"for",des:"des",dex:"des",cos:"cos",con:"cos",int:"int",sag:"sag",wis:"sag",car:"car",cha:"car"};
+const kAbil = s => ALIAS[s.trim().toLowerCase().slice(0,3)] || null;
+function token(x){
+  return x.replace(/\{(tpc|atk|cd|dc|mod|danni|dmg):([^}]+)\}/gi, (tutto, tipo, arg) => {
     tipo = tipo.toLowerCase();
-    if (tipo === "danni") {
+    if (tipo === "danni" || tipo === "dmg") {
       const m = arg.replace(/\s/g,"").replace("−","-").match(/^(\d+)d(\d+)(?:([+-])(\w+))?$/i);
       if (!m) return tutto;
       let b = 0;
@@ -376,18 +476,18 @@ function token(t){
     }
     const k = kAbil(arg); if (!k) return tutto;
     if (tipo === "mod") return segno(mod(k));
-    if (tipo === "tpc") return segno(mod(k) + bc());
+    if (tipo === "tpc" || tipo === "atk") return segno(mod(k) + bc());
     return String(8 + bc() + mod(k));
   });
 }
-function inline(t){
-  return esc(token(t))
+function inline(x){
+  return esc(token(x))
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\*(.+?)\*/g, "<i>$1</i>")
-    .replace(ETICHETTE, "<i>$1:</i>")
+    .replace(ETICHETTE[lang], "<i>$1:</i>")
     .replace(/\n/g, "<br>");
 }
-const paragrafi = t => String(t || "").trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+const paragrafi = x => String(x || "").trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
 
 /* ================= Disegno della scheda ================= */
 const $ = s => document.querySelector(s);
@@ -396,36 +496,36 @@ const pagina = $("#pagina");
 function riga(et, val){ return val && String(val).trim() ? `<p class="sb-riga"><b>${et}</b> ${inline(val)}</p>` : ""; }
 
 function htmlScheda(){
-  const p = pf(), ini = iniziativa();
-  let h = `<div class="sb-testa"><h2 class="sb-nome">${esc(S.nome || "Senza nome")}</h2>`;
+  const L = sb(), p = pf(), ini = iniziativa();
+  let h = `<div class="sb-testa"><h2 class="sb-nome">${esc(S.nome || t("senzaNome"))}</h2>`;
   if (S.tipo.trim()) h += `<p class="sb-tipo">${esc(S.tipo)}</p>`;
-  h += `<div class="sb-due"><p class="sb-riga"><b>CA</b> ${esc(S.ca || "—")}</p><p class="sb-riga"><b>Iniziativa</b> ${segno(ini)} (${10 + ini})</p></div>`;
-  h += `<p class="sb-riga"><b>PF</b> ${esc(p.valore || "—")}${p.dadi ? ` (${esc(p.dadi)})` : ""}</p>`;
-  h += riga("Velocità", S.velocita);
-  // caratteristiche: For/Int, Des/Sag, Cos/Car
+  h += `<div class="sb-due"><p class="sb-riga"><b>${L.ca}</b> ${esc(S.ca || "—")}</p><p class="sb-riga"><b>${L.iniz}</b> ${segno(ini)} (${10 + ini})</p></div>`;
+  h += `<p class="sb-riga"><b>${L.pf}</b> ${esc(p.valore || "—")}${p.dadi ? ` (${esc(p.dadi)})` : ""}</p>`;
+  h += riga(L.vel, S.velocita);
   h += `<div class="sb-car">`;
   [["for","int"],["des","sag"],["cos","car"]].forEach(coppia => {
-    h += `<table><tr><th></th><th></th><th>MOD</th><th>SALV</th></tr>`;
+    h += `<table><colgroup><col class="cn"><col class="cv"><col class="cm"><col class="cs"></colgroup><tr><th></th><th></th><th>${L.mod}</th><th>${L.salv}</th></tr>`;
     coppia.forEach(k => {
-      const a = ABIL.find(x => x[0] === k), m = mod(k), s = m + (S.car[k].s ? bc() : 0);
-      h += `<tr><td class="n">${a[1]}</td><td class="v">${esc(S.car[k].v)}</td><td class="m">${segno(m)}</td><td class="s">${segno(s)}</td></tr>`;
+      const m = mod(k), s = m + (S.car[k].s ? bc() : 0);
+      h += `<tr><td class="n">${L.car[k][0]}</td><td class="v">${esc(S.car[k].v)}</td><td class="m">${segno(m)}</td><td class="s">${segno(s)}</td></tr>`;
     });
     h += `</table>`;
   });
   h += `</div>`;
-  const abil = SKILLS.filter(s => S.abil[s[0]]).map(s => `${s[0]} ${segno(bonusAbil(s[0]))}`);
+  const abil = skillsOrdinate().filter(s => S.abil[s[0]]).map(s => `${nomeSkill(s)} ${segno(bonusAbil(s[0]))}`);
   if (S.abilExtra.trim()) abil.push(S.abilExtra.trim());
-  h += riga("Abilità", abil.join(", "));
-  h += riga("Vulnerabilità", S.vuln) + riga("Resistenze", S.res) + riga("Immunità", S.imm) + riga("Equipaggiamento", S.equip);
-  const sensi = [`Percezione passiva ${percPassiva()}`]; if (S.sensi.trim()) sensi.push(S.sensi.trim());
-  h += riga("Sensi", sensi.join("; "));
-  h += riga("Lingue", S.lingue || "—");
-  h += `<p class="sb-riga"><b>GS</b> ${esc(S.gs)} (PE ${esc(pe())}; BC ${segno(bc())})</p></div>`;
-  SEZIONI.forEach(([k, titolo]) => {
+  h += riga(L.abil, abil.join(", "));
+  h += riga(L.vuln, S.vuln) + riga(L.res, S.res) + riga(L.imm, S.imm) + riga(L.equip, S.equip);
+  // nei manuali italiani la percezione passiva viene prima, in quelli inglesi dopo
+  const pp = `${L.pp} ${percPassiva()}`, altri = S.sensi.trim();
+  h += riga(L.sensi, altri ? (lang === "en" ? `${altri}; ${pp}` : `${pp}; ${altri}`) : pp);
+  h += riga(L.lingue, S.lingue || "—");
+  h += `<p class="sb-riga"><b>${L.gs}</b> ${esc(S.gs)} (${L.pe} ${esc(pe())}; ${L.bc} ${segno(bc())})</p></div>`;
+  SEZIONI.forEach(k => {
     const voci = S.sez[k].filter(v => v.nome.trim() || v.testo.trim());
     const intro = k === "legg" ? S.leggIntro.trim() : "";
     if (!voci.length && !intro) return;
-    h += `<h3 class="sb-sez">${titolo}</h3>`;
+    h += `<h3 class="sb-sez">${L.sez[k]}</h3>`;
     if (intro) h += `<p class="sb-intro">${inline(intro)}</p>`;
     voci.forEach(v => {
       const ps = paragrafi(v.testo); const nome = v.nome.trim() ? `<span class="vn">${esc(v.nome.trim().replace(/\.$/,""))}.</span> ` : "";
@@ -444,10 +544,10 @@ function disegna(){
   h += htmlScheda();
   if (img && S.imgPos === "dopo") h += `<div class="img-col">${img}</div>`;
   const ps = paragrafi(S.descr);
-  if (ps.length) h += `<h3 class="descr-tit">${esc(S.descrTitolo.trim() || "Descrizione")}</h3><div class="descr">${ps.map(x => `<p>${inline(x)}</p>`).join("")}</div>`;
+  if (ps.length) h += `<h3 class="descr-tit">${esc(S.descrTitolo.trim() || sb().descr)}</h3><div class="descr">${ps.map(x => `<p>${inline(x)}</p>`).join("")}</div>`;
   h += `</div>`;
   pagina.innerHTML = h;
-  // le immagini cambiano le misure: riadatta quando sono caricate
+  pagina.lang = lang;
   pagina.querySelectorAll("img").forEach(i => { if (!i.complete) i.addEventListener("load", adatta, {once:true}); });
   adatta();
 }
@@ -457,18 +557,19 @@ function adatta(){
   const avvisi = [];
   if (S.testo === "man") {
     pagina.style.setProperty("--fs", S.testoMan + "pt");
-    if (!entra()) avvisi.push("Il testo non entra nella pagina: abbassa la dimensione, accorcia i testi o rimpicciolisci l’immagine.");
+    if (!entra()) avvisi.push(t("avMan"));
   } else {
     let fs = 11; // si parte grande e si scende finché entra
     pagina.style.setProperty("--fs", fs + "pt");
     while (!entra() && fs > 6.5) { fs -= 0.25; pagina.style.setProperty("--fs", fs + "pt"); }
     S._fs = fs;
-    if (!entra()) avvisi.push("Anche col testo al minimo la scheda non entra in un foglio A4: accorcia i testi, togli la descrizione o rimpicciolisci l’immagine. Quello che avanza non verrebbe stampato.");
-    else if (fs < 8) avvisi.push(`Il testo è sceso a ${String(fs).replace(".",",")} pt per entrare nella pagina: stampato potrebbe essere piccolo da leggere.`);
+    if (!entra()) avvisi.push(t("avMin"));
+    else if (fs < 8) avvisi.push(t("avPiccolo", lang === "it" ? String(fs).replace(".", ",") : fs));
   }
-  if (avvisoMemoria) avvisi.push(avvisoMemoria);
+  if (avvisoMemoria) avvisi.push(t("avMem"));
   $("#avviso").textContent = avvisi.join(" ");
-  $("#c-fs").textContent = (S.testo === "auto" ? (S._fs ?? "") : S.testoMan).toString().replace(".",",") + " pt";
+  const fsTxt = String(S.testo === "auto" ? (S._fs ?? "") : S.testoMan);
+  $("#c-fs").textContent = (lang === "it" ? fsTxt.replace(".", ",") : fsTxt) + " pt";
   scala();
 }
 
@@ -484,31 +585,33 @@ function scala(){
 const form = $("#editor");
 
 function costruisciCar(){
-  $("#car-griglia").innerHTML = ABIL.map(([k, b, nome]) =>
-    `<div class="car"><b title="${nome}">${b.toUpperCase()}</b><span class="mod" id="m-${k}"></span>
-      <input type="number" min="1" max="30" name="car.${k}.v" aria-label="${nome}">
-      <label><input type="checkbox" name="car.${k}.s"> TS <span id="ts-${k}"></span></label></div>`).join("");
-  $("#abil-griglia").innerHTML = SKILLS.map(([n]) =>
-    `<div class="abil"><span>${n}</span><span class="val" data-abil-val="${n}"></span>
-      <select data-abil="${n}" aria-label="${n}"><option value="">—</option><option value="c">C</option><option value="e">E</option></select></div>`).join("");
+  const L = sb();
+  $("#car-griglia").innerHTML = ABIL.map(k =>
+    `<div class="car"><b title="${L.car[k][1]}">${L.car[k][0].toUpperCase()}</b><span class="mod" id="m-${k}"></span>
+      <input type="number" min="1" max="30" name="car.${k}.v" aria-label="${L.car[k][1]}">
+      <label><input type="checkbox" name="car.${k}.s"> ${t("ts")} <span id="ts-${k}"></span></label></div>`).join("");
+  $("#abil-griglia").innerHTML = skillsOrdinate().map(sk =>
+    `<div class="abil"><span>${nomeSkill(sk)}</span><span class="val" data-abil-val="${sk[0]}"></span>
+      <select data-abil="${sk[0]}" aria-label="${nomeSkill(sk)}"><option value="">—</option><option value="c">${t("cC")}</option><option value="e">${t("cE")}</option></select></div>`).join("");
   $("#sel-gs").innerHTML = GS.map(g => `<option>${g}</option>`).join("");
 }
 
 function costruisciSezioni(){
-  $("#sezioni").innerHTML = SEZIONI.map(([k, titolo]) => `
-    <h4 style="font:600 .95rem Oswald,sans-serif;margin:.8rem 0 .4rem">${titolo}</h4>
-    ${k === "legg" ? `<label>Introduzione<textarea name="leggIntro" rows="3" placeholder="Usi delle azioni leggendarie: 3 (4 nella tana)…"></textarea></label>` : ""}
+  const L = sb();
+  $("#sezioni").innerHTML = SEZIONI.map(k => `
+    <h4 style="font:600 .95rem Oswald,sans-serif;margin:.8rem 0 .4rem">${L.sez[k]}</h4>
+    ${k === "legg" ? `<label>${t("intro")}<textarea name="leggIntro" rows="3" placeholder="${esc(t("pIntro"))}"></textarea></label>` : ""}
     <div class="voci">${S.sez[k].map((v, i) => `
       <div class="voce-ed">
         <div class="barra">
-          <input type="text" data-sez="${k}" data-i="${i}" data-campo="nome" placeholder="Nome (es. Artiglio)" aria-label="Nome">
-          <button class="btn piccolo" type="button" data-sposta="${k}" data-i="${i}" data-d="-1" title="Su">↑</button>
-          <button class="btn piccolo" type="button" data-sposta="${k}" data-i="${i}" data-d="1" title="Giù">↓</button>
-          <button class="btn piccolo pericolo" type="button" data-togli="${k}" data-i="${i}" title="Togli">✕</button>
+          <input type="text" data-sez="${k}" data-i="${i}" data-campo="nome" placeholder="${esc(t("pVoceNome"))}" aria-label="${esc(t("fNome"))}">
+          <button class="btn piccolo" type="button" data-sposta="${k}" data-i="${i}" data-d="-1" title="${t("su")}">↑</button>
+          <button class="btn piccolo" type="button" data-sposta="${k}" data-i="${i}" data-d="1" title="${t("giu")}">↓</button>
+          <button class="btn piccolo pericolo" type="button" data-togli="${k}" data-i="${i}" title="${t("togli")}">✕</button>
         </div>
-        <textarea data-sez="${k}" data-i="${i}" data-campo="testo" placeholder="Testo" aria-label="Testo"></textarea>
+        <textarea data-sez="${k}" data-i="${i}" data-campo="testo" placeholder="${esc(t("pVoceTesto"))}" aria-label="${esc(t("pVoceTesto"))}"></textarea>
       </div>`).join("")}</div>
-    <button class="btn piccolo" type="button" data-aggiungi="${k}">+ Aggiungi a ${titolo}</button>`).join("");
+    <button class="btn piccolo" type="button" data-aggiungi="${k}">${t("aggiungi")} ${L.sez[k]}</button>`).join("");
   riempiSezioni();
 }
 function riempiSezioni(){
@@ -531,18 +634,37 @@ function riempiForm(){
 }
 
 function aggiornaCalcoli(){
-  ABIL.forEach(([k]) => {
+  ABIL.forEach(k => {
     $("#m-" + k).textContent = segno(mod(k));
     $("#ts-" + k).textContent = segno(mod(k) + (S.car[k].s ? bc() : 0));
   });
   form.querySelectorAll("[data-abil-val]").forEach(el => el.textContent = S.abil[el.dataset.abilVal] ? segno(bonusAbil(el.dataset.abilVal)) : "");
   const p = pf();
-  $("#c-pf").textContent = p.media !== null ? `Media: ${p.media} (${p.dadi})` : (S.pfDadi.trim() ? "Scrivi i dadi come 5d6 o 4d8+4" : "");
+  $("#c-pf").textContent = p.media !== null ? `${t("media")}: ${p.media} (${p.dadi})` : (S.pfDadi.trim() ? t("dadiAiuto") : "");
   $("#c-iniz").textContent = `${segno(iniziativa())} (${10 + iniziativa()})`;
   form.querySelector('[name="inizMan"]').style.display = S.iniz === "man" ? "" : "none";
-  $("#c-gs").textContent = `BC ${segno(bc())}, PE ${fmtNum(PE[S.gs] ?? 0)}`;
+  $("#c-gs").textContent = `${t("bc")} ${segno(bc())}, ${t("pe")} ${fmtNum(PE[S.gs] ?? 0)}`;
   $("#c-imgalt").textContent = S.imgAlt + "%";
 }
+
+/* ---------- Lingua dell'interfaccia e della scheda ---------- */
+function applicaLingua(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t(el.dataset.tp));
+  document.querySelectorAll("[data-th]").forEach(el => el.innerHTML = UI[lang][el.dataset.th]);
+  document.querySelectorAll(".flag").forEach(f => f.setAttribute("aria-pressed", f.dataset.l === lang ? "true" : "false"));
+  $("#dlg-testo").placeholder = lang === "en" ? "Dust Mephit\nSmall Elemental, Neutral Evil\nAC 12 Initiative +2 (12)\nHP 17 (5d6)\n…" : "Mephit della polvere\nElementale Piccolo, neutrale malvagio\nCA 12 Iniziativa +2 (12)\nPF 17 (5d6)\n…";
+  costruisciCar();
+  riempiForm();
+  disegna();
+}
+document.querySelector(".flags").addEventListener("click", e => {
+  const b = e.target.closest(".flag"); if (!b || b.dataset.l === lang) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem(CHIAVE_LINGUA, lang); } catch {}
+  applicaLingua();
+});
 
 let timer;
 function cambiato(){ aggiornaCalcoli(); clearTimeout(timer); timer = setTimeout(() => { salva(); disegna(); }, 120); }
@@ -563,7 +685,7 @@ form.addEventListener("click", e => {
   if (b.dataset.aggiungi) { S.sez[b.dataset.aggiungi].push({nome:"", testo:""}); costruisciSezioni(); cambiato();
     const ins = $("#sezioni").querySelectorAll(`[data-sez="${b.dataset.aggiungi}"][data-campo="nome"]`); ins[ins.length - 1]?.focus(); }
   if (b.dataset.togli) { const v = S.sez[b.dataset.togli][+b.dataset.i];
-    if ((v.nome || v.testo) && !confirm(`Togliere “${v.nome || "questa voce"}”?`)) return;
+    if ((v.nome || v.testo) && !confirm(t("confTogli", v.nome || t("questaVoce")))) return;
     S.sez[b.dataset.togli].splice(+b.dataset.i, 1); costruisciSezioni(); cambiato(); }
   if (b.dataset.sposta) { const a = S.sez[b.dataset.sposta], i = +b.dataset.i, j = i + +b.dataset.d;
     if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; costruisciSezioni(); cambiato(); }
@@ -593,36 +715,36 @@ $("#f-img").addEventListener("change", e => {
 $("#b-img-via").addEventListener("click", () => { S.img = ""; mostraImg(); cambiato(); });
 
 /* ---------- Comandi ---------- */
+const nomeFile = () => (S.nome.trim() || t("mostro")).replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase();
 $("#b-stampa").addEventListener("click", () => { disegna(); window.print(); });
-$("#b-nuovo").addEventListener("click", () => { if (!confirm("Cancellare la scheda attuale e ricominciare? Se ti serve, prima usa “Salva file”.")) return; S = vuoto(); riempiForm(); salva(); disegna(); });
-$("#b-esempio").addEventListener("click", () => { if (!confirm("Caricare l’esempio al posto della scheda attuale?")) return; S = esempio(); riempiForm(); salva(); disegna(); });
+$("#b-nuovo").addEventListener("click", () => { if (!confirm(t("confNuovo"))) return; S = vuoto(); riempiForm(); salva(); disegna(); });
+$("#b-esempio").addEventListener("click", () => { if (!confirm(t("confEsempio"))) return; S = esempio(); riempiForm(); salva(); disegna(); });
 $("#b-salva").addEventListener("click", () => {
   const dati = Object.assign({}, S); delete dati._fs;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(dati, null, 1)], {type:"application/json"}));
-  a.download = (S.nome.trim() || "mostro").replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase() + ".holee.json";
+  a.download = nomeFile() + ".holee.json";
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
 $("#b-jpeg").addEventListener("click", async e => {
-  const b = e.currentTarget, testo = b.textContent;
-  if (!window.modernScreenshot) return alert("Esportazione non disponibile: ricarica la pagina e riprova.");
-  b.disabled = true; b.textContent = "Preparo l’immagine…";
+  const b = e.currentTarget;
+  if (!window.modernScreenshot) return alert(t("jpegNo"));
+  b.disabled = true; b.textContent = t("jpegAttesa");
   try {
-    disegna(); await (document.fonts ? document.fonts.ready : null);
+    disegna(); if (document.fonts) await document.fonts.ready;
     // circa 240 dpi su A4: 1984 × 2806 pixel
     const url = await modernScreenshot.domToJpeg(pagina, {scale: 2.5, quality: 0.92, backgroundColor: "#ffffff", style: {boxShadow: "none"}});
-    const a = document.createElement("a"); a.href = url;
-    a.download = (S.nome.trim() || "mostro").replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase() + ".jpg";
+    const a = document.createElement("a"); a.href = url; a.download = nomeFile() + ".jpg";
     document.body.appendChild(a); a.click(); a.remove();
-  } catch (err) { console.error(err); alert("Non sono riuscito a creare il JPEG. Prova con un altro browser o usa Stampa / PDF."); }
-  b.disabled = false; b.textContent = testo;
+  } catch (err) { console.error(err); alert(t("jpegErr")); }
+  b.disabled = false; b.textContent = t("jpeg");
 });
 $("#b-apri").addEventListener("click", () => $("#f-apri").click());
 $("#f-apri").addEventListener("change", e => {
   const file = e.target.files[0]; if (!file) return;
-  file.text().then(t => {
-    try { const d = JSON.parse(t); if (!d || !d.v) throw 0; S = Object.assign(vuoto(), d); riempiForm(); salva(); disegna(); }
-    catch { alert("Questo file non è una scheda di Holee Sheet."); }
+  file.text().then(x => {
+    try { const d = JSON.parse(x); if (!d || !d.v) throw 0; S = Object.assign(vuoto(), d); riempiForm(); salva(); disegna(); }
+    catch { alert(t("noFile")); }
     e.target.value = "";
   });
 });
@@ -630,15 +752,26 @@ const dlg = $("#dlg");
 $("#b-incolla").addEventListener("click", () => { $("#dlg-testo").value = ""; dlg.showModal(); });
 $("#dlg-annulla").addEventListener("click", () => dlg.close());
 $("#dlg-ok").addEventListener("click", () => {
-  const t = $("#dlg-testo").value; if (!t.trim()) return dlg.close();
+  const x = $("#dlg-testo").value; if (!x.trim()) return dlg.close();
   const img = S.img, pos = S.imgPos, alt = S.imgAlt;
-  S = Object.assign(analizza(t), {img, imgPos:pos, imgAlt:alt});
+  S = Object.assign(analizza(x), {img, imgPos:pos, imgAlt:alt});
   dlg.close(); riempiForm(); salva(); disegna();
 });
 
-/* ================= Lettura di un blocco statistiche incollato ================= */
+/* ================= Lettura di un blocco statistiche incollato (italiano o inglese) ================= */
+const PAROLE = {
+  it: {ca:"CA", pf:"PF", iniz:"Iniziativa", gs:"GS", pe:"PE", pp:/^Percezione passiva/i,
+       car:{For:"for",Des:"des",Cos:"cos",Int:"int",Sag:"sag",Car:"car"},
+       et:{"Velocità":"velocita","Abilità":"abil","Vulnerabilità":"vuln","Resistenze":"res","Immunità":"imm","Equipaggiamento":"equip","Sensi":"sensi","Lingue":"lingue","GS":"gs"},
+       titoli:{"tratti":"tratti","azioni":"azioni","azioni bonus":"bonus","reazioni":"reazioni","azioni leggendarie":"legg"}},
+  en: {ca:"AC", pf:"HP", iniz:"Initiative", gs:"CR", pe:"XP", pp:/^Passive Perception/i,
+       car:{Str:"for",Dex:"des",Con:"cos",Int:"int",Wis:"sag",Cha:"car"},
+       et:{"Speed":"velocita","Skills":"abil","Vulnerabilities":"vuln","Resistances":"res","Immunities":"imm","Gear":"equip","Senses":"sensi","Languages":"lingue","CR":"gs"},
+       titoli:{"traits":"tratti","actions":"azioni","bonus actions":"bonus","reactions":"reazioni","legendary actions":"legg"}}
+};
 function analizza(testo){
   const s = vuoto();
+  const P = /\bHP\s+\d/.test(testo) || /\bAC\s+\d/.test(testo) ? PAROLE.en : PAROLE.it;
   let righe = testo.replace(/\r/g, "").replace(/[−–]/g, "-").replace(/ /g, " ")
     .split("\n").map(r => r.trim());
   // unisce le parole spezzate a fine riga con il trattino ("Suc-" + "cesso")
@@ -647,43 +780,44 @@ function analizza(testo){
   }
   righe = righe.filter(Boolean);
   const tutto = righe.join("\n");
-  const TITOLI = {"tratti":"tratti","azioni":"azioni","azioni bonus":"bonus","reazioni":"reazioni","azioni leggendarie":"legg"};
-  const iSez = righe.findIndex(r => TITOLI[r.toLowerCase()]);
+  const iSez = righe.findIndex(r => P.titoli[r.toLowerCase()]);
   const testa = iSez < 0 ? righe : righe.slice(0, iSez);
 
   s.nome = testa[0] || "";
-  if (testa[1] && !/^(CA|PF)\b/.test(testa[1])) s.tipo = testa[1];
+  if (testa[1] && !new RegExp(`^(${P.ca}|${P.pf})\\b`).test(testa[1])) s.tipo = testa[1];
 
   let m;
-  if ((m = tutto.match(/\bCA\s+(\d+[^\n]*?)(?=\s+Iniziativa|\n|$)/))) s.ca = m[1].trim();
-  if ((m = tutto.match(/\bPF\s+(\d+)\s*(?:\(([^)]+)\))?/))) { s.pfDadi = (m[2] || "").replace(/\s/g, ""); s.pfMan = ""; if (!dadi(s.pfDadi)) { s.pfMan = m[1]; } }
-  const re = /\b(For|Des|Cos|Int|Sag|Car)\s+(\d{1,2})\s+([+-]\d+)\s+([+-]\d+)/gi;
+  if ((m = tutto.match(new RegExp(`\\b${P.ca}\\s+(\\d+[^\\n]*?)(?=\\s+${P.iniz}|\\n|$)`)))) s.ca = m[1].trim();
+  if ((m = tutto.match(new RegExp(`\\b${P.pf}\\s+(\\d+)\\s*(?:\\(([^)]+)\\))?`)))) { s.pfDadi = (m[2] || "").replace(/\s/g, ""); if (!dadi(s.pfDadi)) s.pfMan = m[1]; }
+  const re = new RegExp(`\\b(${Object.keys(P.car).join("|")})\\s+(\\d{1,2})\\s+([+-]\\d+)\\s+([+-]\\d+)`, "gi");
   const salv = {};
-  while ((m = re.exec(tutto))) { const k = m[1].toLowerCase(); s.car[k].v = +m[2]; salv[k] = +m[4]; }
-  if ((m = tutto.match(/\bGS\s+(\d+(?:\/\d+)?)(?:\s*\(PE\s*([\d.]+))?/))) { if (GS.includes(m[1])) s.gs = m[1]; }
+  const kCar = x => P.car[Object.keys(P.car).find(q => q.toLowerCase() === x.toLowerCase())];
+  while ((m = re.exec(tutto))) { const k = kCar(m[1]); s.car[k].v = +m[2]; salv[k] = +m[4]; }
+  if ((m = tutto.match(new RegExp(`\\b${P.gs}\\s+(\\d+(?:\\/\\d+)?)`)))) { if (GS.includes(m[1])) s.gs = m[1]; }
   const B = bcDaGs(s.gs), md = k => modDa(s.car[k].v);
-  ABIL.forEach(([k]) => { if (salv[k] !== undefined && salv[k] !== md(k)) s.car[k].s = true; });
-  if ((m = tutto.match(/Iniziativa\s+([+-]\d+)/))) {
+  ABIL.forEach(k => { if (salv[k] !== undefined && salv[k] !== md(k)) s.car[k].s = true; });
+  if ((m = tutto.match(new RegExp(`${P.iniz}\\s+([+-]\\d+)`)))) {
     const n = +m[1], d = md("des");
-    s.iniz = n === d ? "des" : n === d + B ? "bc" : n === d + 2 * B ? "2bc" : "man"; s.inizMan = segno(n).replace("−", "-");
+    s.iniz = n === d ? "des" : n === d + B ? "bc" : n === d + 2 * B ? "2bc" : "man"; s.inizMan = (n >= 0 ? "+" : "-") + Math.abs(n);
   }
   // righe con etichetta (possono andare a capo: le righe successive senza etichetta si uniscono)
-  const ET = ["Velocità","Abilità","Vulnerabilità","Resistenze","Immunità","Equipaggiamento","Sensi","Lingue","GS"];
+  const ET = Object.keys(P.et);
   const campi = {}; let ult = null;
+  const altreRighe = new RegExp(`^(${P.ca}|${P.pf}|MOD|${Object.keys(P.car).join("|")})\\b`, "i");
   testa.slice(1).forEach(r => {
     const e = ET.find(x => r.startsWith(x + " "));
-    if (e) { ult = e; campi[e] = r.slice(e.length + 1).trim(); }
-    else if (/^(CA|PF|MOD|For|Int|Des|Sag|Cos|Car)\b/.test(r)) ult = null;
+    if (e) { ult = P.et[e]; campi[ult] = r.slice(e.length + 1).trim(); }
+    else if (altreRighe.test(r)) ult = null;
     else if (ult) campi[ult] += " " + r;
   });
-  s.velocita = campi["Velocità"] || "";
-  s.vuln = campi["Vulnerabilità"] || ""; s.res = campi["Resistenze"] || ""; s.imm = campi["Immunità"] || "";
-  s.equip = campi["Equipaggiamento"] || ""; s.lingue = campi["Lingue"] || "";
-  if (campi["Sensi"]) s.sensi = campi["Sensi"].split(/;\s*/).filter(x => !/^Percezione passiva/i.test(x)).join("; ");
-  if (campi["Abilità"]) {
+  ["velocita","vuln","res","imm","equip","lingue"].forEach(k => { if (campi[k]) s[k] = campi[k]; });
+  if (campi.sensi) s.sensi = campi.sensi.split(/;\s*/).filter(x => !P.pp.test(x)).join("; ");
+  if (campi.abil) {
     const extra = [];
-    campi["Abilità"].split(/,\s*/).forEach(x => {
-      const mm = x.match(/^(.+?)\s+([+-]\d+)$/); const sk = mm && SKILLS.find(q => q[0].toLowerCase() === mm[1].trim().toLowerCase());
+    campi.abil.split(/,\s*/).forEach(x => {
+      const mm = x.match(/^(.+?)\s+([+-]\d+)$/);
+      const nome = mm && mm[1].trim().toLowerCase();
+      const sk = mm && SKILLS.find(q => q[0].toLowerCase() === nome || q[2].toLowerCase() === nome);
       if (!sk) return extra.push(x.trim());
       const n = +mm[2], base = md(sk[1]);
       if (n === base + B) s.abil[sk[0]] = "c"; else if (n === base + 2 * B) s.abil[sk[0]] = "e"; else extra.push(x.trim());
@@ -694,7 +828,7 @@ function analizza(testo){
   let sez = null, voce = null;
   const inizioVoce = /^([A-ZÀ-Ý][^.,:;]{0,60}?(?:\s*\([^)]*\))?)\.\s+(.+)$/;
   if (iSez >= 0) righe.slice(iSez).forEach(r => {
-    if (TITOLI[r.toLowerCase()]) { sez = TITOLI[r.toLowerCase()]; voce = null; return; }
+    if (P.titoli[r.toLowerCase()]) { sez = P.titoli[r.toLowerCase()]; voce = null; return; }
     const mm = r.match(inizioVoce);
     if (mm) { voce = {nome: mm[1].trim(), testo: mm[2]}; s.sez[sez].push(voce); }
     else if (voce) voce.testo += " " + r;
@@ -707,23 +841,32 @@ function analizza(testo){
 /* ================= Esempio (SRD 5.2.1, CC BY 4.0) ================= */
 function esempio(){
   const s = vuoto();
-  Object.assign(s, {nome:"Mephit della polvere", tipo:"Elementale Piccolo, neutrale malvagio", ca:"12", pfDadi:"5d6", velocita:"9 m, volo 9 m",
-    gs:"1/2", vuln:"fuoco", imm:"veleno; avvelenato, indebolimento", sensi:"scurovisione 18 m", lingue:"Primordiale (Auran, Terran)",
-    abil:{"Furtività":"c","Percezione":"c"}, descrTitolo:"Descrizione",
-    descr:"Una creaturina dispettosa fatta di polvere e cattiveria. Ama nascondersi negli angoli più sporchi e accecare gli avventurieri al momento peggiore."});
   Object.assign(s.car, {for:{v:5,s:false},des:{v:14,s:false},cos:{v:10,s:false},int:{v:9,s:false},sag:{v:11,s:false},car:{v:10,s:false}});
-  s.sez.tratti = [{nome:"Esplosione mortale", testo:"Il mephit esplode quando muore. Tiro salvezza su Destrezza: CD 10, tutte le creature in un'emanazione di 1,5 metri di cui il mephit è il punto di origine. Fallimento: 5 (2d4) danni contundenti. Successo: danni dimezzati."}];
-  s.sez.azioni = [
-    {nome:"Artiglio", testo:"Tiro per colpire in mischia: {tpc:des}, portata 1,5 m. Colpito: {danni:1d4+des} danni taglienti."},
-    {nome:"Soffio accecante (ricarica 6)", testo:"Tiro salvezza su Destrezza: CD 10, tutte le creature in un cono di 4,5 metri. Fallimento: il bersaglio è accecato fino al termine del turno successivo del mephit."},
-    {nome:"Sonno (1/giorno)", testo:"Il mephit lancia *sonno* senza bisogno di componenti, utilizzando Carisma come caratteristica da incantatore (CD del tiro salvezza sull'incantesimo {cd:car})."}];
+  Object.assign(s, {ca:"12", pfDadi:"5d6", gs:"1/2", abil:{"Furtività":"c","Percezione":"c"}});
+  if (lang === "en") {
+    Object.assign(s, {nome:"Dust Mephit", tipo:"Small Elemental, Neutral Evil", velocita:"30 ft., Fly 30 ft.", vuln:"Fire", imm:"Poison; Exhaustion, Poisoned",
+      sensi:"Darkvision 60 ft.", lingue:"Primordial (Auran, Terran)", descrTitolo:"Description",
+      descr:"A spiteful little creature made of dust and malice. It loves to hide in the dirtiest corners and blind adventurers at the worst possible moment."});
+    s.sez.tratti = [{nome:"Death Burst", testo:"The mephit explodes when it dies. Dexterity Saving Throw: DC 10, each creature in a 5-foot Emanation originating from the mephit. Failure: 5 (2d4) Bludgeoning damage. Success: Half damage."}];
+    s.sez.azioni = [
+      {nome:"Claw", testo:"Melee Attack Roll: {atk:dex}, reach 5 ft. Hit: {dmg:1d4+dex} Slashing damage."},
+      {nome:"Blinding Breath (Recharge 6)", testo:"Dexterity Saving Throw: DC 10, each creature in a 15-foot Cone. Failure: The target has the Blinded condition until the end of the mephit's next turn."},
+      {nome:"Sleep (1/Day)", testo:"The mephit casts the *Sleep* spell, requiring no spell components and using Charisma as the spellcasting ability (spell save DC {dc:cha})."}];
+  } else {
+    Object.assign(s, {nome:"Mephit della polvere", tipo:"Elementale Piccolo, neutrale malvagio", velocita:"9 m, volo 9 m", vuln:"fuoco", imm:"veleno; avvelenato, indebolimento",
+      sensi:"scurovisione 18 m", lingue:"Primordiale (Auran, Terran)", descrTitolo:"Descrizione",
+      descr:"Una creaturina dispettosa fatta di polvere e cattiveria. Ama nascondersi negli angoli più sporchi e accecare gli avventurieri al momento peggiore."});
+    s.sez.tratti = [{nome:"Esplosione mortale", testo:"Il mephit esplode quando muore. Tiro salvezza su Destrezza: CD 10, tutte le creature in un'emanazione di 1,5 metri di cui il mephit è il punto di origine. Fallimento: 5 (2d4) danni contundenti. Successo: danni dimezzati."}];
+    s.sez.azioni = [
+      {nome:"Artiglio", testo:"Tiro per colpire in mischia: {tpc:des}, portata 1,5 m. Colpito: {danni:1d4+des} danni taglienti."},
+      {nome:"Soffio accecante (ricarica 6)", testo:"Tiro salvezza su Destrezza: CD 10, tutte le creature in un cono di 4,5 metri. Fallimento: il bersaglio è accecato fino al termine del turno successivo del mephit."},
+      {nome:"Sonno (1/giorno)", testo:"Il mephit lancia *sonno* senza bisogno di componenti, utilizzando Carisma come caratteristica da incantatore (CD del tiro salvezza sull'incantesimo {cd:car})."}];
+  }
   return s;
 }
 
 /* ================= Avvio ================= */
-costruisciCar();
-riempiForm();
-disegna();
+applicaLingua();
 window.addEventListener("resize", scala);
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(disegna);
 </script>
