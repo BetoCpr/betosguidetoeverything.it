@@ -1,7 +1,8 @@
 {
   "mesi": [
     { "mese": "Gennaio 2027", "libri": [
-      { "titolo": "Dark Sun: Blood and Power", "immagine": "/assets/uscite/dark-sun-blood-and-power.webp", "link": "" }
+      { "titolo": "Dark Sun: Blood and Power", "immagine": "/assets/uscite/dark-sun-blood-and-power.webp", "link": "" },
+      { "titolo": "Dark Sun: Edge of Oblivion", "immagine": "/assets/uscite/dark-sun-edge-of-oblivion.webp", "link": "" }
     ]},
     { "mese": "Giugno 2027", "libri": [
       { "titolo": "Dungeons & Dragons: Star Wars", "immagine": "/assets/uscite/dnd-star-wars.webp", "link": "" }
