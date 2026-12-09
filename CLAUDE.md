@@ -53,6 +53,9 @@ Ultimo aggiornamento: 7 dicembre 2026.
   `compendio/index.njk` indice.
 - `contatti/` modulo + pagina “grazie”; `cerca.njk` ricerca; `privacy.njk` informativa (art. 13 GDPR, aggiornata il 7/12/2026);
   `web-app.njk`; `404.njk`.
+- `sitemap.njk` → `/sitemap.xml` (indirizzo da dare a Google Search Console) e `robots.njk` → `/robots.txt`.
+  Le pagine escluse dalle raccolte (indici di articoli e compendio, privacy, categorie) sono aggiunte a mano nella sitemap:
+  se si crea una nuova pagina con `eleventyExcludeFromCollections`, valutare se aggiungerla lì.
 - `_data/`: `sito.json` (nome, descrizione, PayPal, **menu**), `elenco_categorie.json` (si chiama così per non scontrarsi
   con il campo `categorie` degli articoli), `uscite.json`, `profilo.json` (bio e social), `contatti.json`, `partner.json`,
   `annunci.json`, `webapp.json`, `icone.json` (tracciati SVG dei social).
