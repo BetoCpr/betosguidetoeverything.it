@@ -23,7 +23,7 @@
 @font-face{font-family:Karla;font-weight:700;font-display:block;src:url(fonts/karla-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Karla;font-weight:700;font-style:italic;font-display:block;src:url(fonts/karla-latin-700-italic.woff2) format("woff2")}
 
-:root{--ink:#222027;--muted:#6f6b79;--line:#dcd9e3;--soft:#f3f2f5;--accento:#613dc1;--rosso:#7a1e10;--grigio:#e0dfe2}
+:root{--ink:#222027;--muted:#6f6b79;--line:#dcd9e3;--soft:#f3f2f5;--accento:#613dc1;--rosso:#534797;--grigio:#e0dfe2}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);background:#ebe9ef}
@@ -93,9 +93,9 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .scala-box{overflow:hidden}
 .scala{transform-origin:0 0;width:210mm}
 .pagina{
-  width:210mm;height:297mm;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);
+  width:210mm;height:297mm;background:#fff url(basefoglio.jpg) center/100% 100% no-repeat;box-shadow:0 2px 14px rgba(0,0,0,.18);
   padding:12mm;display:flex;flex-direction:column;gap:4mm;overflow:hidden;
-  font-family:Karla,Arial,sans-serif;color:#111;font-size:var(--fs,10pt);line-height:1.3;
+  font-family:Karla,Arial,sans-serif;color:#1d1a2a;font-size:var(--fs,10pt);line-height:1.3;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
 .pagina .img-alto{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
@@ -106,25 +106,33 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .pagina .img-col{break-inside:avoid;margin:0 0 .8em;text-align:center}
 .pagina .img-col img{max-width:100%;max-height:150mm;object-fit:contain}
 .pagina p{margin:0}
-.ht{font-family:"Happy Times","Times New Roman",serif}
-.sb-nome{font-family:"Happy Times","Times New Roman",serif;border-bottom:1.5px solid var(--rosso);color:var(--rosso);font-weight:700;font-size:2.1em;line-height:1.1;padding:0 0 .08em;margin:0;break-after:avoid}
-.sb-tipo{font-style:italic;color:#555;margin:.2em 0 .5em .1em;break-after:avoid}
+/* titoli con il separatore disegnato a mano sotto */
+.sb-nome,.sb-sez,.descr-tit{font-family:"Happy Times","Times New Roman",serif;color:var(--rosso);break-after:avoid;
+  background:url(separatore.svg) left bottom/100% auto no-repeat;padding-bottom:.32em}
+.sb-nome{font-weight:700;font-size:2.1em;line-height:1.1;margin:0;padding-bottom:.42em}
+.sb-tipo{font-style:italic;color:#5c5670;margin:.25em 0 .5em .05em;break-after:avoid}
 .sb-testa{break-inside:avoid}
 .sb-riga{margin:.05em 0}
 .sb-riga b,.sb-due b{color:var(--rosso)}
 .sb-due{display:grid;grid-template-columns:1fr 1fr;gap:0 .6em}
-.sb-car{display:grid;grid-template-columns:repeat(3,1fr);gap:.25em;margin:.4em 0 .6em;break-inside:avoid}
-.sb-car table{border-collapse:separate;border-spacing:0 .12em;width:100%;font-size:1em}
-.sb-car th{font:500 .62em Oswald,sans-serif;color:#666;letter-spacing:.06em;text-align:center;padding:0}
-.sb-car td{text-align:center;padding:.12em .15em;white-space:nowrap;border-bottom:.5px solid #cfcfcf}
-.sb-car td.n{font-weight:700;color:var(--rosso);text-align:left;font-variant:small-caps;font-size:1.1em;padding-left:.3em}
-.sb-car td.v{font-weight:600;text-align:right;padding-right:.3em}
-.sb-sez{font-family:"Happy Times","Times New Roman",serif;color:var(--rosso);font-size:1.5em;font-weight:400;border-bottom:1.2px solid var(--rosso);margin:.6em 0 .3em;line-height:1.2;break-after:avoid}
+/* tabella delle caratteristiche */
+.sb-car{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;margin:.55em 0 .65em;break-inside:avoid}
+.sb-car table{border-collapse:separate;border-spacing:0 .2em;width:100%;font-size:1em}
+.sb-car th{font:700 .6em Karla,sans-serif;color:var(--rosso);opacity:.75;letter-spacing:.06em;text-align:center;padding:0 .15em .05em}
+.sb-car td{text-align:center;padding:.18em .2em;white-space:nowrap;background:rgba(83,71,151,.07)}
+.sb-car td:first-child{border-radius:.45em 0 0 .45em}
+.sb-car td:last-child{border-radius:0 .45em .45em 0}
+.sb-car td.n{font-family:"Happy Times","Times New Roman",serif;font-weight:700;color:var(--rosso);text-align:left;font-size:1.12em;padding-left:.45em}
+.sb-car td.v{font-weight:700;text-align:right;padding-right:.35em;border-right:1px solid rgba(83,71,151,.25)}
+.sb-car td.m,.sb-car td.s{min-width:2.2em}
+.sb-car td.m{font-weight:700}
+.sb-car td.s{background:rgba(83,71,151,.16);font-weight:700;color:#2c2550}
+.sb-sez{font-size:1.5em;font-weight:400;margin:.6em 0 .3em;line-height:1.2}
 .sb-voce{margin:0 0 .45em;text-align:left;hyphens:auto;break-inside:avoid}
 .sb-voce p+p{margin-top:.25em}
-.sb-voce .vn{font-family:"Happy Times","Times New Roman",serif;font-weight:700;font-style:italic;font-size:1.08em}
+.sb-voce .vn{font-family:"Happy Times","Times New Roman",serif;font-weight:700;font-style:italic;font-size:1.08em;color:#2c2550}
 .sb-intro{margin:0 0 .45em}
-.descr-tit{font-family:"Happy Times","Times New Roman",serif;font-weight:400;font-size:1.5em;color:var(--rosso);margin:.8em 0 .3em;border-bottom:1.2px solid var(--rosso);break-after:avoid}
+.descr-tit{font-weight:400;font-size:1.5em;margin:.8em 0 .3em}
 .descr p{margin:0 0 .45em;hyphens:auto}
 .vuoto{color:#999;font-style:italic;text-align:center;margin-top:40mm}
 
@@ -400,7 +408,7 @@ function htmlScheda(){
     h += `<table><tr><th></th><th></th><th>MOD</th><th>SALV</th></tr>`;
     coppia.forEach(k => {
       const a = ABIL.find(x => x[0] === k), m = mod(k), s = m + (S.car[k].s ? bc() : 0);
-      h += `<tr><td class="n">${a[1]}</td><td class="v">${esc(S.car[k].v)}</td><td>${segno(m)}</td><td class="s">${segno(s)}</td></tr>`;
+      h += `<tr><td class="n">${a[1]}</td><td class="v">${esc(S.car[k].v)}</td><td class="m">${segno(m)}</td><td class="s">${segno(s)}</td></tr>`;
     });
     h += `</table>`;
   });
