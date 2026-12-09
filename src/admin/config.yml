@@ -176,6 +176,7 @@ collections:
         fields:
           - { name: attivo, label: Visibile sul sito, widget: boolean, default: true }
           - { name: titolo, label: Titolo, widget: string }
+          - { name: immagine, label: Immagine, widget: image, required: false, media_folder: /src/assets/img, public_folder: /assets/img }
           - { name: testo, label: Testo, widget: text, required: false }
           - { name: pulsante, label: Scritta sul pulsante, widget: string }
           - { name: link, label: Link, widget: string }
