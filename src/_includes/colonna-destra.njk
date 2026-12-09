@@ -21,6 +21,9 @@
   {%- if negozio.attivo and negozio.link %}
   <section class="negozio">
     <h2 class="titoletto">{{ negozio.titolo }}</h2>
+    {%- if negozio.immagine %}
+    <a class="negozio-immagine" href="{{ negozio.link }}" target="_blank" rel="noopener"><img src="{{ negozio.immagine }}" alt="Le miniature di Beto su Vinted" width="500" height="352" loading="lazy"></a>
+    {%- endif %}
     {%- if negozio.testo %}<p class="negozio-testo">{{ negozio.testo }}</p>{% endif %}
     <a class="pill-paypal pill-negozio" href="{{ negozio.link }}" target="_blank" rel="noopener">{{ negozio.pulsante or "Vai al negozio" }}</a>
   </section>
