@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holee Sheet · Horrors Of Limitless Eldritch Evil Sheet</title>
+<meta name="description" content="Crea schede mostro per D&amp;D 5.5e (edizione 2024) in italiano, impaginate da sole su un foglio A4 da stampare.">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(/assets/fonts/oswald-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(/assets/fonts/oswald-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
+
+:root{--ink:#222027;--muted:#6f6b79;--line:#dcd9e3;--soft:#f3f2f5;--accento:#613dc1;--rosso:#7a1e10;--grigio:#e0dfe2}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);background:#ebe9ef}
+button,input,select,textarea{font:inherit}
+
+/* ---------- Testata ---------- */
+.testata{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.6rem 1rem;background:#2a2140;color:#fff}
+.testata h1{margin:0;font:600 1.5rem/1 Oswald,sans-serif;letter-spacing:.02em}
+.testata h1 small{display:block;font:400 .72rem/1.3 "Source Serif 4",serif;font-style:italic;opacity:.75;letter-spacing:0}
+.testata a{color:#cbbcf2;font:500 .85rem Oswald,sans-serif;text-decoration:none;margin-left:auto}
+.comandi{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:.4rem .75rem;cursor:pointer;font:500 .9rem Oswald,sans-serif;letter-spacing:.02em}
+.btn:hover{border-color:var(--accento);color:var(--accento)}
+.btn.primario{background:var(--accento);border-color:var(--accento);color:#fff}
+.btn.primario:hover{background:#4e2fa3;color:#fff}
+.btn.piccolo{padding:.15rem .5rem;font-size:.8rem}
+.btn.pericolo:hover{border-color:#b3261e;color:#b3261e}
+
+/* ---------- Layout ---------- */
+.area{display:grid;grid-template-columns:minmax(340px,520px) 1fr;gap:1rem;padding:1rem;align-items:start}
+.editor{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem}
+.anteprima{position:sticky;top:3.6rem}
+.avviso{margin:0 0 .6rem;padding:.5rem .75rem;border-radius:6px;font-size:.9rem;background:#fff4d6;border:1px solid #e9cf86}
+.avviso:empty{display:none}
+.info{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
+@media (max-width:900px){.area{grid-template-columns:1fr}.anteprima{position:static}}
+
+/* ---------- Editor ---------- */
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:.9rem 0 .4rem}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{font:600 1rem Oswald,sans-serif;color:var(--accento);padding:0 0 .3rem;letter-spacing:.03em;text-transform:uppercase}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.55rem}
+label > input,label > select,label > textarea{display:block;width:100%;margin-top:.15rem}
+input[type=text],input[type=number],select,textarea{border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;color:var(--ink);background:#fff;font-size:.95rem}
+input:focus,select:focus,textarea:focus{outline:2px solid #cbbcf2;border-color:var(--accento)}
+textarea{resize:vertical;min-height:4.5rem;line-height:1.4}
+.riga{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0 .6rem}
+.calc{font-size:.8rem;color:var(--accento);margin-top:.15rem;display:block}
+.car-griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.car{border:1px solid var(--line);border-radius:8px;padding:.4rem .5rem;font-size:.85rem}
+.car b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.03em}
+.car input[type=number]{width:4.2rem;margin:.2rem 0}
+.car .mod{font-weight:700;margin-left:.3rem}
+.car label{display:flex;align-items:center;gap:.3rem;margin:0;font-size:.78rem}
+.abil-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.25rem .6rem;margin-bottom:.6rem}
+.abil{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:.85rem}
+.abil select{padding:.1rem .2rem;font-size:.8rem;width:auto}
+.abil span.val{color:var(--accento);font-size:.8rem;min-width:2rem;text-align:right}
+.voci{margin-bottom:.4rem}
+.voce-ed{border:1px solid var(--line);border-radius:8px;padding:.5rem;margin-bottom:.5rem;background:#fcfcfd}
+.voce-ed .barra{display:flex;gap:.3rem;align-items:center;margin-bottom:.35rem}
+.voce-ed .barra input{flex:1}
+.voce-ed textarea{width:100%;min-height:5rem}
+details.aiuto{font-size:.85rem;background:var(--soft);border-radius:8px;padding:.5rem .75rem;margin:.5rem 0}
+details.aiuto summary{cursor:pointer;font-family:Oswald,sans-serif;font-weight:500;color:var(--accento)}
+details.aiuto code{background:#fff;padding:0 .2rem;border-radius:3px;font-size:.85em}
+details.aiuto li{margin:.2rem 0}
+.img-anteprima{max-width:100%;max-height:120px;display:block;margin:.3rem 0;border:1px solid var(--line);border-radius:6px}
+
+dialog{border:0;border-radius:10px;padding:1rem;width:min(720px,95vw);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,10,40,.45)}
+dialog h2{margin:0 0 .5rem;font:600 1.2rem Oswald,sans-serif}
+dialog textarea{width:100%;min-height:50vh;font-size:.9rem}
+dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
+
+/* ---------- Anteprima: il foglio A4 ---------- */
+.scala-box{overflow:hidden}
+.scala{transform-origin:0 0;width:210mm}
+.pagina{
+  width:210mm;height:297mm;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);
+  padding:12mm;display:flex;flex-direction:column;gap:4mm;overflow:hidden;
+  font-family:"Source Serif 4",Georgia,serif;color:#111;font-size:var(--fs,10pt);line-height:1.3;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.pagina .img-alto{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
+.pagina .img-alto img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pagina .colonne{flex:1 1 auto;min-height:0;column-gap:7mm;column-fill:balance;height:100%}
+.pagina .colonne.c2{column-count:2}
+.pagina .colonne.c1{column-count:1}
+.pagina .img-col{break-inside:avoid;margin:0 0 .8em;text-align:center}
+.pagina .img-col img{max-width:100%;max-height:150mm;object-fit:contain}
+.pagina p{margin:0}
+.sb-nome{background:var(--grigio);border-bottom:1.5px solid var(--rosso);color:var(--rosso);font-weight:700;font-size:1.9em;line-height:1.15;padding:.12em .2em .08em;margin:0;break-after:avoid}
+.sb-tipo{font-style:italic;color:#555;margin:.2em 0 .5em .1em;break-after:avoid}
+.sb-testa{break-inside:avoid}
+.sb-riga{margin:.05em 0}
+.sb-riga b,.sb-due b{color:var(--rosso)}
+.sb-due{display:grid;grid-template-columns:1fr 1fr;gap:0 .6em}
+.sb-car{display:grid;grid-template-columns:repeat(3,1fr);gap:.25em;margin:.4em 0 .6em;break-inside:avoid}
+.sb-car table{border-collapse:separate;border-spacing:0 .12em;width:100%;font-size:1em}
+.sb-car th{font:500 .62em Oswald,sans-serif;color:#666;letter-spacing:.06em;text-align:center;padding:0}
+.sb-car td{background:var(--grigio);text-align:center;padding:.12em .15em;white-space:nowrap}
+.sb-car td.n{font-weight:700;color:var(--rosso);text-align:left;font-variant:small-caps;font-size:1.1em;padding-left:.3em}
+.sb-car td.v{font-weight:600;text-align:right;padding-right:.3em}
+.sb-car td.s{background:#d0cfd3}
+.sb-sez{color:var(--rosso);font-size:1.35em;font-weight:400;border-bottom:1.2px solid var(--rosso);margin:.6em 0 .3em;line-height:1.2;break-after:avoid}
+.sb-voce{margin:0 0 .45em;text-align:left;hyphens:auto;break-inside:avoid}
+.sb-voce p+p{margin-top:.25em}
+.sb-voce .vn{font-weight:700;font-style:italic}
+.sb-intro{margin:0 0 .45em}
+.descr-tit{font-weight:700;font-size:1.35em;color:var(--rosso);margin:.8em 0 .3em;border-bottom:1.2px solid var(--rosso);break-after:avoid}
+.descr p{margin:0 0 .45em;text-align:justify;hyphens:auto}
+.vuoto{color:#999;font-style:italic;text-align:center;margin-top:40mm}
+
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff}
+  .testata,.comandi,.editor,.avviso,.info,dialog{display:none!important}
+  .area{display:block;padding:0}
+  .anteprima{position:static}
+  .scala-box{height:auto!important;overflow:visible}
+  .scala{transform:none!important}
+  .pagina{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="testata">
+  <h1>Holee Sheet<small>Horrors Of Limitless Eldritch Evil Sheet</small></h1>
+  <a href="/">← Beto’s Guide to Everything</a>
+</header>
+<nav class="comandi">
+  <button class="btn primario" id="b-stampa" type="button">Stampa / PDF</button>
+  <button class="btn" id="b-incolla" type="button">Incolla testo</button>
+  <button class="btn" id="b-salva" type="button">Salva file</button>
+  <button class="btn" id="b-apri" type="button">Apri file</button>
+  <button class="btn" id="b-esempio" type="button">Esempio</button>
+  <button class="btn pericolo" id="b-nuovo" type="button">Nuova scheda</button>
+  <input type="file" id="f-apri" accept=".json,application/json" hidden>
+</nav>
+
+<main class="area">
+<form class="editor" id="editor" autocomplete="off" onsubmit="return false">
+  <fieldset>
+    <legend>Mostro</legend>
+    <label>Nome<input type="text" name="nome" placeholder="Mephit della polvere"></label>
+    <label>Taglia, tipo e allineamento<input type="text" name="tipo" placeholder="Elementale Piccolo, neutrale malvagio"></label>
+    <div class="riga">
+      <label>CA<input type="text" name="ca" placeholder="12"></label>
+      <label>Iniziativa
+        <select name="iniz">
+          <option value="des">Destrezza</option>
+          <option value="bc">Destrezza + BC</option>
+          <option value="2bc">Destrezza + 2 × BC</option>
+          <option value="man">Scrivo io</option>
+        </select>
+        <input type="text" name="inizMan" placeholder="+2" style="margin-top:.3rem">
+        <span class="calc" id="c-iniz"></span>
+      </label>
+    </div>
+    <div class="riga">
+      <label>Dadi vita<input type="text" name="pfDadi" placeholder="5d6"><span class="calc" id="c-pf"></span></label>
+      <label>PF (vuoto = calcolati)<input type="text" name="pfMan" placeholder="automatici"></label>
+    </div>
+    <label>Velocità<input type="text" name="velocita" placeholder="9 m, volo 9 m"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Caratteristiche</legend>
+    <div class="car-griglia" id="car-griglia"></div>
+    <p class="info">Spunta “TS” se il mostro è competente in quel tiro salvezza: il bonus di competenza (BC) si aggiunge da solo.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Grado di sfida</legend>
+    <div class="riga">
+      <label>GS<select name="gs" id="sel-gs"></select><span class="calc" id="c-gs"></span></label>
+      <label>PE (vuoto = da tabella)<input type="text" name="peMan" placeholder="automatici"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Abilità</legend>
+    <p class="info" style="margin:0 0 .4rem">C = competente, E = maestria. Il bonus si calcola da solo.</p>
+    <div class="abil-griglia" id="abil-griglia"></div>
+    <label>Altro (aggiunto così com’è)<input type="text" name="abilExtra" placeholder="es. Arcano +10"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Difese e sensi</legend>
+    <label>Vulnerabilità<input type="text" name="vuln" placeholder="fuoco"></label>
+    <label>Resistenze<input type="text" name="res" placeholder="contundenti, perforanti"></label>
+    <label>Immunità<input type="text" name="imm" placeholder="veleno; avvelenato, indebolimento"></label>
+    <label>Equipaggiamento<input type="text" name="equip" placeholder="lancia, scudo"></label>
+    <label>Sensi (la percezione passiva si aggiunge da sola)<input type="text" name="sensi" placeholder="scurovisione 18 m"></label>
+    <label>Lingue<input type="text" name="lingue" placeholder="Primordiale (Auran, Terran)"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Tratti e azioni</legend>
+    <details class="aiuto">
+      <summary>Come scrivere i testi</summary>
+      <ul>
+        <li>Le etichette <i>Tiro per colpire in mischia:</i>, <i>Colpito:</i>, <i>Tiro salvezza su Destrezza:</i>, <i>Fallimento:</i>, <i>Successo:</i>, <i>Innesco:</i>, <i>Risposta:</i> vanno in corsivo da sole.</li>
+        <li><code>*corsivo*</code> e <code>**grassetto**</code>; riga vuota = nuovo paragrafo.</li>
+        <li>Calcoli automatici dalle caratteristiche: <code>{tpc:for}</code> → bonus al tiro per colpire (+4), <code>{cd:car}</code> → CD (8 + BC + mod), <code>{mod:des}</code> → modificatore, <code>{danni:1d4+for}</code> → 4 (1d4 + 2).</li>
+      </ul>
+    </details>
+    <div id="sezioni"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Immagine</legend>
+    <label>Immagine del mostro<input type="file" id="f-img" accept="image/*"></label>
+    <img class="img-anteprima" id="img-mini" alt="" hidden>
+    <div class="riga">
+      <label>Posizione
+        <select name="imgPos">
+          <option value="alto">In alto, a tutta pagina</option>
+          <option value="colonna">Nella colonna, prima della scheda</option>
+          <option value="dopo">Nella colonna, dopo la scheda</option>
+        </select>
+      </label>
+      <label>Altezza (se in alto): <span id="c-imgalt"></span><input type="range" name="imgAlt" min="15" max="60" step="1"></label>
+    </div>
+    <button class="btn piccolo pericolo" type="button" id="b-img-via">Togli immagine</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Descrizione</legend>
+    <label>Titolo<input type="text" name="descrTitolo" placeholder="Descrizione"></label>
+    <label>Testo (storia, comportamento, consigli per il DM)<textarea name="descr" rows="5"></textarea></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Impaginazione</legend>
+    <div class="riga">
+      <label>Colonne
+        <select name="colonne"><option value="2">Due</option><option value="1">Una</option></select>
+      </label>
+      <label>Testo
+        <select name="testo"><option value="auto">Dimensione automatica</option><option value="man">Scelgo io</option></select>
+      </label>
+      <label>Dimensione: <span id="c-fs"></span><input type="range" name="testoMan" min="6.5" max="13" step="0.25"></label>
+    </div>
+  </fieldset>
+</form>
+
+<section class="anteprima">
+  <p class="avviso" id="avviso"></p>
+  <div class="scala-box" id="scala-box"><div class="scala" id="scala"><div class="pagina" id="pagina"></div></div></div>
+  <p class="info">Stampa: scegli “Salva come PDF” oppure la stampante, formato A4, margini “Nessuno”, con la grafica di sfondo attiva. La scheda resta salvata in questo browser.</p>
+</section>
+</main>
+
+<dialog id="dlg">
+  <h2>Incolla il testo di un mostro</h2>
+  <p class="info" style="margin:0 0 .5rem">Incolla un blocco statistiche nel formato del Manuale dei Mostri 2024 in italiano (nome, tipo, CA, PF, caratteristiche, Tratti, Azioni…). L’app prova a riempire i campi da sola: controlla poi il risultato. Sostituisce la scheda attuale, immagine esclusa.</p>
+  <textarea id="dlg-testo" placeholder="Mephit della polvere&#10;Elementale Piccolo, neutrale malvagio&#10;CA 12 Iniziativa +2 (12)&#10;PF 17 (5d6)&#10;…"></textarea>
+  <div class="azioni">
+    <button class="btn" type="button" id="dlg-annulla">Annulla</button>
+    <button class="btn primario" type="button" id="dlg-ok">Importa</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ================= Dati di regole (5e 2024) ================= */
+const ABIL = [["for","For","Forza"],["des","Des","Destrezza"],["cos","Cos","Costituzione"],["int","Int","Intelligenza"],["sag","Sag","Saggezza"],["car","Car","Carisma"]];
+const SKILLS = [
+  ["Acrobazia","des"],["Addestrare animali","sag"],["Arcano","int"],["Atletica","for"],["Furtività","des"],["Indagare","int"],
+  ["Inganno","car"],["Intimidire","car"],["Intrattenere","car"],["Intuizione","sag"],["Medicina","sag"],["Natura","int"],
+  ["Percezione","sag"],["Persuasione","car"],["Rapidità di mano","des"],["Religione","int"],["Sopravvivenza","sag"],["Storia","int"]
+];
+const GS = ["0","1/8","1/4","1/2"].concat(Array.from({length:30},(_,i)=>String(i+1)));
+const PE = {"0":10,"1/8":25,"1/4":50,"1/2":100,"1":200,"2":450,"3":700,"4":1100,"5":1800,"6":2300,"7":2900,"8":3900,"9":5000,"10":5900,
+  "11":7200,"12":8400,"13":10000,"14":11500,"15":13000,"16":15000,"17":18000,"18":20000,"19":22000,"20":25000,"21":33000,"22":41000,
+  "23":50000,"24":62000,"25":75000,"26":90000,"27":105000,"28":120000,"29":135000,"30":155000};
+const SEZIONI = [["tratti","Tratti"],["azioni","Azioni"],["bonus","Azioni bonus"],["reazioni","Reazioni"],["legg","Azioni leggendarie"]];
+
+const numGs = g => g.includes("/") ? 0 : Number(g);
+const bcDaGs = g => 2 + Math.floor(Math.max(0, numGs(g) - 1) / 4);
+const modDa = v => Math.floor(((Number(v) || 0) - 10) / 2);
+const segno = n => (n >= 0 ? "+" : "−") + Math.abs(n);
+const fmtNum = n => Number(n).toLocaleString("it-IT");
+
+/* ================= Stato ================= */
+const CHIAVE = "holee-sheet-v1";
+function vuoto(){
+  const car = {}; ABIL.forEach(([k]) => car[k] = {v:10, s:false});
+  return {v:1, nome:"", tipo:"", ca:"", iniz:"des", inizMan:"", pfDadi:"", pfMan:"", velocita:"",
+    car, gs:"1", peMan:"", abil:{}, abilExtra:"", vuln:"", res:"", imm:"", equip:"", sensi:"", lingue:"",
+    sez:{tratti:[],azioni:[],bonus:[],reazioni:[],legg:[]}, leggIntro:"",
+    img:"", imgPos:"alto", imgAlt:35, descrTitolo:"", descr:"", colonne:"2", testo:"auto", testoMan:10};
+}
+let S = carica() || esempio();
+
+function carica(){
+  try { const s = JSON.parse(localStorage.getItem(CHIAVE)); return s && s.v ? Object.assign(vuoto(), s) : null; } catch { return null; }
+}
+let avvisoMemoria = "";
+function salva(){
+  try { localStorage.setItem(CHIAVE, JSON.stringify(S)); avvisoMemoria = ""; }
+  catch { avvisoMemoria = "Il browser non riesce a salvare la scheda (immagine troppo grande?). Usa “Salva file” per non perderla."; }
+}
+
+/* ================= Calcoli ================= */
+const mod = k => modDa(S.car[k].v);
+const bc = () => bcDaGs(S.gs);
+function iniziativa(){
+  if (S.iniz === "man") { const n = parseInt(String(S.inizMan).replace("−","-")); return isNaN(n) ? 0 : n; }
+  return mod("des") + (S.iniz === "bc" ? bc() : S.iniz === "2bc" ? 2 * bc() : 0);
+}
+function dadi(expr){ // "5d6", "4d8+4" -> {n,f,bonus|null}
+  const m = String(expr).replace(/\s/g,"").replace("−","-").match(/^(\d+)d(\d+)([+-]\d+)?$/i);
+  return m ? {n:+m[1], f:+m[2], b: m[3] !== undefined ? +m[3] : null} : null;
+}
+function pf(){
+  const d = dadi(S.pfDadi);
+  let media = null, testo = S.pfDadi.trim();
+  if (d) {
+    const b = d.b !== null ? d.b : d.n * mod("cos");
+    media = Math.max(1, Math.floor(d.n * (d.f + 1) / 2 + b));
+    testo = `${d.n}d${d.f}` + (b ? ` ${b > 0 ? "+" : "−"} ${Math.abs(b)}` : "");
+  }
+  const man = String(S.pfMan).trim();
+  return {valore: man || (media !== null ? String(media) : ""), dadi: testo, media};
+}
+function bonusAbil(nome){
+  const sk = SKILLS.find(s => s[0] === nome); const liv = S.abil[nome];
+  return mod(sk[1]) + (liv === "c" ? bc() : liv === "e" ? 2 * bc() : 0);
+}
+function percPassiva(){ return 10 + (S.abil["Percezione"] ? bonusAbil("Percezione") : mod("sag")); }
+function pe(){ return String(S.peMan).trim() || fmtNum(PE[S.gs] ?? 0); }
+
+/* ================= Testo formattato ================= */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ETICHETTE = /(Tiro per colpire (?:in mischia o a distanza|in mischia|a distanza)|Tiro salvezza su (?:Forza|Destrezza|Costituzione|Intelligenza|Saggezza|Carisma)(?: o (?:Forza|Destrezza|Costituzione|Intelligenza|Saggezza|Carisma))?|Fallimento o successo|Primo fallimento|Secondo fallimento|Fallimento|Successo|Colpito o mancato|Colpito|Mancato|Innesco|Risposta):/g;
+const kAbil = s => { s = s.trim().toLowerCase().slice(0,3); return ABIL.some(a => a[0] === s) ? s : null; };
+function token(t){
+  return t.replace(/\{(tpc|cd|mod|danni):([^}]+)\}/gi, (tutto, tipo, arg) => {
+    tipo = tipo.toLowerCase();
+    if (tipo === "danni") {
+      const m = arg.replace(/\s/g,"").replace("−","-").match(/^(\d+)d(\d+)(?:([+-])(\w+))?$/i);
+      if (!m) return tutto;
+      let b = 0;
+      if (m[4]) { const k = kAbil(m[4]); b = k ? mod(k) : parseInt(m[4]) || 0; if (m[3] === "-") b = -b; }
+      const media = Math.max(1, Math.floor(+m[1] * (+m[2] + 1) / 2 + b));
+      return `${media} (${m[1]}d${m[2]}${b ? ` ${b > 0 ? "+" : "−"} ${Math.abs(b)}` : ""})`;
+    }
+    const k = kAbil(arg); if (!k) return tutto;
+    if (tipo === "mod") return segno(mod(k));
+    if (tipo === "tpc") return segno(mod(k) + bc());
+    return String(8 + bc() + mod(k));
+  });
+}
+function inline(t){
+  return esc(token(t))
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\*(.+?)\*/g, "<i>$1</i>")
+    .replace(ETICHETTE, "<i>$1:</i>")
+    .replace(/\n/g, "<br>");
+}
+const paragrafi = t => String(t || "").trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+
+/* ================= Disegno della scheda ================= */
+const $ = s => document.querySelector(s);
+const pagina = $("#pagina");
+
+function riga(et, val){ return val && String(val).trim() ? `<p class="sb-riga"><b>${et}</b> ${inline(val)}</p>` : ""; }
+
+function htmlScheda(){
+  const p = pf(), ini = iniziativa();
+  let h = `<div class="sb-testa"><h2 class="sb-nome">${esc(S.nome || "Senza nome")}</h2>`;
+  if (S.tipo.trim()) h += `<p class="sb-tipo">${esc(S.tipo)}</p>`;
+  h += `<div class="sb-due"><p class="sb-riga"><b>CA</b> ${esc(S.ca || "—")}</p><p class="sb-riga"><b>Iniziativa</b> ${segno(ini)} (${10 + ini})</p></div>`;
+  h += `<p class="sb-riga"><b>PF</b> ${esc(p.valore || "—")}${p.dadi ? ` (${esc(p.dadi)})` : ""}</p>`;
+  h += riga("Velocità", S.velocita);
+  // caratteristiche: For/Int, Des/Sag, Cos/Car
+  h += `<div class="sb-car">`;
+  [["for","int"],["des","sag"],["cos","car"]].forEach(coppia => {
+    h += `<table><tr><th></th><th></th><th>MOD</th><th>SALV</th></tr>`;
+    coppia.forEach(k => {
+      const a = ABIL.find(x => x[0] === k), m = mod(k), s = m + (S.car[k].s ? bc() : 0);
+      h += `<tr><td class="n">${a[1]}</td><td class="v">${esc(S.car[k].v)}</td><td>${segno(m)}</td><td class="s">${segno(s)}</td></tr>`;
+    });
+    h += `</table>`;
+  });
+  h += `</div>`;
+  const abil = SKILLS.filter(s => S.abil[s[0]]).map(s => `${s[0]} ${segno(bonusAbil(s[0]))}`);
+  if (S.abilExtra.trim()) abil.push(S.abilExtra.trim());
+  h += riga("Abilità", abil.join(", "));
+  h += riga("Vulnerabilità", S.vuln) + riga("Resistenze", S.res) + riga("Immunità", S.imm) + riga("Equipaggiamento", S.equip);
+  const sensi = [`Percezione passiva ${percPassiva()}`]; if (S.sensi.trim()) sensi.push(S.sensi.trim());
+  h += riga("Sensi", sensi.join("; "));
+  h += riga("Lingue", S.lingue || "—");
+  h += `<p class="sb-riga"><b>GS</b> ${esc(S.gs)} (PE ${esc(pe())}; BC ${segno(bc())})</p></div>`;
+  SEZIONI.forEach(([k, titolo]) => {
+    const voci = S.sez[k].filter(v => v.nome.trim() || v.testo.trim());
+    const intro = k === "legg" ? S.leggIntro.trim() : "";
+    if (!voci.length && !intro) return;
+    h += `<h3 class="sb-sez">${titolo}</h3>`;
+    if (intro) h += `<p class="sb-intro">${inline(intro)}</p>`;
+    voci.forEach(v => {
+      const ps = paragrafi(v.testo); const nome = v.nome.trim() ? `<span class="vn">${esc(v.nome.trim().replace(/\.$/,""))}.</span> ` : "";
+      h += `<div class="sb-voce"><p>${nome}${inline(ps[0] || "")}</p>${ps.slice(1).map(x => `<p>${inline(x)}</p>`).join("")}</div>`;
+    });
+  });
+  return h;
+}
+
+function disegna(){
+  const img = S.img ? `<img src="${S.img}" alt="">` : "";
+  let h = "";
+  if (img && S.imgPos === "alto") h += `<div class="img-alto" style="height:${S.imgAlt}%">${img}</div>`;
+  h += `<div class="colonne c${S.colonne}" id="colonne">`;
+  if (img && S.imgPos === "colonna") h += `<div class="img-col">${img}</div>`;
+  h += htmlScheda();
+  if (img && S.imgPos === "dopo") h += `<div class="img-col">${img}</div>`;
+  const ps = paragrafi(S.descr);
+  if (ps.length) h += `<h3 class="descr-tit">${esc(S.descrTitolo.trim() || "Descrizione")}</h3><div class="descr">${ps.map(x => `<p>${inline(x)}</p>`).join("")}</div>`;
+  h += `</div>`;
+  pagina.innerHTML = h;
+  // le immagini cambiano le misure: riadatta quando sono caricate
+  pagina.querySelectorAll("img").forEach(i => { if (!i.complete) i.addEventListener("load", adatta, {once:true}); });
+  adatta();
+}
+
+const entra = () => { const c = $("#colonne"); return c.scrollWidth <= c.clientWidth + 1 && c.scrollHeight <= c.clientHeight + 1; };
+function adatta(){
+  const avvisi = [];
+  if (S.testo === "man") {
+    pagina.style.setProperty("--fs", S.testoMan + "pt");
+    if (!entra()) avvisi.push("Il testo non entra nella pagina: abbassa la dimensione, accorcia i testi o rimpicciolisci l’immagine.");
+  } else {
+    let fs = 11; // si parte grande e si scende finché entra
+    pagina.style.setProperty("--fs", fs + "pt");
+    while (!entra() && fs > 6.5) { fs -= 0.25; pagina.style.setProperty("--fs", fs + "pt"); }
+    S._fs = fs;
+    if (!entra()) avvisi.push("Anche col testo al minimo la scheda non entra in un foglio A4: accorcia i testi, togli la descrizione o rimpicciolisci l’immagine. Quello che avanza non verrebbe stampato.");
+    else if (fs < 8) avvisi.push(`Il testo è sceso a ${String(fs).replace(".",",")} pt per entrare nella pagina: stampato potrebbe essere piccolo da leggere.`);
+  }
+  if (avvisoMemoria) avvisi.push(avvisoMemoria);
+  $("#avviso").textContent = avvisi.join(" ");
+  $("#c-fs").textContent = (S.testo === "auto" ? (S._fs ?? "") : S.testoMan).toString().replace(".",",") + " pt";
+  scala();
+}
+
+function scala(){
+  const box = $("#scala-box"), sc = $("#scala");
+  const larg = box.clientWidth, base = pagina.offsetWidth;
+  const f = Math.min(1, larg / base);
+  sc.style.transform = `scale(${f})`;
+  box.style.height = pagina.offsetHeight * f + "px";
+}
+
+/* ================= Editor ================= */
+const form = $("#editor");
+
+function costruisciCar(){
+  $("#car-griglia").innerHTML = ABIL.map(([k, b, nome]) =>
+    `<div class="car"><b title="${nome}">${b.toUpperCase()}</b><span class="mod" id="m-${k}"></span>
+      <input type="number" min="1" max="30" name="car.${k}.v" aria-label="${nome}">
+      <label><input type="checkbox" name="car.${k}.s"> TS <span id="ts-${k}"></span></label></div>`).join("");
+  $("#abil-griglia").innerHTML = SKILLS.map(([n]) =>
+    `<div class="abil"><span>${n}</span><span class="val" data-abil-val="${n}"></span>
+      <select data-abil="${n}" aria-label="${n}"><option value="">—</option><option value="c">C</option><option value="e">E</option></select></div>`).join("");
+  $("#sel-gs").innerHTML = GS.map(g => `<option>${g}</option>`).join("");
+}
+
+function costruisciSezioni(){
+  $("#sezioni").innerHTML = SEZIONI.map(([k, titolo]) => `
+    <h4 style="font:600 .95rem Oswald,sans-serif;margin:.8rem 0 .4rem">${titolo}</h4>
+    ${k === "legg" ? `<label>Introduzione<textarea name="leggIntro" rows="3" placeholder="Usi delle azioni leggendarie: 3 (4 nella tana)…"></textarea></label>` : ""}
+    <div class="voci">${S.sez[k].map((v, i) => `
+      <div class="voce-ed">
+        <div class="barra">
+          <input type="text" data-sez="${k}" data-i="${i}" data-campo="nome" placeholder="Nome (es. Artiglio)" aria-label="Nome">
+          <button class="btn piccolo" type="button" data-sposta="${k}" data-i="${i}" data-d="-1" title="Su">↑</button>
+          <button class="btn piccolo" type="button" data-sposta="${k}" data-i="${i}" data-d="1" title="Giù">↓</button>
+          <button class="btn piccolo pericolo" type="button" data-togli="${k}" data-i="${i}" title="Togli">✕</button>
+        </div>
+        <textarea data-sez="${k}" data-i="${i}" data-campo="testo" placeholder="Testo" aria-label="Testo"></textarea>
+      </div>`).join("")}</div>
+    <button class="btn piccolo" type="button" data-aggiungi="${k}">+ Aggiungi a ${titolo}</button>`).join("");
+  riempiSezioni();
+}
+function riempiSezioni(){
+  $("#sezioni").querySelectorAll("[data-sez]").forEach(el => { el.value = S.sez[el.dataset.sez][+el.dataset.i][el.dataset.campo]; });
+  const li = form.querySelector('[name="leggIntro"]'); if (li) li.value = S.leggIntro;
+}
+
+function leggi(path){ return path.split(".").reduce((o, k) => o?.[k], S); }
+function scrivi(path, val){ const ks = path.split("."); const ult = ks.pop(); ks.reduce((o, k) => o[k], S)[ult] = val; }
+
+function riempiForm(){
+  form.querySelectorAll("[name]").forEach(el => {
+    const v = leggi(el.name); if (v === undefined) return;
+    if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+  });
+  form.querySelectorAll("[data-abil]").forEach(el => el.value = S.abil[el.dataset.abil] || "");
+  costruisciSezioni();
+  mostraImg();
+  aggiornaCalcoli();
+}
+
+function aggiornaCalcoli(){
+  ABIL.forEach(([k]) => {
+    $("#m-" + k).textContent = segno(mod(k));
+    $("#ts-" + k).textContent = segno(mod(k) + (S.car[k].s ? bc() : 0));
+  });
+  form.querySelectorAll("[data-abil-val]").forEach(el => el.textContent = S.abil[el.dataset.abilVal] ? segno(bonusAbil(el.dataset.abilVal)) : "");
+  const p = pf();
+  $("#c-pf").textContent = p.media !== null ? `Media: ${p.media} (${p.dadi})` : (S.pfDadi.trim() ? "Scrivi i dadi come 5d6 o 4d8+4" : "");
+  $("#c-iniz").textContent = `${segno(iniziativa())} (${10 + iniziativa()})`;
+  form.querySelector('[name="inizMan"]').style.display = S.iniz === "man" ? "" : "none";
+  $("#c-gs").textContent = `BC ${segno(bc())}, PE ${fmtNum(PE[S.gs] ?? 0)}`;
+  $("#c-imgalt").textContent = S.imgAlt + "%";
+}
+
+let timer;
+function cambiato(){ aggiornaCalcoli(); clearTimeout(timer); timer = setTimeout(() => { salva(); disegna(); }, 120); }
+
+form.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.sez) { S.sez[el.dataset.sez][+el.dataset.i][el.dataset.campo] = el.value; return cambiato(); }
+  if (el.dataset.abil) { if (el.value) S.abil[el.dataset.abil] = el.value; else delete S.abil[el.dataset.abil]; return cambiato(); }
+  if (!el.name) return;
+  let v = el.type === "checkbox" ? el.checked : el.value;
+  if (el.type === "number" || el.type === "range") v = Number(v);
+  scrivi(el.name, v); cambiato();
+});
+form.addEventListener("change", e => { if (e.target.dataset.abil) e.target.dispatchEvent(new Event("input", {bubbles:true})); });
+
+form.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.aggiungi) { S.sez[b.dataset.aggiungi].push({nome:"", testo:""}); costruisciSezioni(); cambiato();
+    const ins = $("#sezioni").querySelectorAll(`[data-sez="${b.dataset.aggiungi}"][data-campo="nome"]`); ins[ins.length - 1]?.focus(); }
+  if (b.dataset.togli) { const v = S.sez[b.dataset.togli][+b.dataset.i];
+    if ((v.nome || v.testo) && !confirm(`Togliere “${v.nome || "questa voce"}”?`)) return;
+    S.sez[b.dataset.togli].splice(+b.dataset.i, 1); costruisciSezioni(); cambiato(); }
+  if (b.dataset.sposta) { const a = S.sez[b.dataset.sposta], i = +b.dataset.i, j = i + +b.dataset.d;
+    if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; costruisciSezioni(); cambiato(); }
+});
+
+/* ---------- Immagine ---------- */
+function mostraImg(){ const m = $("#img-mini"); m.hidden = !S.img; if (S.img) m.src = S.img; $("#b-img-via").hidden = !S.img; }
+$("#f-img").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      // ridimensiona: basta e avanza per la stampa e non riempie la memoria del browser
+      const max = 1600, f = Math.min(1, max / Math.max(im.width, im.height));
+      const c = document.createElement("canvas"); c.width = Math.round(im.width * f); c.height = Math.round(im.height * f);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      const trasparente = /png|webp|gif|svg/.test(file.type);
+      S.img = trasparente ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.88);
+      if (S.img.length > 3.5e6) S.img = c.toDataURL("image/jpeg", 0.85); // png troppo pesante
+      e.target.value = ""; mostraImg(); cambiato();
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(file);
+});
+$("#b-img-via").addEventListener("click", () => { S.img = ""; mostraImg(); cambiato(); });
+
+/* ---------- Comandi ---------- */
+$("#b-stampa").addEventListener("click", () => { disegna(); window.print(); });
+$("#b-nuovo").addEventListener("click", () => { if (!confirm("Cancellare la scheda attuale e ricominciare? Se ti serve, prima usa “Salva file”.")) return; S = vuoto(); riempiForm(); salva(); disegna(); });
+$("#b-esempio").addEventListener("click", () => { if (!confirm("Caricare l’esempio al posto della scheda attuale?")) return; S = esempio(); riempiForm(); salva(); disegna(); });
+$("#b-salva").addEventListener("click", () => {
+  const dati = Object.assign({}, S); delete dati._fs;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(dati, null, 1)], {type:"application/json"}));
+  a.download = (S.nome.trim() || "mostro").replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase() + ".holee.json";
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("#b-apri").addEventListener("click", () => $("#f-apri").click());
+$("#f-apri").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  file.text().then(t => {
+    try { const d = JSON.parse(t); if (!d || !d.v) throw 0; S = Object.assign(vuoto(), d); riempiForm(); salva(); disegna(); }
+    catch { alert("Questo file non è una scheda di Holee Sheet."); }
+    e.target.value = "";
+  });
+});
+const dlg = $("#dlg");
+$("#b-incolla").addEventListener("click", () => { $("#dlg-testo").value = ""; dlg.showModal(); });
+$("#dlg-annulla").addEventListener("click", () => dlg.close());
+$("#dlg-ok").addEventListener("click", () => {
+  const t = $("#dlg-testo").value; if (!t.trim()) return dlg.close();
+  const img = S.img, pos = S.imgPos, alt = S.imgAlt;
+  S = Object.assign(analizza(t), {img, imgPos:pos, imgAlt:alt});
+  dlg.close(); riempiForm(); salva(); disegna();
+});
+
+/* ================= Lettura di un blocco statistiche incollato ================= */
+function analizza(testo){
+  const s = vuoto();
+  let righe = testo.replace(/\r/g, "").replace(/[−–]/g, "-").replace(/ /g, " ")
+    .split("\n").map(r => r.trim());
+  // unisce le parole spezzate a fine riga con il trattino ("Suc-" + "cesso")
+  for (let i = 0; i < righe.length - 1; i++) {
+    if (/[a-zà-ù]-$/i.test(righe[i]) && /^[a-zà-ù]/.test(righe[i + 1])) { righe[i] = righe[i].slice(0, -1) + righe[i + 1]; righe.splice(i + 1, 1); i--; }
+  }
+  righe = righe.filter(Boolean);
+  const tutto = righe.join("\n");
+  const TITOLI = {"tratti":"tratti","azioni":"azioni","azioni bonus":"bonus","reazioni":"reazioni","azioni leggendarie":"legg"};
+  const iSez = righe.findIndex(r => TITOLI[r.toLowerCase()]);
+  const testa = iSez < 0 ? righe : righe.slice(0, iSez);
+
+  s.nome = testa[0] || "";
+  if (testa[1] && !/^(CA|PF)\b/.test(testa[1])) s.tipo = testa[1];
+
+  let m;
+  if ((m = tutto.match(/\bCA\s+(\d+[^\n]*?)(?=\s+Iniziativa|\n|$)/))) s.ca = m[1].trim();
+  if ((m = tutto.match(/\bPF\s+(\d+)\s*(?:\(([^)]+)\))?/))) { s.pfDadi = (m[2] || "").replace(/\s/g, ""); s.pfMan = ""; if (!dadi(s.pfDadi)) { s.pfMan = m[1]; } }
+  const re = /\b(For|Des|Cos|Int|Sag|Car)\s+(\d{1,2})\s+([+-]\d+)\s+([+-]\d+)/gi;
+  const salv = {};
+  while ((m = re.exec(tutto))) { const k = m[1].toLowerCase(); s.car[k].v = +m[2]; salv[k] = +m[4]; }
+  if ((m = tutto.match(/\bGS\s+(\d+(?:\/\d+)?)(?:\s*\(PE\s*([\d.]+))?/))) { if (GS.includes(m[1])) s.gs = m[1]; }
+  const B = bcDaGs(s.gs), md = k => modDa(s.car[k].v);
+  ABIL.forEach(([k]) => { if (salv[k] !== undefined && salv[k] !== md(k)) s.car[k].s = true; });
+  if ((m = tutto.match(/Iniziativa\s+([+-]\d+)/))) {
+    const n = +m[1], d = md("des");
+    s.iniz = n === d ? "des" : n === d + B ? "bc" : n === d + 2 * B ? "2bc" : "man"; s.inizMan = segno(n).replace("−", "-");
+  }
+  // righe con etichetta (possono andare a capo: le righe successive senza etichetta si uniscono)
+  const ET = ["Velocità","Abilità","Vulnerabilità","Resistenze","Immunità","Equipaggiamento","Sensi","Lingue","GS"];
+  const campi = {}; let ult = null;
+  testa.slice(1).forEach(r => {
+    const e = ET.find(x => r.startsWith(x + " "));
+    if (e) { ult = e; campi[e] = r.slice(e.length + 1).trim(); }
+    else if (/^(CA|PF|MOD|For|Int|Des|Sag|Cos|Car)\b/.test(r)) ult = null;
+    else if (ult) campi[ult] += " " + r;
+  });
+  s.velocita = campi["Velocità"] || "";
+  s.vuln = campi["Vulnerabilità"] || ""; s.res = campi["Resistenze"] || ""; s.imm = campi["Immunità"] || "";
+  s.equip = campi["Equipaggiamento"] || ""; s.lingue = campi["Lingue"] || "";
+  if (campi["Sensi"]) s.sensi = campi["Sensi"].split(/;\s*/).filter(x => !/^Percezione passiva/i.test(x)).join("; ");
+  if (campi["Abilità"]) {
+    const extra = [];
+    campi["Abilità"].split(/,\s*/).forEach(x => {
+      const mm = x.match(/^(.+?)\s+([+-]\d+)$/); const sk = mm && SKILLS.find(q => q[0].toLowerCase() === mm[1].trim().toLowerCase());
+      if (!sk) return extra.push(x.trim());
+      const n = +mm[2], base = md(sk[1]);
+      if (n === base + B) s.abil[sk[0]] = "c"; else if (n === base + 2 * B) s.abil[sk[0]] = "e"; else extra.push(x.trim());
+    });
+    s.abilExtra = extra.join(", ");
+  }
+  // sezioni: una voce comincia con "Nome." (maiuscola, senza virgole né due punti nel nome)
+  let sez = null, voce = null;
+  const inizioVoce = /^([A-ZÀ-Ý][^.,:;]{0,60}?(?:\s*\([^)]*\))?)\.\s+(.+)$/;
+  if (iSez >= 0) righe.slice(iSez).forEach(r => {
+    if (TITOLI[r.toLowerCase()]) { sez = TITOLI[r.toLowerCase()]; voce = null; return; }
+    const mm = r.match(inizioVoce);
+    if (mm) { voce = {nome: mm[1].trim(), testo: mm[2]}; s.sez[sez].push(voce); }
+    else if (voce) voce.testo += " " + r;
+    else if (sez === "legg") s.leggIntro += (s.leggIntro ? " " : "") + r;
+    else { voce = {nome:"", testo:r}; s.sez[sez].push(voce); }
+  });
+  return s;
+}
+
+/* ================= Esempio (SRD 5.2.1, CC BY 4.0) ================= */
+function esempio(){
+  const s = vuoto();
+  Object.assign(s, {nome:"Mephit della polvere", tipo:"Elementale Piccolo, neutrale malvagio", ca:"12", pfDadi:"5d6", velocita:"9 m, volo 9 m",
+    gs:"1/2", vuln:"fuoco", imm:"veleno; avvelenato, indebolimento", sensi:"scurovisione 18 m", lingue:"Primordiale (Auran, Terran)",
+    abil:{"Furtività":"c","Percezione":"c"}, descrTitolo:"Descrizione",
+    descr:"Una creaturina dispettosa fatta di polvere e cattiveria. Ama nascondersi negli angoli più sporchi e accecare gli avventurieri al momento peggiore."});
+  Object.assign(s.car, {for:{v:5,s:false},des:{v:14,s:false},cos:{v:10,s:false},int:{v:9,s:false},sag:{v:11,s:false},car:{v:10,s:false}});
+  s.sez.tratti = [{nome:"Esplosione mortale", testo:"Il mephit esplode quando muore. Tiro salvezza su Destrezza: CD 10, tutte le creature in un'emanazione di 1,5 metri di cui il mephit è il punto di origine. Fallimento: 5 (2d4) danni contundenti. Successo: danni dimezzati."}];
+  s.sez.azioni = [
+    {nome:"Artiglio", testo:"Tiro per colpire in mischia: {tpc:des}, portata 1,5 m. Colpito: {danni:1d4+des} danni taglienti."},
+    {nome:"Soffio accecante (ricarica 6)", testo:"Tiro salvezza su Destrezza: CD 10, tutte le creature in un cono di 4,5 metri. Fallimento: il bersaglio è accecato fino al termine del turno successivo del mephit."},
+    {nome:"Sonno (1/giorno)", testo:"Il mephit lancia *sonno* senza bisogno di componenti, utilizzando Carisma come caratteristica da incantatore (CD del tiro salvezza sull'incantesimo {cd:car})."}];
+  return s;
+}
+
+/* ================= Avvio ================= */
+costruisciCar();
+riempiForm();
+disegna();
+window.addEventListener("resize", scala);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(disegna);
+</script>
+</body>
+</html>
