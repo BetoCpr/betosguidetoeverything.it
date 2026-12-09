@@ -169,6 +169,16 @@ collections:
               - { name: nome, label: Nome, widget: string }
               - { name: logo, label: Logo, widget: image, media_folder: /src/assets/partner, public_folder: /assets/partner }
               - { name: link, label: Link, widget: string, required: false }
+      - name: negozio
+        label: Box Vinted (colonna destra)
+        file: src/_data/negozio.json
+        format: json
+        fields:
+          - { name: attivo, label: Visibile sul sito, widget: boolean, default: true }
+          - { name: titolo, label: Titolo, widget: string }
+          - { name: testo, label: Testo, widget: text, required: false }
+          - { name: pulsante, label: Scritta sul pulsante, widget: string }
+          - { name: link, label: Link, widget: string }
       - name: annunci
         label: Annunci pubblicitari
         file: src/_data/annunci.json

@@ -88,6 +88,8 @@ a.copertina-uscita:hover img{opacity:.9}
 .categorie a{color:var(--ink);text-decoration:none;display:inline-block;padding:.15rem 0}
 .categorie a:hover{color:var(--accento)}
 .conteggio{color:var(--muted)}
+.negozio{text-align:center}
+.negozio-testo{font-size:.88rem;line-height:1.5;margin:0 0 .9rem}
 .annunci{display:grid;gap:1rem}
 .annuncio img{width:100%}
 
