@@ -117,7 +117,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .sb-voce .vn{font-weight:700;font-style:italic}
 .sb-intro{margin:0 0 .45em}
 .descr-tit{font-weight:700;font-size:1.35em;color:var(--rosso);margin:.8em 0 .3em;border-bottom:1.2px solid var(--rosso);break-after:avoid}
-.descr p{margin:0 0 .45em;text-align:justify;hyphens:auto}
+.descr p{margin:0 0 .45em;hyphens:auto}
 .vuoto{color:#999;font-style:italic;text-align:center;margin-top:40mm}
 
 @page{size:A4;margin:0}
@@ -139,6 +139,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 </header>
 <nav class="comandi">
   <button class="btn primario" id="b-stampa" type="button">Stampa / PDF</button>
+  <button class="btn" id="b-jpeg" type="button">Esporta JPEG</button>
   <button class="btn" id="b-incolla" type="button">Incolla testo</button>
   <button class="btn" id="b-salva" type="button">Salva file</button>
   <button class="btn" id="b-apri" type="button">Apri file</button>
@@ -271,6 +272,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   </div>
 </dialog>
 
+<script src="modern-screenshot.js" defer></script>
 <script>
 "use strict";
 /* ================= Dati di regole (5e 2024) ================= */
@@ -584,6 +586,20 @@ $("#b-salva").addEventListener("click", () => {
   a.href = URL.createObjectURL(new Blob([JSON.stringify(dati, null, 1)], {type:"application/json"}));
   a.download = (S.nome.trim() || "mostro").replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase() + ".holee.json";
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("#b-jpeg").addEventListener("click", async e => {
+  const b = e.currentTarget, testo = b.textContent;
+  if (!window.modernScreenshot) return alert("Esportazione non disponibile: ricarica la pagina e riprova.");
+  b.disabled = true; b.textContent = "Preparo l’immagine…";
+  try {
+    disegna(); await (document.fonts ? document.fonts.ready : null);
+    // circa 240 dpi su A4: 1984 × 2806 pixel
+    const url = await modernScreenshot.domToJpeg(pagina, {scale: 2.5, quality: 0.92, backgroundColor: "#ffffff", style: {boxShadow: "none"}});
+    const a = document.createElement("a"); a.href = url;
+    a.download = (S.nome.trim() || "mostro").replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase() + ".jpg";
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (err) { console.error(err); alert("Non sono riuscito a creare il JPEG. Prova con un altro browser o usa Stampa / PDF."); }
+  b.disabled = false; b.textContent = testo;
 });
 $("#b-apri").addEventListener("click", () => $("#f-apri").click());
 $("#f-apri").addEventListener("change", e => {
