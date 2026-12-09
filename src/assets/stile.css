@@ -180,6 +180,22 @@ a.copertina-uscita:hover img{opacity:.9}
   .tabella-lunga tr:nth-child(even){background:#faf9fc}
 }
 
+/* Compendio: confronto a tre colonne (es. regole 2014 e 2024) */
+.tabella-confronto th:nth-child(1){width:22%}.tabella-confronto th:nth-child(2){width:36%}
+.tabella-confronto td:first-child{font-weight:600}
+.tabella-scorre:has(.tabella-confronto){container-type:inline-size;overflow-x:visible}
+@container (max-width:560px){
+  .tabella-confronto,.tabella-confronto tbody,.tabella-confronto tr,.tabella-confronto td{display:block;width:auto}
+  .tabella-confronto thead{display:none}
+  .tabella-confronto tr{padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .tabella-confronto tr:nth-child(even){background:#faf9fc}
+  .tabella-confronto td{padding:0;border:0;background:none!important}
+  .tabella-confronto td:first-child{margin-bottom:.3rem}
+  .tabella-confronto td+td{margin-top:.3rem}
+  .tabella-confronto td:nth-child(2){color:#6b6478}
+  .tabella-confronto td[data-etichetta]::before{content:attr(data-etichetta) ": ";font:600 .8rem/1 var(--titoli);color:var(--accento,#613dc1)}
+}
+
 /* Compendio: tabella delle uscite (Manuali) */
 .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nota-affiliazione{font-size:.82rem;color:var(--muted);margin:1rem 0 0}
