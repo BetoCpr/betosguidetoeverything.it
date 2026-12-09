@@ -14,6 +14,14 @@
 @font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-weight:700;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
+/* Font della scheda (licenza SIL OFL 1.1, testi in fonts/) */
+@font-face{font-family:"Happy Times";font-weight:400;font-display:block;src:url(fonts/happy-times-NG_regular_master_web.woff2) format("woff2")}
+@font-face{font-family:"Happy Times";font-weight:400;font-style:italic;font-display:block;src:url(fonts/happy-times-NG_italic_master_web.woff2) format("woff2")}
+@font-face{font-family:"Happy Times";font-weight:700;font-display:block;src:url(fonts/happy-times-NG_bold_master_web.woff2) format("woff2")}
+@font-face{font-family:Karla;font-weight:400;font-display:block;src:url(fonts/karla-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Karla;font-weight:400;font-style:italic;font-display:block;src:url(fonts/karla-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Karla;font-weight:700;font-display:block;src:url(fonts/karla-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Karla;font-weight:700;font-style:italic;font-display:block;src:url(fonts/karla-latin-700-italic.woff2) format("woff2")}
 
 :root{--ink:#222027;--muted:#6f6b79;--line:#dcd9e3;--soft:#f3f2f5;--accento:#613dc1;--rosso:#7a1e10;--grigio:#e0dfe2}
 *{box-sizing:border-box}
@@ -87,7 +95,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .pagina{
   width:210mm;height:297mm;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);
   padding:12mm;display:flex;flex-direction:column;gap:4mm;overflow:hidden;
-  font-family:"Source Serif 4",Georgia,serif;color:#111;font-size:var(--fs,10pt);line-height:1.3;
+  font-family:Karla,Arial,sans-serif;color:#111;font-size:var(--fs,10pt);line-height:1.3;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
 .pagina .img-alto{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
@@ -98,7 +106,8 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .pagina .img-col{break-inside:avoid;margin:0 0 .8em;text-align:center}
 .pagina .img-col img{max-width:100%;max-height:150mm;object-fit:contain}
 .pagina p{margin:0}
-.sb-nome{background:var(--grigio);border-bottom:1.5px solid var(--rosso);color:var(--rosso);font-weight:700;font-size:1.9em;line-height:1.15;padding:.12em .2em .08em;margin:0;break-after:avoid}
+.ht{font-family:"Happy Times","Times New Roman",serif}
+.sb-nome{font-family:"Happy Times","Times New Roman",serif;border-bottom:1.5px solid var(--rosso);color:var(--rosso);font-weight:700;font-size:2.1em;line-height:1.1;padding:0 0 .08em;margin:0;break-after:avoid}
 .sb-tipo{font-style:italic;color:#555;margin:.2em 0 .5em .1em;break-after:avoid}
 .sb-testa{break-inside:avoid}
 .sb-riga{margin:.05em 0}
@@ -107,16 +116,15 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .sb-car{display:grid;grid-template-columns:repeat(3,1fr);gap:.25em;margin:.4em 0 .6em;break-inside:avoid}
 .sb-car table{border-collapse:separate;border-spacing:0 .12em;width:100%;font-size:1em}
 .sb-car th{font:500 .62em Oswald,sans-serif;color:#666;letter-spacing:.06em;text-align:center;padding:0}
-.sb-car td{background:var(--grigio);text-align:center;padding:.12em .15em;white-space:nowrap}
+.sb-car td{text-align:center;padding:.12em .15em;white-space:nowrap;border-bottom:.5px solid #cfcfcf}
 .sb-car td.n{font-weight:700;color:var(--rosso);text-align:left;font-variant:small-caps;font-size:1.1em;padding-left:.3em}
 .sb-car td.v{font-weight:600;text-align:right;padding-right:.3em}
-.sb-car td.s{background:#d0cfd3}
-.sb-sez{color:var(--rosso);font-size:1.35em;font-weight:400;border-bottom:1.2px solid var(--rosso);margin:.6em 0 .3em;line-height:1.2;break-after:avoid}
+.sb-sez{font-family:"Happy Times","Times New Roman",serif;color:var(--rosso);font-size:1.5em;font-weight:400;border-bottom:1.2px solid var(--rosso);margin:.6em 0 .3em;line-height:1.2;break-after:avoid}
 .sb-voce{margin:0 0 .45em;text-align:left;hyphens:auto;break-inside:avoid}
 .sb-voce p+p{margin-top:.25em}
-.sb-voce .vn{font-weight:700;font-style:italic}
+.sb-voce .vn{font-family:"Happy Times","Times New Roman",serif;font-weight:700;font-style:italic;font-size:1.08em}
 .sb-intro{margin:0 0 .45em}
-.descr-tit{font-weight:700;font-size:1.35em;color:var(--rosso);margin:.8em 0 .3em;border-bottom:1.2px solid var(--rosso);break-after:avoid}
+.descr-tit{font-family:"Happy Times","Times New Roman",serif;font-weight:400;font-size:1.5em;color:var(--rosso);margin:.8em 0 .3em;border-bottom:1.2px solid var(--rosso);break-after:avoid}
 .descr p{margin:0 0 .45em;hyphens:auto}
 .vuoto{color:#999;font-style:italic;text-align:center;margin-top:40mm}
 
