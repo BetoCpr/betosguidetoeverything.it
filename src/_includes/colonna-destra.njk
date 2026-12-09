@@ -18,5 +18,12 @@
       {%- endfor %}
     </ul>
   </section>
+  {%- if negozio.attivo and negozio.link %}
+  <section class="negozio">
+    <h2 class="titoletto">{{ negozio.titolo }}</h2>
+    {%- if negozio.testo %}<p class="negozio-testo">{{ negozio.testo }}</p>{% endif %}
+    <a class="pill-paypal pill-negozio" href="{{ negozio.link }}" target="_blank" rel="noopener">{{ negozio.pulsante or "Vai al negozio" }}</a>
+  </section>
+  {%- endif %}
   {%- include "annunci.njk" %}
 </aside>

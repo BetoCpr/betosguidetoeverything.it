@@ -1,17 +1,16 @@
 {
   "mesi": [
     { "mese": "Gennaio 2027", "libri": [
-      { "titolo": "Melf’s Guide to Greyhawk", "immagine": "/assets/uscite/greyhawk-melf.webp", "link": "" }
+      { "titolo": "Dark Sun: Blood and Power", "immagine": "/assets/uscite/dark-sun-blood-and-power.webp", "link": "" }
     ]},
-    { "mese": "Febbraio 2027", "libri": [
-      { "titolo": "Dark Sun: Blood and Power", "immagine": "/assets/uscite/dark-sun-blood-and-power.webp", "link": "" },
-      { "titolo": "Dark Sun: Edge of Oblivion", "immagine": "/assets/uscite/dark-sun-edge-of-oblivion.webp", "link": "" }
-    ]},
-    { "mese": "Maggio 2027", "libri": [
-      { "titolo": "Greyhawk: Crown of the Witch Queen", "immagine": "/assets/uscite/greyhawk-crown-witch-queen.webp", "link": "" }
+    { "mese": "Giugno 2027", "libri": [
+      { "titolo": "Dungeons & Dragons: Star Wars", "immagine": "/assets/uscite/dnd-star-wars.webp", "link": "" }
     ]},
     { "mese": "Luglio 2027", "libri": [
-      { "titolo": "Dungeons & Dragons: Star Wars", "immagine": "/assets/uscite/dnd-star-wars.webp", "link": "" }
+      { "titolo": "Greyhawk: Crown of the Witch Queen", "immagine": "/assets/uscite/greyhawk-crown-witch-queen.webp", "link": "" }
+    ]},
+    { "mese": "Dicembre 2027", "libri": [
+      { "titolo": "Melf’s Guide to Greyhawk", "immagine": "/assets/uscite/greyhawk-melf.webp", "link": "" }
     ]}
   ]
 }
