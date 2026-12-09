@@ -1,0 +1,24 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{#- Pagine normali (articoli, compendio, home, contatti, web app). Bozze, 404, cerca e "grazie" sono già escluse. La data solo per gli articoli: per le altre sarebbe quella della build, cioè falsa. #}
+{%- for p in collections.all %}
+{%- if p.url and not p.data.bozza %}
+  <url><loc>{{ sito.url }}{{ p.url }}</loc>{% if p.data.tipo == "articolo" %}<lastmod>{{ p.date | dataIso }}</lastmod>{% endif %}</url>
+{%- endif %}
+{%- endfor %}
+{#- Pagine escluse dalle raccolte per motivi tecnici, ma da indicizzare #}
+  <url><loc>{{ sito.url }}/articoli/</loc></url>
+  <url><loc>{{ sito.url }}/compendio/</loc></url>
+  <url><loc>{{ sito.url }}/privacy/</loc></url>
+  <url><loc>{{ sito.url }}/fumble/</loc></url>
+{#- Categorie: solo quelle che hanno almeno un articolo (le vuote sarebbero pagine senza contenuto) #}
+{%- for c in elenco_categorie.categorie %}
+{%- if collections.articoli | perCategoria(c.nome) | length %}
+  <url><loc>{{ sito.url }}/categorie/{{ c.nome | slugCat }}/</loc></url>
+{%- endif %}
+{%- endfor %}
+</urlset>
