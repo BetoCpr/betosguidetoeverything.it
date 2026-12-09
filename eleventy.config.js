@@ -10,8 +10,8 @@ export default function (eleventyConfig) {
   // Fu.MBLE è già un sito completo: non va elaborato come template
   eleventyConfig.ignores.add("src/fumble/**");
   // Holee Sheet: pagina unica già pronta, copiata così com'è
-  eleventyConfig.addPassthroughCopy("src/holee-sheet");
-  eleventyConfig.ignores.add("src/holee-sheet/**");
+  eleventyConfig.addPassthroughCopy("src/holeesheet");
+  eleventyConfig.ignores.add("src/holeesheet/**");
   // Pannello per scrivere gli articoli (Sveltia CMS)
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.ignores.add("src/admin/**");
