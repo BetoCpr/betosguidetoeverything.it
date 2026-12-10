@@ -205,6 +205,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   <button class="btn" id="b-incolla" type="button" data-t="incolla"></button>
   <button class="btn" id="b-salva" type="button" data-t="salva"></button>
   <button class="btn" id="b-apri" type="button" data-t="apri"></button>
+  <button class="btn" id="b-genera" type="button" data-t="genera"></button>
   <button class="btn" id="b-esempio" type="button" data-t="esempio"></button>
   <button class="btn" id="b-nuovo" type="button" data-t="nuovo"></button>
   <input type="file" id="f-apri" accept=".json,application/json" hidden>
@@ -338,6 +339,28 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   <div class="azioni"><button class="btn" type="button" id="arch-chiudi" data-t="chiudi"></button></div>
 </dialog>
 
+<dialog id="gen">
+  <h2 data-t="gTit"></h2>
+  <p class="info" style="margin:0 0 .6rem" data-t="gInfo"></p>
+  <label><span data-t="fNome"></span><input type="text" name="g-nome" data-tp="gPNome"></label>
+  <div class="riga">
+    <label><span data-t="fGs"></span><select name="g-gs"></select></label>
+    <label><span data-t="gRuolo"></span><select name="g-ruolo"></select></label>
+    <label><span data-t="gTaglia"></span><select name="g-taglia"></select></label>
+  </div>
+  <div class="riga">
+    <label><span data-t="gCar"></span><select name="g-car"></select></label>
+    <label><span data-t="gAttacco"></span><select name="g-attacco"><option value="mischia" data-t="gMischia"></option><option value="distanza" data-t="gDistanza"></option></select></label>
+  </div>
+  <label class="check"><input type="checkbox" name="g-legg"> <span data-t="gLegg"></span></label>
+  <p class="calc" id="g-riep" style="font-weight:600;margin:.4rem 0"></p>
+  <p class="info" data-t="gNota"></p>
+  <div class="azioni">
+    <button class="btn" type="button" id="gen-annulla" data-t="annulla"></button>
+    <button class="btn primario" type="button" id="gen-ok" data-t="gOk"></button>
+  </div>
+</dialog>
+
 <dialog id="dlg">
   <h2 data-t="dTit"></h2>
   <p class="info" style="margin:0 0 .5rem" data-t="dInfo"></p>
@@ -390,6 +413,13 @@ it: {
   avPagine:"La scheda occupa {x} fogli A4: la stampa esce su {x} fogli e “Esporta JPEG” scarica {x} immagini (il browser potrebbe chiederti il permesso).",
   avMem:"Il browser non riesce a salvare la scheda (immagine troppo grande?). Usa “Salva file” per non perderla.",
   senzaNome:"Senza nome", mostro:"mostro",
+  genera:"Genera", gTit:"Genera un mostro", gInfo:"Scegli GS e ruolo: Holee Sheet crea una scheda nuova nell’archivio con CA, PF, caratteristiche, attacchi e danni giusti per quel GS (tabella basata sul Manuale dei Mostri 2024). Poi cambi nomi, tipo, descrizioni e quello che vuoi.",
+  gPNome:"vuoto = Mostro GS …", gRuolo:"Ruolo", gTaglia:"Taglia", gCar:"Caratteristica d’attacco", gAttacco:"Attacco", gMischia:"In mischia", gDistanza:"A distanza",
+  gLegg:"Leggendario (resistenza e azioni leggendarie)", gOk:"Crea la scheda",
+  gRiep:"CA {ca} · PF {pf} · attacco {att} · CD {cd} · {n} × {d} danni",
+  gNota:"I ruoli sono regole della casa, ancora in prova. Resistenze, immunità, sensi e lingue non vengono inventati: aggiungili tu. Le caratteristiche mentali fanno attacchi magici a distanza.",
+  r_soldato:"Soldato (base)", r_bruto:"Bruto", r_difensore:"Difensore", r_cecchino:"Cecchino", r_schermagliatore:"Schermagliatore", r_controllore:"Controllore", r_capo:"Capo / supporto", r_gregario:"Gregario (1 PF)",
+  tg_mi:"Minuscola", tg_pi:"Piccola", tg_me:"Media", tg_gr:"Grande", tg_en:"Enorme", tg_ma:"Mastodontica",
 },
 en: {
   home:"←", stampa:"Print / PDF", jpeg:"Export JPEG", incolla:"Paste text", salva:"Save file", apri:"Open file", esempio:"Example", nuovo:"New sheet",
@@ -428,6 +458,13 @@ en: {
   avPagine:"The sheet takes {x} A4 pages: printing gives {x} pages and “Export JPEG” downloads {x} images (your browser may ask for permission).",
   avMem:"The browser can’t save the sheet (image too large?). Use “Save file” so you don’t lose it.",
   senzaNome:"Unnamed", mostro:"monster",
+  genera:"Generate", gTit:"Generate a monster", gInfo:"Pick a CR and a role: Holee Sheet creates a new sheet in the library with AC, HP, abilities, attacks and damage that fit that CR (table based on the 2024 Monster Manual). Then change names, type, descriptions and anything you like.",
+  gPNome:"empty = Monster CR …", gRuolo:"Role", gTaglia:"Size", gCar:"Attack ability", gAttacco:"Attack", gMischia:"Melee", gDistanza:"Ranged",
+  gLegg:"Legendary (legendary resistance and actions)", gOk:"Create the sheet",
+  gRiep:"AC {ca} · HP {pf} · attack {att} · DC {cd} · {n} × {d} damage",
+  gNota:"Roles are house rules, still being tested. Resistances, immunities, senses and languages are not made up: add them yourself. Mental abilities make ranged magic attacks.",
+  r_soldato:"Soldier (baseline)", r_bruto:"Brute", r_difensore:"Defender", r_cecchino:"Artillery", r_schermagliatore:"Skirmisher", r_controllore:"Controller", r_capo:"Leader / support", r_gregario:"Minion (1 HP)",
+  tg_mi:"Tiny", tg_pi:"Small", tg_me:"Medium", tg_gr:"Large", tg_en:"Huge", tg_ma:"Gargantuan",
 }};
 /* Etichette della scheda */
 const SB = {
@@ -1156,6 +1193,132 @@ $("#f-arch").addEventListener("change", e => {
     e.target.value = "";
   });
 });
+
+/* ================= Generatore di mostri per GS ================= */
+// Tabella corretta sul Monster Manual 2024 (base: Lazy GM's 5e Monster Builder di Sly Flourish).
+// GS: [CA, CD, PF, attacco, numero di attacchi, danno per round]
+const TAB_GS = {"0":[11,10,3,2,1,2],"1/8":[12,10,8,4,1,4],"1/4":[12,11,13,4,1,6],"1/2":[12,11,19,4,1,7],"1":[13,12,27,4,1,10],
+  "2":[13,12,45,5,2,16],"3":[14,13,65,5,2,22],"4":[15,13,75,5,2,26],"5":[15,14,93,7,2,30],"6":[15,14,110,7,2,36],"7":[16,15,125,7,2,41],
+  "8":[16,15,136,7,2,46],"9":[16,16,150,8,2,50],"10":[17,17,165,9,3,56],"11":[17,17,180,9,3,65],"12":[17,17,190,10,3,69],
+  "13":[18,17,195,10,3,69],"14":[18,18,205,10,3,72],"15":[18,18,215,11,3,72],"16":[19,19,235,12,3,75],"17":[19,20,245,12,3,75],
+  "18":[19,20,275,13,3,78],"19":[20,21,300,14,3,78],"20":[20,21,330,14,3,81],"21":[21,22,345,15,3,81],"22":[21,23,390,15,3,84],
+  "23":[22,23,450,16,3,84],"24":[22,24,505,17,3,87],"25":[23,25,550,17,3,90],"26":[23,25,580,17,3,93],"27":[24,26,610,18,3,96],
+  "28":[24,26,640,18,3,99],"29":[24,26,670,18,3,102],"30":[25,27,700,19,3,105]};
+// ruoli (regole della casa): CA, PF ×, attacco, CD, danno ×
+const RUOLI = {soldato:[0,1,0,0,1], bruto:[-2,1.2,-1,0,1.1], difensore:[2,1.1,0,0,.75], cecchino:[-1,.75,1,0,1.25],
+  schermagliatore:[1,.8,1,0,1], controllore:[-1,.75,0,1,.85], capo:[0,.9,0,0,.75], gregario:[0,1,0,0,.5]};
+const DADO_TAGLIA = {mi:4, pi:6, me:8, gr:10, en:12, ma:20};
+const NUMERI = {it:["","un","due","tre","quattro"], en:["","one","two","three","four"]};
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+function dadiPer(media, mod){ // dadi che, con il modificatore, si avvicinano alla media voluta
+  const resto = Math.max(1, media - mod); let best = null;
+  for (const f of (resto < 4 ? [4, 6] : [6, 8, 10, 12])) for (let n = 1; n <= 12; n++) {
+    const e = Math.abs(Math.floor(n * (f + 1) / 2) - resto);
+    if (!best || e < best.e || (e === best.e && n < best.n)) best = {n, f, e};
+  }
+  return `${best.n}d${best.f}`;
+}
+function generaDati(o){
+  const en = lang === "en", r = TAB_GS[o.gs], R = RUOLI[o.ruolo], c = numGs(o.gs) || (o.gs === "0" ? 0 : .5), pb = bcDaGs(o.gs);
+  const solo = o.legg && c < 5;
+  let ca = r[0] + R[0], cd = r[1] + R[3], hp = r[2] * R[1] * (solo ? 1.25 : 1), att = r[3] + R[2], n = r[4];
+  let dpr = r[5] * R[4] * (o.legg && !solo ? (c < 15 ? .6 : c < 20 ? .8 : 1) : 1);
+  const k = o.car, mp = clamp(att - pb, -5, 10);
+  const s = vuoto();
+  const v = {};
+  ABIL.forEach(x => v[x] = 0);
+  v.cos = clamp(c < 1 ? 0 : 1 + Math.floor(c / 3), 0, 10);
+  v.des = clamp(Math.floor(c / 6), 0, 3); v.sag = clamp(Math.floor(c / 5), 0, 5);
+  v.int = clamp(Math.floor(c / 8), -1, 4); v.car = clamp(Math.floor(c / 8), -1, 4);
+  if (k === "des" && v.cos > mp) v.cos = mp; // un mostro agile non è più robusto che agile
+  v[k] = mp;
+  ABIL.forEach(x => s.car[x] = {v: 10 + 2 * v[x], s: false});
+  // tiri salvezza come nel MM 2024: nessuno sotto GS 5, Saggezza da GS 5, anche Destrezza da GS 10
+  if (c >= 5) s.car.sag.s = true;
+  if (c >= 10) s.car.des.s = true;
+  s.abil["Percezione"] = o.legg && c >= 10 ? "e" : "c";
+  if (["cecchino","schermagliatore"].includes(o.ruolo) || (c >= 10 && k === "des")) s.abil["Furtività"] = "c";
+  else if (c >= 10) s.abil["Intuizione"] = "c";
+  const f = DADO_TAGLIA[o.taglia];
+  if (o.ruolo === "gregario") s.pfMan = "1";
+  else s.pfDadi = `${Math.max(1, Math.round(hp / ((f + 1) / 2 + v.cos)))}d${f}`;
+  s.ca = String(ca); s.gs = o.gs;
+  if (o.ruolo === "gregario") s.peMan = fmtNum(Math.round((PE[o.gs] || 0) / 4));
+  const TG = en ? {mi:"Tiny",pi:"Small",me:"Medium",gr:"Large",en:"Huge",ma:"Gargantuan"} : {mi:"Minuscola",pi:"Piccola",me:"Media",gr:"Grande",en:"Enorme",ma:"Mastodontica"};
+  s.tipo = en ? `${TG[o.taglia]} Monstrosity, Neutral` : `Mostruosità ${TG[o.taglia]}, neutrale`;
+  s.velocita = en ? (o.ruolo === "schermagliatore" ? "40 ft." : "30 ft.") : (o.ruolo === "schermagliatore" ? "12 m" : "9 m");
+  s.nome = o.nome.trim() || (en ? `Monster CR ${o.gs}` : `Mostro GS ${o.gs}`);
+  // attacco principale
+  const mentale = ["int","sag","car"].includes(k), distanza = o.attacco === "distanza" || mentale;
+  const nomeAtt = mentale ? (en ? "Arcane Bolt" : "Dardo arcano") : distanza ? (en ? "Shot" : "Tiro") : (en ? "Strike" : "Colpo");
+  const tipoDanno = mentale ? (en ? "Force" : "da forza") : distanza ? (en ? "Piercing" : "perforanti") : o.ruolo === "bruto" ? (en ? "Bludgeoning" : "contundenti") : (en ? "Slashing" : "taglienti");
+  const dpa = Math.max(1, Math.round(dpr / n));
+  const dmg = `{danni:${dadiPer(dpa, Math.max(0, mp))}${mp > 0 ? "+" + k : ""}}`;
+  const tiro = en ? (distanza ? `Ranged Attack Roll: {tpc:${k}}, range 120 ft.` : `Melee Attack Roll: {tpc:${k}}, reach 5 ft.`)
+                  : (distanza ? `Tiro per colpire a distanza: {tpc:${k}}, gittata 36 m.` : `Tiro per colpire in mischia: {tpc:${k}}, portata 1,5 m.`);
+  let colpito = en ? `Hit: ${dmg} ${tipoDanno} damage.` : `Colpito: ${dmg} danni ${tipoDanno}.`;
+  if (o.ruolo === "bruto" && !distanza) colpito += en ? " If the target is a Large or smaller creature, it has the Prone condition." : " Se il bersaglio è una creatura Grande o più piccola, è prono.";
+  const NUM = NUMERI[lang];
+  if (n > 1) s.sez.azioni.push(en ? {nome:"Multiattack", testo:`The monster makes ${NUM[n]} ${nomeAtt} attacks.`}
+                                  : {nome:"Multiattacco", testo:`Il mostro effettua ${NUM[n]} attacchi con ${nomeAtt}.`});
+  s.sez.azioni.push({nome: nomeAtt, testo: `${tiro} ${colpito}`});
+  // effetto ad area: il controllore ne ha uno con ricarica
+  if (o.ruolo === "controllore") {
+    const area = Math.max(2, Math.round(r[5] * .7));
+    s.sez.azioni.push(en ? {nome:"Crushing Wave (Recharge 5–6)", testo:`Strength Saving Throw: DC ${cd}, each creature in a 15-foot Emanation originating from the monster. Failure: {danni:${dadiPer(area,0)}} Force damage, and the target has the Prone condition. Success: Half damage only.`}
+                         : {nome:"Onda schiacciante (ricarica 5–6)", testo:`Tiro salvezza su Forza: CD ${cd}, tutte le creature in un'emanazione di 4,5 metri di cui il mostro è il punto di origine. Fallimento: {danni:${dadiPer(area,0)}} danni da forza e il bersaglio è prono. Successo: solo danni dimezzati.`});
+  }
+  if (o.ruolo === "schermagliatore") s.sez.bonus.push(en ? {nome:"Nimble", testo:"The monster takes the Disengage or Dash action."} : {nome:"Agile", testo:"Il mostro effettua l'azione Disimpegno o Scatto."});
+  if (o.ruolo === "capo") s.sez.bonus.push(en ? {nome:"Command", testo:"One ally within 30 feet that can hear the monster moves up to half its Speed without provoking Opportunity Attacks and has Advantage on its next attack roll before the end of its next turn."}
+                                              : {nome:"Ordine", testo:"Un alleato entro 9 metri che può sentire il mostro si muove fino a metà della sua velocità senza provocare attacchi di opportunità e ha vantaggio al suo prossimo tiro per colpire prima della fine del suo turno successivo."});
+  if (o.ruolo === "difensore") s.sez.reazioni.push(en ? {nome:"Protect", testo:"Trigger: A creature the monster can see makes an attack roll against an ally within 5 feet of the monster. Response: The attack roll has Disadvantage."}
+                                                      : {nome:"Proteggere", testo:"Innesco: una creatura che il mostro può vedere effettua un tiro per colpire contro un alleato entro 1,5 metri dal mostro. Risposta: il tiro per colpire ha svantaggio."});
+  if (o.ruolo === "gregario") s.sez.tratti.push(en ? {nome:"Minion", testo:"The monster dies if it takes any damage."} : {nome:"Gregario", testo:"Il mostro muore se subisce danni di qualsiasi tipo."});
+  // leggendario
+  if (o.legg) {
+    const lr = solo ? 1 : c >= 20 ? 4 : 3, usi = solo ? 2 : 3;
+    s.sez.tratti.push(en ? {nome:`Legendary Resistance (${lr}/Day, or ${lr + 1}/Day in Lair)`, testo:"If the monster fails a saving throw, it can choose to succeed instead."}
+                         : {nome:`Resistenza leggendaria (${lr}/giorno, o ${lr + 1}/giorno nella tana)`, testo:"Se il mostro fallisce un tiro salvezza, può scegliere di superarlo."});
+    s.leggIntro = en ? `Legendary Action Uses: ${usi} (${usi + 1} in Lair). Immediately after another creature's turn, the monster can expend a use to take one of the following actions. The monster regains all expended uses at the start of each of its turns.`
+                     : `Usi delle azioni leggendarie: ${usi} (${usi + 1} nella tana). Subito dopo il turno di un'altra creatura, il mostro può spendere un uso per effettuare una delle azioni seguenti. Il mostro recupera tutti gli usi spesi all'inizio di ogni suo turno.`;
+    s.sez.legg.push(en ? {nome:"Attack", testo:`The monster makes one ${nomeAtt} attack.`} : {nome:"Attacco", testo:`Il mostro effettua un attacco con ${nomeAtt}.`});
+    s.sez.legg.push(en ? {nome:"Reposition", testo:"The monster moves up to half its Speed without provoking Opportunity Attacks."} : {nome:"Riposizionarsi", testo:"Il mostro si muove fino a metà della sua velocità senza provocare attacchi di opportunità."});
+    if (!solo) s.sez.legg.push(en ? {nome:"Shockwave", testo:`Constitution Saving Throw: DC ${cd}, each creature in a 10-foot Emanation originating from the monster. Failure: {danni:${dadiPer(dpa,0)}} Force damage. Success: Half damage. The monster can't take this action again until the start of its next turn.`}
+                                  : {nome:"Onda d'urto", testo:`Tiro salvezza su Costituzione: CD ${cd}, tutte le creature in un'emanazione di 3 metri di cui il mostro è il punto di origine. Fallimento: {danni:${dadiPer(dpa,0)}} danni da forza. Successo: danni dimezzati. Il mostro non può ripetere quest'azione fino all'inizio del suo turno successivo.`});
+  }
+  return {s, riepilogo: {ca, hp: Math.round(o.ruolo === "gregario" ? 1 : hp), att, cd, n, dpa, legg: o.legg}};
+}
+const gen = $("#gen");
+function opzioniGen(){
+  const q = x => gen.querySelector(`[name="${x}"]`);
+  return {gs: q("g-gs").value, ruolo: q("g-ruolo").value, taglia: q("g-taglia").value, car: q("g-car").value, attacco: q("g-attacco").value, legg: q("g-legg").checked, nome: q("g-nome").value};
+}
+function anteprimaGen(){
+  const o = opzioniGen(), r = generaDati(o).riepilogo;
+  $("#g-riep").textContent = t("gRiep").replace("{ca}", r.ca).replace("{pf}", r.hp).replace("{att}", segno(r.att)).replace("{cd}", r.cd).replace("{n}", r.n).replace("{d}", r.dpa);
+}
+function costruisciGen(){
+  const q = x => gen.querySelector(`[name="${x}"]`);
+  const vecchio = opzioniGen();
+  q("g-gs").innerHTML = GS.map(g => `<option>${g}</option>`).join("");
+  q("g-ruolo").innerHTML = Object.keys(RUOLI).map(r => `<option value="${r}">${t("r_" + r)}</option>`).join("");
+  q("g-taglia").innerHTML = Object.keys(DADO_TAGLIA).map(x => `<option value="${x}">${t("tg_" + x)}</option>`).join("");
+  q("g-car").innerHTML = ABIL.map(x => `<option value="${x}">${sb().car[x][1]}</option>`).join("");
+  q("g-gs").value = vecchio.gs || "1"; q("g-ruolo").value = vecchio.ruolo || "soldato"; q("g-taglia").value = vecchio.taglia || "me"; q("g-car").value = vecchio.car || "for";
+}
+$("#b-genera").addEventListener("click", () => { costruisciGen(); gen.showModal(); anteprimaGen(); });
+gen.addEventListener("input", e => {
+  const n = e.target.name;
+  if (n === "g-gs") gen.querySelector('[name="g-legg"]').checked = numGs(e.target.value) >= 15;
+  if (n === "g-ruolo") {
+    const rr = e.target.value;
+    if (rr === "cecchino" || rr === "schermagliatore") { gen.querySelector('[name="g-car"]').value = "des"; gen.querySelector('[name="g-attacco"]').value = rr === "cecchino" ? "distanza" : "mischia"; }
+    if (rr === "bruto" || rr === "difensore") { gen.querySelector('[name="g-car"]').value = "for"; gen.querySelector('[name="g-attacco"]').value = "mischia"; }
+  }
+  anteprimaGen();
+});
+$("#gen-annulla").addEventListener("click", () => gen.close());
+$("#gen-ok").addEventListener("click", () => { const d = generaDati(opzioniGen()).s; gen.close(); apriScheda(Object.assign(d, {id: nuovoId()})); });
 
 /* ================= Avvio ================= */
 // se nel browser c'è una versione più recente della scheda aperta nell'archivio, si usa quella
