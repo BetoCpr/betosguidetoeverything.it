@@ -86,10 +86,11 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.4}
 .car input[type=number]{width:4.2rem;margin:.2rem 0}
 .car .mod{font-weight:700;margin-left:.3rem}
 .car label{display:flex;align-items:center;gap:.3rem;margin:0;font-size:.78rem}
-.abil-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.25rem .6rem;margin-bottom:.6rem}
-.abil{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:.85rem}
-.abil select{padding:.1rem .2rem;font-size:.8rem;width:auto}
-.abil span.val{color:var(--accento);font-size:.8rem;min-width:2rem;text-align:right}
+.abil-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.3rem .9rem;margin-bottom:.6rem}
+/* nome | bonus | scelta: colonne fisse, così le tendine restano tutte allineate */
+.abil{display:grid;grid-template-columns:minmax(0,1fr) 2.2rem 3.3rem;align-items:center;gap:.3rem;font-size:.85rem;line-height:1.15}
+.abil select{padding:.1rem .2rem;font-size:.8rem;width:100%}
+.abil span.val{color:var(--accento);font-size:.8rem;text-align:right}
 .voci{margin-bottom:.4rem}
 .voce-ed{border:1px solid var(--line);border-radius:8px;padding:.5rem;margin-bottom:.5rem;background:#fcfcfd}
 .voce-ed .barra{display:flex;gap:.3rem;align-items:center;margin-bottom:.35rem}
