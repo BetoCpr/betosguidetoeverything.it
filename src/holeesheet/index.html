@@ -113,10 +113,12 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 }
 .pagina .img-alto{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
 .pagina .img-alto img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-.pagina .colonne{flex:1 1 auto;min-height:0;column-gap:7mm;column-fill:balance;height:100%}
-.pagina .colonne.c2{column-count:2}
-.pagina .colonne.c1{column-count:1}
-.pagina .img-col{break-inside:avoid;margin:0 0 .8em;text-align:center}
+.pagine{width:210mm;display:flex;flex-direction:column;gap:8mm}
+.pagina .cols{display:flex;gap:7mm;align-items:flex-start}
+.pagina .col{position:relative;overflow:hidden;flex:0 0 auto}
+.pagina .col > .flusso{position:absolute;left:0}
+.pagina.misura{position:absolute;left:-10000px;top:0;height:auto;visibility:hidden;box-shadow:none;background:none;padding:0;display:block}
+.pagina .img-col{margin:0 0 .8em;text-align:center}
 .pagina .img-col img{max-width:100%;max-height:150mm;object-fit:contain}
 .pagina img.molt{mix-blend-mode:multiply}
 .pagina p{margin:0}
@@ -158,7 +160,10 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   .anteprima{position:static}
   .scala-box{height:auto!important;overflow:visible}
   .scala{transform:none!important}
-  .pagina{box-shadow:none}
+  .pagina{box-shadow:none;break-after:page}
+  .pagina:last-child{break-after:auto}
+  .pagine{gap:0}
+  .pagina.misura{display:none}
 }
 </style>
 </head>
@@ -289,7 +294,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 
 <section class="anteprima">
   <p class="avviso" id="avviso"></p>
-  <div class="scala-box" id="scala-box"><div class="scala" id="scala"><div class="pagina" id="pagina"></div></div></div>
+  <div class="scala-box" id="scala-box"><div class="scala" id="scala"><div class="pagine" id="pagine"></div></div></div>
   <p class="info" data-t="iStampa"></p>
 </section>
 </main>
@@ -339,6 +344,7 @@ it: {
   avMan:"Il testo non entra nella pagina: abbassa la dimensione, accorcia i testi o rimpicciolisci l’immagine.",
   avMin:"Anche col testo al minimo la scheda non entra in un foglio A4: accorcia i testi, togli la descrizione o rimpicciolisci l’immagine. Quello che avanza non verrebbe stampato.",
   avPiccolo:"Il testo è sceso a {x} pt per entrare nella pagina: stampato potrebbe essere piccolo da leggere.",
+  avPagine:"La scheda occupa {x} fogli A4: la stampa esce su {x} fogli e “Esporta JPEG” scarica {x} immagini (il browser potrebbe chiederti il permesso).",
   avMem:"Il browser non riesce a salvare la scheda (immagine troppo grande?). Usa “Salva file” per non perderla.",
   senzaNome:"Senza nome", mostro:"mostro",
 },
@@ -370,6 +376,7 @@ en: {
   avMan:"The text doesn’t fit on the page: lower the size, shorten the texts or make the image smaller.",
   avMin:"Even at the smallest text size the sheet doesn’t fit on an A4 page: shorten the texts, remove the description or make the image smaller. Whatever overflows won’t be printed.",
   avPiccolo:"The text went down to {x} pt to fit on the page: it may be small to read once printed.",
+  avPagine:"The sheet takes {x} A4 pages: printing gives {x} pages and “Export JPEG” downloads {x} images (your browser may ask for permission).",
   avMem:"The browser can’t save the sheet (image too large?). Use “Save file” so you don’t lose it.",
   senzaNome:"Unnamed", mostro:"monster",
 }};
@@ -391,7 +398,7 @@ function linguaIniziale(){
   return n.startsWith("it") ? "it" : "en";
 }
 let lang = linguaIniziale();
-const t = (k, x) => String(UI[lang][k] ?? k).replace("{x}", x ?? "");
+const t = (k, x) => String(UI[lang][k] ?? k).replaceAll("{x}", x ?? "");
 const sb = () => SB[lang];
 
 /* ================= Dati di regole (5e 2024) ================= */
@@ -503,7 +510,7 @@ const paragrafi = x => String(x || "").trim().split(/\n\s*\n/).map(p => p.trim()
 
 /* ================= Disegno della scheda ================= */
 const $ = s => document.querySelector(s);
-const pagina = $("#pagina");
+const pagine = $("#pagine");
 
 function riga(et, val){ return val && String(val).trim() ? `<p class="sb-riga"><b>${et}</b> ${inline(val)}</p>` : ""; }
 
@@ -547,50 +554,125 @@ function htmlScheda(){
   return h;
 }
 
-function disegna(){
+/* ---------- Impaginazione su uno o più fogli A4 ----------
+   Il contenuto scorre in una "striscia" larga quanto una colonna; ogni colonna di ogni foglio
+   mostra un pezzo della striscia, tagliato sempre tra una riga e l'altra (mai a metà riga,
+   mai dentro la tabella, un titolo resta con la riga che lo segue). */
+const MM = 96 / 25.4;
+const misura = document.createElement("div");
+misura.className = "pagina misura"; misura.setAttribute("aria-hidden", "true");
+document.body.appendChild(misura);
+
+function geometria(){
+  const H = 273 * MM, gap = 7 * MM, ncol = +S.colonne;
+  const W = ncol === 2 ? (186 * MM - gap) / 2 : 186 * MM;
+  const imgH = (S.img && S.imgPos === "alto") ? H * S.imgAlt / 100 : 0;
+  return {H, W, ncol, imgH, H1: imgH ? H - imgH - 4 * MM : H};
+}
+function htmlFlusso(){
   const img = S.img ? `<img src="${S.img}" alt=""${S.imgMolt ? ' class="molt"' : ""}>` : "";
   let h = "";
-  if (img && S.imgPos === "alto") h += `<div class="img-alto" style="height:${S.imgAlt}%">${img}</div>`;
-  h += `<div class="colonne c${S.colonne}" id="colonne">`;
   if (img && S.imgPos === "colonna") h += `<div class="img-col">${img}</div>`;
   h += htmlScheda();
   if (img && S.imgPos === "dopo") h += `<div class="img-col">${img}</div>`;
   const ps = paragrafi(S.descr);
   if (ps.length) h += `<h3 class="descr-tit">${esc(S.descrTitolo.trim() || sb().descr)}</h3><div class="descr">${ps.map(x => `<p>${inline(x)}</p>`).join("")}</div>`;
-  h += `</div>`;
-  pagina.innerHTML = h;
-  pagina.lang = lang;
-  pagina.querySelectorAll("img").forEach(i => { if (!i.complete) i.addEventListener("load", adatta, {once:true}); });
-  adatta();
+  return h;
+}
+// zone che non si possono tagliare, in pixel dall'inizio della striscia
+function zone(fl, fs, G){
+  const top = fl.getBoundingClientRect().top, iv = [];
+  const add = (a, b) => { if (b - a > 0.5) iv.push([a - top, b - top]); };
+  const w = document.createTreeWalker(fl, NodeFilter.SHOW_TEXT), r = document.createRange();
+  for (let n; (n = w.nextNode());) { if (!n.data.trim()) continue; r.selectNodeContents(n); for (const q of r.getClientRects()) add(q.top, q.bottom); }
+  fl.querySelectorAll(".sb-testa,.sb-car,.img-col,img").forEach(el => { const q = el.getBoundingClientRect(); add(q.top, q.bottom); });
+  const riga = fs * 1.3 * 96 / 72;
+  fl.querySelectorAll(".sb-sez,.descr-tit").forEach(el => { // il titolo resta con le prime righe del testo
+    const q = el.getBoundingClientRect(), nx = el.nextElementSibling;
+    add(q.top, nx ? Math.min(nx.getBoundingClientRect().bottom, q.bottom + 2.6 * riga) : q.bottom);
+  });
+  fl.querySelectorAll(".sb-voce,.descr p").forEach(el => { const q = el.getBoundingClientRect(); if (q.height < G.H * 0.25) add(q.top, q.bottom); });
+  iv.sort((a, b) => a[0] - b[0]);
+  const m = [];
+  for (const z of iv) { const u = m[m.length - 1]; if (u && z[0] < u[1] - 0.01) u[1] = Math.max(u[1], z[1]); else m.push([...z]); }
+  return m;
+}
+// riempie le colonne con le capacità date; restituisce i pezzi [inizio, fine]
+function riempi(Z, T, s, capacita){
+  const pezzi = [];
+  for (let i = 0; s < T - 0.5 && i < 60; i++) {
+    const cap = capacita(i);
+    let y = s + cap;
+    if (y >= T - 0.5) { pezzi.push([s, T]); break; }
+    const z = Z.find(([a, b]) => a < y && y < b);
+    if (z) y = z[0];
+    if (y <= s + 1) y = s + cap; // un blocco più alto di una colonna: si taglia per forza
+    pezzi.push([s, y]);
+    const nx = Z.find(([, b]) => b > y + 0.5);
+    if (!nx) break;
+    s = Math.max(y, nx[0]);
+  }
+  return pezzi;
+}
+function impagina(fs, G, html){
+  misura.style.setProperty("--fs", fs + "pt");
+  misura.innerHTML = `<div class="flusso" style="width:${G.W}px">${html}</div>`;
+  const fl = misura.firstChild, Z = zone(fl, fs, G);
+  const T = Z.length ? Z[Z.length - 1][1] : 0, s0 = Z.length ? Z[0][0] : 0;
+  const capPag = i => (i < G.ncol ? G.H1 : G.H);
+  let pezzi = riempi(Z, T, s0, capPag);
+  // ultimo foglio: colonne bilanciate (stessa altezza circa), come nei manuali
+  const nPag = Math.max(1, Math.ceil(pezzi.length / G.ncol)), primo = (nPag - 1) * G.ncol;
+  if (G.ncol > 1 && pezzi.length > primo) {
+    const sL = pezzi[primo][0], capMax = capPag(primo);
+    let lo = (T - sL) / G.ncol, hi = capMax;
+    for (let k = 0; k < 18; k++) { const c = (lo + hi) / 2; if (riempi(Z, T, sL, () => c).length <= G.ncol) hi = c; else lo = c; }
+    pezzi = pezzi.slice(0, primo).concat(riempi(Z, T, sL, () => hi));
+  }
+  return pezzi;
 }
 
-const entra = () => { const c = $("#colonne"); return c.scrollWidth <= c.clientWidth + 1 && c.scrollHeight <= c.clientHeight + 1; };
-function adatta(){
-  const avvisi = [];
-  if (S.testo === "man") {
-    pagina.style.setProperty("--fs", S.testoMan + "pt");
-    if (!entra()) avvisi.push(t("avMan"));
-  } else {
-    let fs = 11; // si parte grande e si scende finché entra
-    pagina.style.setProperty("--fs", fs + "pt");
-    while (!entra() && fs > 6.5) { fs -= 0.25; pagina.style.setProperty("--fs", fs + "pt"); }
-    S._fs = fs;
-    if (!entra()) avvisi.push(t("avMin"));
-    else if (fs < 8) avvisi.push(t("avPiccolo", lang === "it" ? String(fs).replace(".", ",") : fs));
+function disegna(){
+  const G = geometria(), html = htmlFlusso();
+  misura.lang = lang;
+  let fs, pezzi;
+  if (S.testo === "man") { fs = S.testoMan; pezzi = impagina(fs, G, html); }
+  else {
+    // prima prova a stare in un foglio (fino a 8 pt), altrimenti va su più fogli a 9,5 pt
+    for (fs = 11; fs >= 8; fs -= 0.25) { pezzi = impagina(fs, G, html); if (pezzi.length <= G.ncol) break; }
+    if (pezzi.length > G.ncol) { fs = 9.5; pezzi = impagina(fs, G, html); }
   }
+  S._fs = fs;
+  const imgAlto = S.img && S.imgPos === "alto" ? `<div class="img-alto" style="height:${G.imgH}px"><img src="${S.img}" alt=""${S.imgMolt ? ' class="molt"' : ""}></div>` : "";
+  const nPag = Math.max(1, Math.ceil(pezzi.length / G.ncol));
+  let h = "";
+  for (let p = 0; p < nPag; p++) {
+    const colonne = pezzi.slice(p * G.ncol, (p + 1) * G.ncol).map(([a, b]) =>
+      `<div class="col" style="width:${G.W}px;height:${Math.ceil(b - a)}px"><div class="flusso" style="width:${G.W}px;top:${-a}px">${html}</div></div>`).join("");
+    h += `<div class="pagina">${p === 0 ? imgAlto : ""}<div class="cols">${colonne}</div></div>`;
+  }
+  pagine.style.setProperty("--fs", fs + "pt");
+  pagine.innerHTML = h;
+  pagine.lang = lang;
+  const nonPronte = [...misura.querySelectorAll("img")].filter(i => !i.complete);
+  if (nonPronte.length) nonPronte[0].addEventListener("load", () => disegna(), {once:true});
+
+  const avvisi = [];
+  if (nPag > 1) avvisi.push(t("avPagine", nPag));
+  else if (fs < 8.5) avvisi.push(t("avPiccolo", lang === "it" ? String(fs).replace(".", ",") : fs));
   if (avvisoMemoria) avvisi.push(t("avMem"));
   $("#avviso").textContent = avvisi.join(" ");
-  const fsTxt = String(S.testo === "auto" ? (S._fs ?? "") : S.testoMan);
+  const fsTxt = String(fs);
   $("#c-fs").textContent = (lang === "it" ? fsTxt.replace(".", ",") : fsTxt) + " pt";
   scala();
 }
+const adatta = disegna;
 
 function scala(){
   const box = $("#scala-box"), sc = $("#scala");
-  const larg = box.clientWidth, base = pagina.offsetWidth;
-  const f = Math.min(1, larg / base);
+  const f = Math.min(1, box.clientWidth / pagine.offsetWidth);
   sc.style.transform = `scale(${f})`;
-  box.style.height = pagina.offsetHeight * f + "px";
+  box.style.height = pagine.offsetHeight * f + "px";
 }
 
 /* ================= Editor ================= */
@@ -746,9 +828,13 @@ $("#b-jpeg").addEventListener("click", async e => {
   try {
     disegna(); if (document.fonts) await document.fonts.ready;
     // circa 240 dpi su A4: 1984 × 2806 pixel
-    const url = await modernScreenshot.domToJpeg(pagina, {scale: 2.5, quality: 0.92, backgroundColor: "#ffffff", style: {boxShadow: "none"}});
-    const a = document.createElement("a"); a.href = url; a.download = nomeFile() + ".jpg";
-    document.body.appendChild(a); a.click(); a.remove();
+    const fogli = [...pagine.querySelectorAll(".pagina")];
+    for (let i = 0; i < fogli.length; i++) { // un JPEG per foglio
+      const url = await modernScreenshot.domToJpeg(fogli[i], {scale: 2.5, quality: 0.92, backgroundColor: "#ffffff", style: {boxShadow: "none"}});
+      const a = document.createElement("a"); a.href = url; a.download = nomeFile() + (fogli.length > 1 ? `-${i + 1}` : "") + ".jpg";
+      document.body.appendChild(a); a.click(); a.remove();
+      if (i < fogli.length - 1) await new Promise(r => setTimeout(r, 400));
+    }
   } catch (err) { console.error(err); alert(t("jpegErr")); }
   b.disabled = false; b.textContent = t("jpeg");
 });
