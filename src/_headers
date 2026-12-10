@@ -2,3 +2,7 @@
   Cache-Control: no-cache
 /fumble/manifest.json
   Cache-Control: no-cache
+/holeesheet/sw.js
+  Cache-Control: no-cache
+/holeesheet/manifest.json
+  Cache-Control: no-cache
