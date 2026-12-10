@@ -21,12 +21,11 @@
 <table class="tabella-gs">
   <thead><tr>
     <th scope="col">GS</th>
-    <th scope="col"><abbr title="Livello equivalente">Liv. eq.</abbr></th>
-    <th scope="col"><abbr title="Bonus di competenza">BC</abbr></th>
+    <th scope="col"><abbr title="Bonus di competenza">Bonus comp.</abbr></th>
     <th scope="col"><abbr title="Classe armatura">CA</abbr></th>
-    <th scope="col"><abbr title="Classe difficoltà dei tiri salvezza">CD</abbr></th>
     <th scope="col"><abbr title="Punti ferita">PF</abbr></th>
-    <th scope="col"><abbr title="Bonus di attacco">Att.</abbr></th>
+    <th scope="col"><abbr title="Bonus di attacco">Attacco</abbr></th>
+    <th scope="col"><abbr title="CD dei tiri salvezza imposti dal mostro">CD TS</abbr></th>
     <th scope="col"><abbr title="Numero di attacchi del Multiattacco">N. att.</abbr></th>
     <th scope="col">Danno attacco</th>
     <th scope="col">Danno round</th>
@@ -35,14 +34,13 @@
   {%- for r in mostri_gs %}
     <tr>
       <th scope="row">{{ r.gs }}{% if r.nota and r.nota[0] == "L" %}<sup title="{% if r.nota == 'L' %}Di solito leggendario{% else %}Di solito leggendario; riga stimata{% endif %}">{{ r.nota }}</sup>{% endif %}</th>
-      <td>{{ r.liv | replace("<", "&lt; ") | replace(">", "&gt; ") | safe }}</td>
       <td>{{ r.bc }}</td>
       <td>{{ r.ca }}</td>
-      <td>{{ r.cd }}</td>
       <td><strong>{{ r.pf }}</strong><small>{{ r.pf_min }}–{{ r.pf_max }}</small></td>
       <td>{{ r.att }}</td>
+      <td>{{ r.cd }}</td>
       <td>{{ r.n }}{% if r.nota and r.nota[0] == "N" %}<small>{{ r.nota | replace("N: ", "") }}</small>{% endif %}</td>
-      <td><strong>{{ r.danno }}</strong><small>{{ r.dadi }}</small></td>
+      <td><strong>{{ r.danno }}</strong>{% if r.dadi != r.danno %}<small>{{ r.dadi }}</small>{% endif %}</td>
       <td>{{ r.round }}</td>
     </tr>
   {%- endfor %}
@@ -55,9 +53,8 @@
 <h3>Come leggere la tabella</h3>
 <ul>
   <li><strong>PF</strong>: il numero grande è il valore tipico, quello piccolo l’intervallo (±25%). Dentro l’intervallo sei ancora nello stesso GS.</li>
-  <li><strong>CD</strong> è la classe difficoltà dei tiri salvezza che il mostro impone (soffi, veleni, incantesimi).</li>
+  <li><strong>CD TS</strong> è la classe difficoltà dei tiri salvezza che il mostro impone (soffi, veleni, incantesimi). Non confonderla con la CA: fino al GS 16 è uguale o più bassa, dal GS 17 la supera.</li>
   <li><strong>Danno per round</strong> = attacco più forte × numero di attacchi del Multiattacco. Soffi, incantesimi e azioni leggendarie <em>non</em> sono contati. I dadi sono solo un modo di arrivare a quella media: 2d6 + 1 o 1d10 + 3 fanno lo stesso male.</li>
-  <li><strong>Liv. eq.</strong> (livello equivalente): più o meno, il livello di un personaggio che vale quanto il mostro in un uno contro uno. È un’idea di Sly Flourish, il Manuale dei Mostri non ce l’ha.</li>
   <li><strong>L</strong> = a quel GS i mostri di solito sono leggendari (vedi <a href="#leggendari">sotto</a>). <strong>L*</strong> = nel Manuale dei Mostri 2024 c’è un solo mostro di quel GS, quindi la riga è una stima. <strong>L**</strong> = non ce n’è nessuno: numeri interpolati tra il GS 25 e la Tarrasca. Prendili per quello che sono: congetture educate.</li>
 </ul>
 <p>Una tabella così ti dà la <em>media</em>, non la legge. Nel Manuale dei Mostri 2024 i mostri dello stesso GS variano parecchio: al GS 2 si va da 22 a 85 PF. Se il tuo ogre è una montagna di carne con la CA di un sacco di patate, va benissimo, basta che <a href="#bilanciamento">compensi</a>.</p>
@@ -138,7 +135,6 @@
   <li>Le immunità a condizioni crescono con il GS: in media 1 sotto il GS 15, 2 o 3 dal GS 15 in su.</li>
 </ul>
 
-<h2 id="fonti">Fonti e licenza</h2>
-<p>La tabella parte da quella del <a href="https://slyflourish.com/lazy_5e_monster_building_resource_document.html" target="_blank" rel="noopener"><em>Lazy GM’s 5e Monster Builder Resource Document</em></a> (2014). Ho cambiato: CA e CD separate, numero di attacchi, PF (più bassi ai GS 1/2–4, più alti dal GS 9), bonus di attacco ai GS bassi, danno per round (più basso dal GS 9), colonna BC aggiunta, righe GS 18, 19 e 25–30 stimate. I valori corretti sono le mediane dei 503 mostri del <em>Manuale dei Mostri</em> 2024, calcolate da me: niente testi né mostri copiati.</p>
-<p class="licenza">Questa pagina include materiale tratto dal <a href="https://slyflourish.com/lazy_5e_monster_building_resource_document.html" target="_blank" rel="noopener"><em>Lazy GM’s 5e Monster Builder Resource Document</em></a>, scritto da Teos Abadía di Alphastream.org, Scott Fitzgerald Gray di Insaneangel.com e Michael E. Shea di SlyFlourish.com, disponibile con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">Creative Commons Attribuzione 4.0 Internazionale</a>. Il materiale è stato modificato come descritto sopra.</p>
+<h2 id="fonti">Da dove vengono i numeri</h2>
+<p>Le colonne sono quelle della mia vecchia tabella della 5e, con in più numero di attacchi e danni. I valori sono le mediane dei 503 mostri del <em>Manuale dei Mostri</em> 2024, calcolate da me GS per GS e poi arrotondate perché non scendano mai salendo di grado. Quando un GS ha meno di 20 mostri ho usato anche quelli del GS sopra e sotto. Le righe dei GS 18, 19 e 25–30 sono stime (vedi la legenda). Dal manuale ho preso solo numeri: niente testi né mostri copiati.</p>
 </div>

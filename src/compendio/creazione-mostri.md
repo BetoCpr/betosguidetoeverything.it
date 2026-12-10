@@ -18,7 +18,7 @@ Niente panico.
 
 Un mostro, sotto sotto, è una manciata di numeri: classe armatura, punti ferita, bonus di attacco, danni. Il resto è carisma, puzza e descrizione. Qui trovi i numeri giusti per ogni grado sfida (GS), dal ratto di fogna (GS 0) alla Tarrasca (GS 30).
 
-La base è la tabella di Sly Flourish per la 5e, che ho corretto riga per riga confrontandola con i 503 mostri del **Manuale dei Mostri 2024**. Dove i numeri vecchi sbagliavano, e alcuni sbagliavano parecchio, ha vinto il manuale.
+I numeri li ho ricalcolati da zero sui 503 mostri del **Manuale dei Mostri 2024**: per ogni GS, il valore tipico di CA, PF, attacco, CD e danni.
 
 Se ti ricordi la mia vecchia tabella della 5e: dimenticala. Al GS 1 dava 60 PF. Nel manuale nuovo la media è 27. Un capo goblin da 60 PF non è un incontro, è un trauma infantile.
 
