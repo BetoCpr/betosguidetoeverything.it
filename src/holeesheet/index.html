@@ -56,7 +56,13 @@ button,input,select,textarea{font:inherit}
 .avviso{margin:0 0 .6rem;padding:.5rem .75rem;border-radius:6px;font-size:.9rem;background:#fff4d6;border:1px solid #e9cf86}
 .avviso:empty{display:none}
 .info{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
-@media (max-width:900px){.area{grid-template-columns:minmax(0,1fr)}.anteprima{position:static}}
+@media (max-width:900px){.area{grid-template-columns:minmax(0,1fr)}.anteprima{position:static;order:-1}}
+.legale{max-width:1340px;margin:0 auto;padding:.5rem 1rem 2rem;font-size:.8rem;color:var(--muted);text-align:center;line-height:1.5}
+.legale a{color:var(--accento)}
+.su{position:fixed;right:1rem;bottom:1rem;z-index:20;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--accento);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.su.visibile{opacity:1;pointer-events:auto}
+.check{display:flex;align-items:center;gap:.4rem;color:var(--ink)}
+.check input{width:auto;margin:0}
 
 /* ---------- Editor ---------- */
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:.9rem 0 .4rem}
@@ -112,6 +118,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .pagina .colonne.c1{column-count:1}
 .pagina .img-col{break-inside:avoid;margin:0 0 .8em;text-align:center}
 .pagina .img-col img{max-width:100%;max-height:150mm;object-fit:contain}
+.pagina img.molt{mix-blend-mode:multiply}
 .pagina p{margin:0}
 /* titoli con il separatore disegnato a mano sotto */
 .sb-nome,.sb-sez,.descr-tit{font-family:"Happy Times","Times New Roman",serif;color:var(--rosso);break-after:avoid;
@@ -146,7 +153,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 @page{size:A4;margin:0}
 @media print{
   html,body{background:#fff}
-  .testata,.comandi,.editor,.avviso,.info,dialog{display:none!important}
+  .testata,.comandi,.editor,.avviso,.info,dialog,.legale,.su{display:none!important}
   .area{display:block;padding:0}
   .anteprima{position:static}
   .scala-box{height:auto!important;overflow:visible}
@@ -256,6 +263,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
       </label>
       <label><span data-t="fAlt"></span> <span id="c-imgalt"></span><input type="range" name="imgAlt" min="15" max="60" step="1"></label>
     </div>
+    <label class="check"><input type="checkbox" name="imgMolt"> <span data-t="fMolt"></span></label>
     <button class="btn piccolo pericolo" type="button" id="b-img-via" data-t="togliImg"></button>
   </fieldset>
 
@@ -285,6 +293,8 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   <p class="info" data-t="iStampa"></p>
 </section>
 </main>
+<footer class="legale"><p data-th="legale"></p></footer>
+<button class="su" id="b-su" type="button" data-ta="su">↑</button>
 
 <dialog id="dlg">
   <h2 data-t="dTit"></h2>
@@ -315,7 +325,8 @@ it: {
   aiuto:"<li>Le etichette <i>Tiro per colpire in mischia:</i>, <i>Colpito:</i>, <i>Tiro salvezza su Destrezza:</i>, <i>Fallimento:</i>, <i>Successo:</i>, <i>Innesco:</i>, <i>Risposta:</i> vanno in corsivo da sole.</li><li><code>*corsivo*</code> e <code>**grassetto**</code>; riga vuota = nuovo paragrafo.</li><li>Calcoli automatici dalle caratteristiche: <code>{tpc:for}</code> → bonus al tiro per colpire (+4), <code>{cd:car}</code> → CD (8 + BC + mod), <code>{mod:des}</code> → modificatore, <code>{danni:1d4+for}</code> → 4 (1d4 + 2).</li>",
   pVoceNome:"Nome (es. Artiglio)", pVoceTesto:"Testo", su:"Su", giu:"Giù", togli:"Togli", aggiungi:"+ Aggiungi a", intro:"Introduzione", pIntro:"Usi delle azioni leggendarie: 3 (4 nella tana)…",
   lImg:"Immagine", fImg:"Immagine del mostro", fPos:"Posizione", oAlto:"In alto, a tutta pagina", oCol:"Nella colonna, prima della scheda", oDopo:"Nella colonna, dopo la scheda",
-  fAlt:"Altezza (se in alto):", togliImg:"Togli immagine",
+  fAlt:"Altezza (se in alto):", togliImg:"Togli immagine", fMolt:"Fondi l’immagine col foglio (effetto moltiplica: il bianco sparisce)", su:"Torna su",
+  legale:"Holee Sheet è uno strumento amatoriale non ufficiale di Beto’s Guide to Everything, non approvato né sponsorizzato da Wizards of the Coast. Compatibile con la 5.5e (edizione 2024).<br>Include materiale tratto dal <a href=\"https://www.dndbeyond.com/srd\" target=\"_blank\" rel=\"noopener\">System Reference Document 5.2.1</a> (“SRD 5.2.1”) di Wizards of the Coast LLC. L’SRD 5.2.1 è concesso in licenza <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\" target=\"_blank\" rel=\"noopener\">Creative Commons Attribution 4.0 International</a>.",
   lDescr:"Descrizione", fTitolo:"Titolo", pDescrTit:"Descrizione", fDescr:"Testo (storia, comportamento, consigli per il DM)",
   lImp:"Impaginazione", fCol:"Colonne", oDue:"Due", oUna:"Una", fTesto:"Testo", oAuto:"Dimensione automatica", oScelgo:"Scelgo io", fDim:"Dimensione:",
   iStampa:"Stampa: scegli “Salva come PDF” oppure la stampante, formato A4, margini “Nessuno”, con la grafica di sfondo attiva. La scheda resta salvata in questo browser.",
@@ -345,7 +356,8 @@ en: {
   aiuto:"<li>The labels <i>Melee Attack Roll:</i>, <i>Hit:</i>, <i>Dexterity Saving Throw:</i>, <i>Failure:</i>, <i>Success:</i>, <i>Trigger:</i>, <i>Response:</i> are italicized automatically.</li><li><code>*italic*</code> and <code>**bold**</code>; empty line = new paragraph.</li><li>Automatic math from the abilities: <code>{atk:str}</code> → attack bonus (+4), <code>{dc:cha}</code> → DC (8 + PB + mod), <code>{mod:dex}</code> → modifier, <code>{dmg:1d4+str}</code> → 4 (1d4 + 2).</li>",
   pVoceNome:"Name (e.g. Claw)", pVoceTesto:"Text", su:"Up", giu:"Down", togli:"Remove", aggiungi:"+ Add to", intro:"Introduction", pIntro:"Legendary Action Uses: 3 (4 in Lair)…",
   lImg:"Image", fImg:"Monster image", fPos:"Position", oAlto:"On top, full width", oCol:"In the column, before the stat block", oDopo:"In the column, after the stat block",
-  fAlt:"Height (if on top):", togliImg:"Remove image",
+  fAlt:"Height (if on top):", togliImg:"Remove image", fMolt:"Blend the image with the paper (multiply: white disappears)", su:"Back to top",
+  legale:"Holee Sheet is an unofficial fan tool by Beto’s Guide to Everything, not approved or endorsed by Wizards of the Coast. Compatible with 5.5e (2024 edition).<br>This work includes material from the <a href=\"https://www.dndbeyond.com/srd\" target=\"_blank\" rel=\"noopener\">System Reference Document 5.2.1</a> (“SRD 5.2.1”) by Wizards of the Coast LLC. The SRD 5.2.1 is licensed under the <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\" target=\"_blank\" rel=\"noopener\">Creative Commons Attribution 4.0 International License</a>.",
   lDescr:"Description", fTitolo:"Title", pDescrTit:"Description", fDescr:"Text (lore, behavior, tips for the DM)",
   lImp:"Layout", fCol:"Columns", oDue:"Two", oUna:"One", fTesto:"Text", oAuto:"Automatic size", oScelgo:"Let me choose", fDim:"Size:",
   iStampa:"Printing: choose “Save as PDF” or your printer, A4 paper, margins “None”, with background graphics on. The sheet stays saved in this browser.",
@@ -413,7 +425,7 @@ function vuoto(){
   return {v:1, nome:"", tipo:"", ca:"", iniz:"des", inizMan:"", pfDadi:"", pfMan:"", velocita:"",
     car, gs:"1", peMan:"", abil:{}, abilExtra:"", vuln:"", res:"", imm:"", equip:"", sensi:"", lingue:"",
     sez:{tratti:[],azioni:[],bonus:[],reazioni:[],legg:[]}, leggIntro:"",
-    img:"", imgPos:"alto", imgAlt:35, descrTitolo:"", descr:"", colonne:"2", testo:"auto", testoMan:10};
+    img:"", imgPos:"alto", imgAlt:35, imgMolt:true, descrTitolo:"", descr:"", colonne:"2", testo:"auto", testoMan:10};
 }
 function carica(){
   try { const s = JSON.parse(localStorage.getItem(CHIAVE)); return s && s.v ? Object.assign(vuoto(), s) : null; } catch { return null; }
@@ -536,7 +548,7 @@ function htmlScheda(){
 }
 
 function disegna(){
-  const img = S.img ? `<img src="${S.img}" alt="">` : "";
+  const img = S.img ? `<img src="${S.img}" alt=""${S.imgMolt ? ' class="molt"' : ""}>` : "";
   let h = "";
   if (img && S.imgPos === "alto") h += `<div class="img-alto" style="height:${S.imgAlt}%">${img}</div>`;
   h += `<div class="colonne c${S.colonne}" id="colonne">`;
@@ -652,6 +664,7 @@ function applicaLingua(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t(el.dataset.tp));
+  document.querySelectorAll("[data-ta]").forEach(el => { el.title = t(el.dataset.ta); el.setAttribute("aria-label", t(el.dataset.ta)); });
   document.querySelectorAll("[data-th]").forEach(el => el.innerHTML = UI[lang][el.dataset.th]);
   document.querySelectorAll(".flag").forEach(f => f.setAttribute("aria-pressed", f.dataset.l === lang ? "true" : "false"));
   $("#dlg-testo").placeholder = lang === "en" ? "Dust Mephit\nSmall Elemental, Neutral Evil\nAC 12 Initiative +2 (12)\nHP 17 (5d6)\n…" : "Mephit della polvere\nElementale Piccolo, neutrale malvagio\nCA 12 Iniziativa +2 (12)\nPF 17 (5d6)\n…";
@@ -864,6 +877,11 @@ function esempio(){
   }
   return s;
 }
+
+/* ---------- Torna su ---------- */
+const su = $("#b-su");
+window.addEventListener("scroll", () => su.classList.toggle("visibile", window.scrollY > 500), {passive:true});
+su.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
 
 /* ================= Avvio ================= */
 applicaLingua();
