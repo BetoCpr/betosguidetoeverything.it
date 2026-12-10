@@ -594,53 +594,73 @@ function htmlFlusso(){
 }
 // zone che non si possono tagliare, in pixel dall'inizio della striscia
 function zone(fl, fs, G){
-  const top = fl.getBoundingClientRect().top, iv = [];
-  const add = (a, b) => { if (b - a > 0.5) iv.push([a - top, b - top]); };
+  const top = fl.getBoundingClientRect().top, iv = [], righe = [];
+  const add = (a, b, dove = iv) => { if (b - a > 0.5) dove.push([a - top, b - top]); };
+  const unisci = arr => {
+    arr.sort((a, b) => a[0] - b[0]);
+    const m = [];
+    for (const z of arr) { const u = m[m.length - 1]; if (u && z[0] < u[1] - 0.01) u[1] = Math.max(u[1], z[1]); else m.push([...z]); }
+    return m;
+  };
+  // ogni riga di testo
   const w = document.createTreeWalker(fl, NodeFilter.SHOW_TEXT), r = document.createRange();
-  for (let n; (n = w.nextNode());) { if (!n.data.trim()) continue; r.selectNodeContents(n); for (const q of r.getClientRects()) add(q.top, q.bottom); }
-  fl.querySelectorAll(".sb-testa,.sb-car,.img-col,img").forEach(el => { const q = el.getBoundingClientRect(); add(q.top, q.bottom); });
+  for (let n; (n = w.nextNode());) {
+    if (!n.data.trim()) continue; r.selectNodeContents(n);
+    for (const q of r.getClientRects()) { add(q.top, q.bottom); add(q.top, q.bottom, righe); }
+  }
+  const alto = el => el.getBoundingClientRect();
+  // blocchi da non spezzare: tabella, immagini, ogni voce corta (Sensi, Lingue...), testata se non è enorme
+  fl.querySelectorAll(".sb-car,.img-col,img,.sb-riga,.sb-due").forEach(el => { const q = alto(el); add(q.top, q.bottom); add(q.top, q.bottom, righe); });
+  fl.querySelectorAll(".sb-testa").forEach(el => { const q = alto(el); if (q.height < G.H * 0.6) add(q.top, q.bottom); });
+  const nome = fl.querySelector(".sb-nome"), tipo = fl.querySelector(".sb-tipo");
+  if (nome) add(alto(nome).top, alto(tipo || nome).bottom);
   const riga = fs * 1.3 * 96 / 72;
   fl.querySelectorAll(".sb-sez,.descr-tit").forEach(el => { // il titolo resta con le prime righe del testo
-    const q = el.getBoundingClientRect(), nx = el.nextElementSibling;
-    add(q.top, nx ? Math.min(nx.getBoundingClientRect().bottom, q.bottom + 2.6 * riga) : q.bottom);
+    const q = alto(el), nx = el.nextElementSibling;
+    add(q.top, nx ? Math.min(alto(nx).bottom, q.bottom + 2.6 * riga) : q.bottom);
   });
-  fl.querySelectorAll(".sb-voce,.descr p").forEach(el => { const q = el.getBoundingClientRect(); if (q.height < G.H * 0.25) add(q.top, q.bottom); });
-  iv.sort((a, b) => a[0] - b[0]);
-  const m = [];
-  for (const z of iv) { const u = m[m.length - 1]; if (u && z[0] < u[1] - 0.01) u[1] = Math.max(u[1], z[1]); else m.push([...z]); }
-  return m;
+  fl.querySelectorAll(".sb-voce,.descr p").forEach(el => { const q = alto(el); if (q.height < G.H * 0.25) add(q.top, q.bottom); });
+  return {Z: unisci(iv), L: unisci(righe)};
 }
-// riempie le colonne con le capacità date; restituisce i pezzi [inizio, fine]
-function riempi(Z, T, s, capacita){
-  const pezzi = [];
+// riempie le colonne con le capacità date; restituisce i pezzi [inizio, fine] e quanti tagli sono stati forzati
+function riempi(Z, L, T, s, capacita){
+  const pezzi = []; let forzati = 0;
   for (let i = 0; s < T - 0.5 && i < 60; i++) {
     const cap = capacita(i);
     let y = s + cap;
     if (y >= T - 0.5) { pezzi.push([s, T]); break; }
     const z = Z.find(([a, b]) => a < y && y < b);
     if (z) y = z[0];
-    if (y <= s + 1) y = s + cap; // un blocco più alto di una colonna: si taglia per forza
+    if (y <= s + 1) { // un blocco più alto della colonna: si spezza, ma sempre tra due righe
+      forzati++; y = s + cap;
+      const l = L.find(([a, b]) => a < y && y < b);
+      if (l && l[0] > s + 1) y = l[0];
+    }
     pezzi.push([s, y]);
     const nx = Z.find(([, b]) => b > y + 0.5);
     if (!nx) break;
     s = Math.max(y, nx[0]);
   }
+  pezzi.forzati = forzati;
   return pezzi;
 }
 function impagina(fs, G, html){
   misura.style.setProperty("--fs", fs + "pt");
   misura.innerHTML = `<div class="flusso c${G.ncol}" style="width:${G.W}px">${html}</div>`;
-  const fl = misura.firstChild, Z = zone(fl, fs, G);
+  const fl = misura.firstChild, {Z, L} = zone(fl, fs, G);
   const T = Z.length ? Z[Z.length - 1][1] : 0, s0 = Z.length ? Z[0][0] : 0;
   const capPag = i => (i < G.ncol ? G.H1 : G.H);
-  let pezzi = riempi(Z, T, s0, capPag);
+  let pezzi = riempi(Z, L, T, s0, capPag);
   // ultimo foglio: colonne bilanciate (stessa altezza circa), come nei manuali
   const nPag = Math.max(1, Math.ceil(pezzi.length / G.ncol)), primo = (nPag - 1) * G.ncol;
   if (G.ncol > 1 && pezzi.length > primo) {
     const sL = pezzi[primo][0], capMax = capPag(primo);
+    // altezza più bassa che fa stare il resto nelle colonne senza tagli forzati in più
+    const base = riempi(Z, L, T, sL, () => capMax).forzati;
+    const va = c => { const x = riempi(Z, L, T, sL, () => c); return x.length <= G.ncol && x.forzati <= base; };
     let lo = (T - sL) / G.ncol, hi = capMax;
-    for (let k = 0; k < 18; k++) { const c = (lo + hi) / 2; if (riempi(Z, T, sL, () => c).length <= G.ncol) hi = c; else lo = c; }
-    pezzi = pezzi.slice(0, primo).concat(riempi(Z, T, sL, () => hi));
+    for (let k = 0; k < 18; k++) { const c = (lo + hi) / 2; if (va(c)) hi = c; else lo = c; }
+    pezzi = pezzi.slice(0, primo).concat(riempi(Z, L, T, sL, () => hi));
   }
   return pezzi;
 }
@@ -871,7 +891,11 @@ $("#dlg-ok").addEventListener("click", () => {
   const x = $("#dlg-testo").value; if (!x.trim()) return dlg.close();
   const img = S.img, pos = S.imgPos, alt = S.imgAlt;
   S = Object.assign(analizza(x), {img, imgPos:pos, imgAlt:alt});
-  dlg.close(); riempiForm(); salva(); disegna();
+  const lingua = S._lingua; delete S._lingua;
+  dlg.close();
+  // la scheda prende la lingua del testo incollato, così le etichette non restano mescolate
+  if (lingua !== lang) { lang = lingua; try { localStorage.setItem(CHIAVE_LINGUA, lang); } catch {} salva(); applicaLingua(); }
+  else { riempiForm(); salva(); disegna(); }
 });
 
 /* ================= Lettura di un blocco statistiche incollato (italiano o inglese) ================= */
@@ -887,7 +911,8 @@ const PAROLE = {
 };
 function analizza(testo){
   const s = vuoto();
-  const P = /\bHP\s+\d/.test(testo) || /\bAC\s+\d/.test(testo) ? PAROLE.en : PAROLE.it;
+  const inglese = /\bHP\s+\d/.test(testo) || /\bAC\s+\d/.test(testo), P = inglese ? PAROLE.en : PAROLE.it;
+  s._lingua = inglese ? "en" : "it";
   let righe = testo.replace(/\r/g, "").replace(/[−–]/g, "-").replace(/ /g, " ")
     .split("\n").map(r => r.trim());
   // unisce le parole spezzate a fine riga con il trattino ("Suc-" + "cesso")
@@ -927,7 +952,7 @@ function analizza(testo){
     else if (ult) campi[ult] += " " + r;
   });
   ["velocita","vuln","res","imm","equip","lingue"].forEach(k => { if (campi[k]) s[k] = campi[k]; });
-  if (campi.sensi) s.sensi = campi.sensi.split(/;\s*/).filter(x => !P.pp.test(x)).join("; ");
+  if (campi.sensi) s.sensi = campi.sensi.split(/[;,]\s*/).filter(x => !P.pp.test(x.trim())).join(", ");
   if (campi.abil) {
     const extra = [];
     campi.abil.split(/,\s*/).forEach(x => {
