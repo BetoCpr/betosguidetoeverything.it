@@ -549,7 +549,9 @@ function htmlScheda(){
   h += riga(L.abil, abil.join(", "));
   h += riga(L.vuln, S.vuln) + riga(L.res, S.res) + riga(L.imm, S.imm) + riga(L.equip, S.equip);
   // nei manuali italiani la percezione passiva viene prima, in quelli inglesi dopo
-  const pp = `${L.pp} ${percPassiva()}`, altri = S.sensi.trim();
+  const pp = `${L.pp} ${percPassiva()}`;
+  // una percezione passiva scritta a mano si ignora: viene già calcolata
+  const altri = S.sensi.split(/[;,]\s*/).map(x => x.trim()).filter(x => x && !/^(percezione passiva|passive perception)/i.test(x)).join(", ");
   h += riga(L.sensi, altri ? (lang === "en" ? `${altri}; ${pp}` : `${pp}; ${altri}`) : pp);
   h += riga(L.lingue, S.lingue || "—");
   h += `<p class="sb-riga"><b>${L.gs}</b> ${esc(S.gs)} (${L.pe} ${esc(pe())}; ${L.bc} ${segno(bc())})</p></div>`;
