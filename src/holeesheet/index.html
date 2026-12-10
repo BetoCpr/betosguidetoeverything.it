@@ -116,6 +116,10 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   font-family:Karla,Arial,sans-serif;color:#1d1a2a;font-size:var(--fs,10pt);line-height:1.3;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
+.pagina{position:relative}
+.pagina .filigrana{position:absolute;right:12mm;bottom:3.5mm;display:flex;align-items:center;gap:2.5mm;opacity:.35;pointer-events:none}
+.pagina .filigrana img{display:block;height:6.5mm;width:auto}
+.pagina .crediti{position:absolute;left:12mm;bottom:4.2mm;max-width:130mm;font:italic 6.5pt/1.2 Karla,Arial,sans-serif;color:#6b6680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pagina .img-alto{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
 .pagina .img-alto img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .pagine{width:210mm;display:flex;flex-direction:column;gap:8mm}
@@ -275,6 +279,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
       </label>
       <label><span data-t="fAlt"></span> <span id="c-imgalt"></span><input type="range" name="imgAlt" min="15" max="60" step="1"></label>
     </div>
+    <label><span data-t="fCrediti"></span><input type="text" name="imgCrediti" data-tp="pCrediti"></label>
     <label class="check"><input type="checkbox" name="imgMolt"> <span data-t="fMolt"></span></label>
     <button class="btn piccolo pericolo" type="button" id="b-img-via" data-t="togliImg"></button>
   </fieldset>
@@ -337,7 +342,7 @@ it: {
   aiuto:"<li>Le etichette <i>Tiro per colpire in mischia:</i>, <i>Colpito:</i>, <i>Tiro salvezza su Destrezza:</i>, <i>Fallimento:</i>, <i>Successo:</i>, <i>Innesco:</i>, <i>Risposta:</i> vanno in corsivo da sole.</li><li><code>*corsivo*</code> e <code>**grassetto**</code>; riga vuota = nuovo paragrafo.</li><li>Calcoli automatici dalle caratteristiche: <code>{tpc:for}</code> → bonus al tiro per colpire (+4), <code>{cd:car}</code> → CD (8 + BC + mod), <code>{mod:des}</code> → modificatore, <code>{danni:1d4+for}</code> → 4 (1d4 + 2).</li>",
   pVoceNome:"Nome (es. Artiglio)", pVoceTesto:"Testo", su:"Su", giu:"Giù", togli:"Togli", aggiungi:"+ Aggiungi a", intro:"Introduzione", pIntro:"Usi delle azioni leggendarie: 3 (4 nella tana)…",
   lImg:"Immagine", fImg:"Immagine del mostro", fPos:"Posizione", oAlto:"In alto, a tutta pagina", oCol:"Nella colonna, prima della scheda", oDopo:"Nella colonna, dopo la scheda",
-  fAlt:"Altezza (se in alto):", togliImg:"Togli immagine", fMolt:"Fondi l’immagine col foglio (effetto moltiplica: il bianco sparisce)", su:"Torna su",
+  fAlt:"Altezza (se in alto):", togliImg:"Togli immagine", fCrediti:"Crediti dell’immagine (autore, fonte, licenza)", pCrediti:"es. Mario Rossi, ArtStation, CC BY 4.0", crediti:"Immagine:", fMolt:"Fondi l’immagine col foglio (effetto moltiplica: il bianco sparisce)", su:"Torna su",
   legale:"Holee Sheet è uno strumento amatoriale non ufficiale di Beto’s Guide to Everything, non approvato né sponsorizzato da Wizards of the Coast. Compatibile con la 5.5e (edizione 2024).<br>Include materiale tratto dal <a href=\"https://www.dndbeyond.com/srd\" target=\"_blank\" rel=\"noopener\">System Reference Document 5.2.1</a> (“SRD 5.2.1”) di Wizards of the Coast LLC. L’SRD 5.2.1 è concesso in licenza <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\" target=\"_blank\" rel=\"noopener\">Creative Commons Attribution 4.0 International</a>.",
   lDescr:"Descrizione", fTitolo:"Titolo", pDescrTit:"Descrizione", fDescr:"Testo (storia, comportamento, consigli per il DM)",
   lImp:"Impaginazione", fCol:"Colonne", oDue:"Due", oUna:"Una", fTesto:"Testo", oAuto:"Dimensione automatica", oScelgo:"Scelgo io", fDim:"Dimensione:",
@@ -369,7 +374,7 @@ en: {
   aiuto:"<li>The labels <i>Melee Attack Roll:</i>, <i>Hit:</i>, <i>Dexterity Saving Throw:</i>, <i>Failure:</i>, <i>Success:</i>, <i>Trigger:</i>, <i>Response:</i> are italicized automatically.</li><li><code>*italic*</code> and <code>**bold**</code>; empty line = new paragraph.</li><li>Automatic math from the abilities: <code>{atk:str}</code> → attack bonus (+4), <code>{dc:cha}</code> → DC (8 + PB + mod), <code>{mod:dex}</code> → modifier, <code>{dmg:1d4+str}</code> → 4 (1d4 + 2).</li>",
   pVoceNome:"Name (e.g. Claw)", pVoceTesto:"Text", su:"Up", giu:"Down", togli:"Remove", aggiungi:"+ Add to", intro:"Introduction", pIntro:"Legendary Action Uses: 3 (4 in Lair)…",
   lImg:"Image", fImg:"Monster image", fPos:"Position", oAlto:"On top, full width", oCol:"In the column, before the stat block", oDopo:"In the column, after the stat block",
-  fAlt:"Height (if on top):", togliImg:"Remove image", fMolt:"Blend the image with the paper (multiply: white disappears)", su:"Back to top",
+  fAlt:"Height (if on top):", togliImg:"Remove image", fCrediti:"Image credits (artist, source, license)", pCrediti:"e.g. Jane Doe, ArtStation, CC BY 4.0", crediti:"Image:", fMolt:"Blend the image with the paper (multiply: white disappears)", su:"Back to top",
   legale:"Holee Sheet is an unofficial fan tool by Beto’s Guide to Everything, not approved or endorsed by Wizards of the Coast. Compatible with 5.5e (2024 edition).<br>This work includes material from the <a href=\"https://www.dndbeyond.com/srd\" target=\"_blank\" rel=\"noopener\">System Reference Document 5.2.1</a> (“SRD 5.2.1”) by Wizards of the Coast LLC. The SRD 5.2.1 is licensed under the <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\" target=\"_blank\" rel=\"noopener\">Creative Commons Attribution 4.0 International License</a>.",
   lDescr:"Description", fTitolo:"Title", pDescrTit:"Description", fDescr:"Text (lore, behavior, tips for the DM)",
   lImp:"Layout", fCol:"Columns", oDue:"Two", oUna:"One", fTesto:"Text", oAuto:"Automatic size", oScelgo:"Let me choose", fDim:"Size:",
@@ -439,7 +444,7 @@ function vuoto(){
   return {v:1, nome:"", tipo:"", ca:"", iniz:"des", inizMan:"", pfDadi:"", pfMan:"", velocita:"",
     car, gs:"1", peMan:"", abil:{}, abilExtra:"", vuln:"", res:"", imm:"", equip:"", sensi:"", lingue:"",
     sez:{tratti:[],azioni:[],bonus:[],reazioni:[],legg:[]}, leggIntro:"",
-    img:"", imgPos:"alto", imgAlt:35, imgMolt:true, descrTitolo:"", descr:"", colonne:"2", testo:"auto", testoMan:9};
+    img:"", imgPos:"alto", imgAlt:35, imgMolt:true, imgCrediti:"", descrTitolo:"", descr:"", colonne:"2", testo:"auto", testoMan:9};
 }
 function carica(){
   try { const s = JSON.parse(localStorage.getItem(CHIAVE)); return s && s.v ? Object.assign(vuoto(), s) : null; } catch { return null; }
@@ -639,6 +644,7 @@ function impagina(fs, G, html){
   return pezzi;
 }
 
+const FILIGRANA = `<div class="filigrana" aria-hidden="true"><img src="filigrana-beto.svg" alt=""><img src="filigrana-holee.svg" alt=""></div>`;
 function disegna(){
   const G = geometria(), html = htmlFlusso();
   misura.lang = lang;
@@ -656,7 +662,8 @@ function disegna(){
   for (let p = 0; p < nPag; p++) {
     const colonne = pezzi.slice(p * G.ncol, (p + 1) * G.ncol).map(([a, b]) =>
       `<div class="col" style="width:${G.W}px;height:${Math.ceil(b - a)}px"><div class="flusso c${G.ncol}" style="width:${G.W}px;top:${-a}px">${html}</div></div>`).join("");
-    h += `<div class="pagina">${p === 0 ? imgAlto : ""}<div class="cols">${colonne}</div></div>`;
+    const crediti = p === 0 && S.img && S.imgCrediti.trim() ? `<p class="crediti">${t("crediti")} ${esc(S.imgCrediti.trim())}</p>` : "";
+    h += `<div class="pagina">${p === 0 ? imgAlto : ""}<div class="cols">${colonne}</div>${crediti}${FILIGRANA}</div>`;
   }
   pagine.style.setProperty("--fs", fs + "pt");
   pagine.innerHTML = h;
@@ -836,6 +843,7 @@ $("#b-jpeg").addEventListener("click", async e => {
     disegna(); if (document.fonts) await document.fonts.ready;
     // circa 240 dpi su A4: 1984 × 2806 pixel
     const fogli = [...pagine.querySelectorAll(".pagina")];
+    $("#scala").style.transform = "none"; // la cattura va fatta a grandezza reale, non in scala
     for (let i = 0; i < fogli.length; i++) { // un JPEG per foglio
       const url = await modernScreenshot.domToJpeg(fogli[i], {scale: 2.5, quality: 0.92, backgroundColor: "#ffffff", style: {boxShadow: "none"}});
       const a = document.createElement("a"); a.href = url; a.download = nomeFile() + (fogli.length > 1 ? `-${i + 1}` : "") + ".jpg";
@@ -843,6 +851,7 @@ $("#b-jpeg").addEventListener("click", async e => {
       if (i < fogli.length - 1) await new Promise(r => setTimeout(r, 400));
     }
   } catch (err) { console.error(err); alert(t("jpegErr")); }
+  scala();
   b.disabled = false; b.textContent = t("jpeg");
 });
 $("#b-apri").addEventListener("click", () => $("#f-apri").click());
