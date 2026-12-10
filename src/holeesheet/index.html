@@ -107,6 +107,15 @@ dialog::backdrop{background:rgba(20,10,40,.45)}
 dialog h2{margin:0 0 .5rem;font:600 1.2rem Oswald,sans-serif}
 dialog textarea{width:100%;min-height:50vh;font-size:.9rem}
 dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
+#arch .barra-arch{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+#arch input[type=search]{flex:1 1 12rem;border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem}
+#arch ul{list-style:none;margin:0;padding:0;max-height:60vh;overflow:auto;border-top:1px solid var(--line)}
+#arch li{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;padding:.5rem .2rem;border-bottom:1px solid var(--line)}
+#arch li.attuale{background:#f4f1fc}
+#arch li .nm{flex:1 1 12rem;min-width:0}
+#arch li .nm b{display:block;font-family:Oswald,sans-serif;font-weight:500}
+#arch li .nm small{color:var(--muted)}
+#arch .vuoto-arch{color:var(--muted);padding:1rem 0}
 
 /* ---------- Anteprima: il foglio A4 ---------- */
 .scala-box{overflow:hidden}
@@ -192,11 +201,12 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 <nav class="comandi"><div class="dentro">
   <button class="btn primario" id="b-stampa" type="button" data-t="stampa"></button>
   <button class="btn" id="b-jpeg" type="button" data-t="jpeg"></button>
+  <button class="btn" id="b-archivio" type="button" data-t="archivio"></button>
   <button class="btn" id="b-incolla" type="button" data-t="incolla"></button>
   <button class="btn" id="b-salva" type="button" data-t="salva"></button>
   <button class="btn" id="b-apri" type="button" data-t="apri"></button>
   <button class="btn" id="b-esempio" type="button" data-t="esempio"></button>
-  <button class="btn pericolo" id="b-nuovo" type="button" data-t="nuovo"></button>
+  <button class="btn" id="b-nuovo" type="button" data-t="nuovo"></button>
   <input type="file" id="f-apri" accept=".json,application/json" hidden>
 </div></nav>
 
@@ -314,6 +324,20 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 <footer class="legale"><p data-th="legale"></p></footer>
 <button class="su" id="b-su" type="button" data-ta="su">↑</button>
 
+<dialog id="arch">
+  <h2 data-t="archivio"></h2>
+  <div class="barra-arch">
+    <input type="search" id="arch-cerca" data-tp="pCerca">
+    <button class="btn primario" type="button" id="arch-nuovo" data-t="nuovo"></button>
+    <button class="btn" type="button" id="arch-esporta" data-t="esportaArch"></button>
+    <button class="btn" type="button" id="arch-importa" data-t="importaArch"></button>
+    <input type="file" id="f-arch" accept=".json,application/json" hidden>
+  </div>
+  <ul id="arch-lista"></ul>
+  <p class="info" data-t="iArch"></p>
+  <div class="azioni"><button class="btn" type="button" id="arch-chiudi" data-t="chiudi"></button></div>
+</dialog>
+
 <dialog id="dlg">
   <h2 data-t="dTit"></h2>
   <p class="info" style="margin:0 0 .5rem" data-t="dInfo"></p>
@@ -350,6 +374,12 @@ it: {
   iStampa:"Stampa: scegli “Salva come PDF” oppure la stampante, formato A4, margini “Nessuno”, con la grafica di sfondo attiva. La scheda resta salvata in questo browser.",
   dTit:"Incolla il testo di un mostro", dInfo:"Incolla un blocco statistiche nel formato del Manuale dei Mostri 2024 (in italiano o in inglese): nome, tipo, CA, PF, caratteristiche, Tratti, Azioni… L’app prova a riempire i campi da sola: controlla poi il risultato. Sostituisce la scheda attuale, immagine esclusa.",
   annulla:"Annulla", importa:"Importa",
+  archivio:"Archivio", pCerca:"Cerca per nome…", esportaArch:"Esporta archivio", importaArch:"Importa archivio", chiudi:"Chiudi",
+  iArch:"Le schede restano salvate in questo browser, su questo dispositivo. Ogni tanto usa “Esporta archivio” per tenerne una copia: se cancelli i dati del browser, l’archivio si perde.",
+  archVuoto:"Nessun mostro trovato.", aApri:"Apri", aDuplica:"Duplica", aRinomina:"Rinomina", aElimina:"Elimina", attuale:"(aperta ora)",
+  copia:"copia", nuovoNome:"Nuovo nome:", confElimina:"Eliminare “{x}” dall’archivio? Non si può annullare.",
+  archImportato:"Importati {x} mostri.", archNo:"Questo file non è un archivio né una scheda di Holee Sheet.", archErr:"Il browser non permette l’archivio (navigazione privata?): le schede non vengono salvate.",
+  aggiornata:"modificata il",
   media:"Media", dadiAiuto:"Scrivi i dadi come 5d6 o 4d8+4", bc:"BC", pe:"PE",
   confTogli:"Togliere “{x}”?", questaVoce:"questa voce", confNuovo:"Cancellare la scheda attuale e ricominciare? Se ti serve, prima usa “Salva file”.",
   confEsempio:"Caricare l’esempio al posto della scheda attuale?", noFile:"Questo file non è una scheda di Holee Sheet.",
@@ -382,6 +412,12 @@ en: {
   iStampa:"Printing: choose “Save as PDF” or your printer, A4 paper, margins “None”, with background graphics on. The sheet stays saved in this browser.",
   dTit:"Paste a monster’s text", dInfo:"Paste a stat block in the 2024 Monster Manual format (English or Italian): name, type, AC, HP, abilities, Traits, Actions… The app tries to fill in the fields: check the result afterwards. It replaces the current sheet, except for the image.",
   annulla:"Cancel", importa:"Import",
+  archivio:"Library", pCerca:"Search by name…", esportaArch:"Export library", importaArch:"Import library", chiudi:"Close",
+  iArch:"Sheets are saved in this browser, on this device. Use “Export library” now and then to keep a copy: if you clear the browser data, the library is lost.",
+  archVuoto:"No monsters found.", aApri:"Open", aDuplica:"Duplicate", aRinomina:"Rename", aElimina:"Delete", attuale:"(open now)",
+  copia:"copy", nuovoNome:"New name:", confElimina:"Delete “{x}” from the library? This can’t be undone.",
+  archImportato:"Imported {x} monsters.", archNo:"This file is not a Holee Sheet library or sheet.", archErr:"This browser doesn’t allow the library (private browsing?): sheets are not being saved.",
+  aggiornata:"edited",
   media:"Average", dadiAiuto:"Write the dice as 5d6 or 4d8+4", bc:"PB", pe:"XP",
   confTogli:"Remove “{x}”?", questaVoce:"this entry", confNuovo:"Delete the current sheet and start over? If you need it, use “Save file” first.",
   confEsempio:"Load the example instead of the current sheet?", noFile:"This file is not a Holee Sheet.",
@@ -450,11 +486,43 @@ function vuoto(){
 function carica(){
   try { const s = JSON.parse(localStorage.getItem(CHIAVE)); return s && s.v ? Object.assign(vuoto(), s) : null; } catch { return null; }
 }
-let S = carica() || esempio();
+const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const caricata = carica();
+let S = caricata || esempio();
+if (!S.id) S.id = nuovoId();
 let avvisoMemoria = false;
+
+/* ---------- Archivio dei mostri (IndexedDB: regge anche le immagini) ---------- */
+const DB = new Promise(ok => {
+  try {
+    const r = indexedDB.open("holee-sheet", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("mostri", {keyPath: "id"});
+    r.onsuccess = () => ok(r.result); r.onerror = () => ok(null);
+  } catch { ok(null); }
+});
+async function archivio(modo, fn){
+  const db = await DB; if (!db) throw new Error("no db");
+  return new Promise((ok, ko) => {
+    const tr = db.transaction("mostri", modo), req = fn(tr.objectStore("mostri"));
+    tr.oncomplete = () => ok(req ? req.result : undefined); tr.onerror = () => ko(tr.error);
+  });
+}
+const pulito = x => { const d = Object.assign({}, x); delete d._fs; return d; };
+const voce = x => ({id: x.id, aggiornato: Date.now(), dati: pulito(x)});
+let timerArch, inAttesa = null, archOk = true;
+function scriviArchivio(){
+  clearTimeout(timerArch); const copia = inAttesa; inAttesa = null;
+  if (!copia) return Promise.resolve();
+  return archivio("readwrite", st => st.put(copia)).then(() => { archOk = true; }).catch(() => { archOk = false; });
+}
+function salvaArchivio(){ inAttesa = voce(S); clearTimeout(timerArch); timerArch = setTimeout(scriviArchivio, 400); }
+window.addEventListener("pagehide", scriviArchivio);
 function salva(){
-  try { localStorage.setItem(CHIAVE, JSON.stringify(S)); avvisoMemoria = false; }
-  catch { avvisoMemoria = true; }
+  let locale = true;
+  try { localStorage.setItem(CHIAVE, JSON.stringify(pulito(S))); } catch { locale = false; try { localStorage.removeItem(CHIAVE); } catch {} }
+  try { localStorage.setItem(CHIAVE + "-id", S.id); } catch {}
+  salvaArchivio();
+  avvisoMemoria = !locale && !archOk;
 }
 
 /* ================= Calcoli ================= */
@@ -849,8 +917,10 @@ $("#b-img-via").addEventListener("click", () => { S.img = ""; mostraImg(); cambi
 /* ---------- Comandi ---------- */
 const nomeFile = () => (S.nome.trim() || t("mostro")).replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase();
 $("#b-stampa").addEventListener("click", () => { disegna(); window.print(); });
-$("#b-nuovo").addEventListener("click", () => { if (!confirm(t("confNuovo"))) return; S = vuoto(); riempiForm(); salva(); disegna(); });
-$("#b-esempio").addEventListener("click", () => { if (!confirm(t("confEsempio"))) return; S = esempio(); riempiForm(); salva(); disegna(); });
+// le schede vecchie restano nell'archivio: "Nuova" ed "Esempio" ne creano una in più
+function apriScheda(dati){ scriviArchivio(); S = Object.assign(vuoto(), dati); if (!S.id) S.id = nuovoId(); riempiForm(); salva(); disegna(); }
+$("#b-nuovo").addEventListener("click", () => apriScheda({id: nuovoId()}));
+$("#b-esempio").addEventListener("click", () => apriScheda(Object.assign(esempio(), {id: nuovoId()})));
 $("#b-salva").addEventListener("click", () => {
   const dati = Object.assign({}, S); delete dati._fs;
   const a = document.createElement("a");
@@ -881,7 +951,7 @@ $("#b-apri").addEventListener("click", () => $("#f-apri").click());
 $("#f-apri").addEventListener("change", e => {
   const file = e.target.files[0]; if (!file) return;
   file.text().then(x => {
-    try { const d = JSON.parse(x); if (!d || !d.v) throw 0; S = Object.assign(vuoto(), d); riempiForm(); salva(); disegna(); }
+    try { const d = JSON.parse(x); if (!d || !d.v) throw 0; apriScheda(Object.assign(d, {id: nuovoId()})); }
     catch { alert(t("noFile")); }
     e.target.value = "";
   });
@@ -892,7 +962,7 @@ $("#dlg-annulla").addEventListener("click", () => dlg.close());
 $("#dlg-ok").addEventListener("click", () => {
   const x = $("#dlg-testo").value; if (!x.trim()) return dlg.close();
   const img = S.img, pos = S.imgPos, alt = S.imgAlt;
-  S = Object.assign(analizza(x), {img, imgPos:pos, imgAlt:alt});
+  S = Object.assign(analizza(x), {id:S.id, img, imgPos:pos, imgAlt:alt});
   const lingua = S._lingua; delete S._lingua;
   dlg.close();
   // la scheda prende la lingua del testo incollato, così le etichette non restano mescolate
@@ -1017,7 +1087,87 @@ su.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
+/* ---------- Finestra Archivio ---------- */
+const arch = $("#arch");
+const dataBreve = ms => new Date(ms).toLocaleDateString(lang === "en" ? "en-GB" : "it-IT", {day:"numeric", month:"short", year:"numeric"});
+async function mostraArchivio(){
+  let tutti = [];
+  try { tutti = await archivio("readonly", st => st.getAll()); } catch { $("#arch-lista").innerHTML = `<li class="vuoto-arch">${esc(t("archErr"))}</li>`; return; }
+  const q = $("#arch-cerca").value.trim().toLowerCase();
+  const lista = tutti.filter(v => !q || (v.dati.nome || "").toLowerCase().includes(q)).sort((a, b) => b.aggiornato - a.aggiornato);
+  $("#arch-lista").innerHTML = lista.length ? lista.map(v => {
+    const d = v.dati, att = v.id === S.id;
+    return `<li class="${att ? "attuale" : ""}" data-id="${esc(v.id)}"><span class="nm"><b>${esc(d.nome || t("senzaNome"))} ${att ? `<small>${t("attuale")}</small>` : ""}</b>
+      <small>${esc(d.tipo || "")}${d.tipo ? " · " : ""}${sb().gs} ${esc(d.gs || "")} · ${t("aggiornata")} ${dataBreve(v.aggiornato)}</small></span>
+      <button class="btn piccolo" type="button" data-az="apri">${t("aApri")}</button>
+      <button class="btn piccolo" type="button" data-az="duplica">${t("aDuplica")}</button>
+      <button class="btn piccolo" type="button" data-az="rinomina">${t("aRinomina")}</button>
+      <button class="btn piccolo pericolo" type="button" data-az="elimina">${t("aElimina")}</button></li>`;
+  }).join("") : `<li class="vuoto-arch">${t("archVuoto")}</li>`;
+}
+$("#b-archivio").addEventListener("click", async () => { inAttesa = voce(S); await scriviArchivio(); $("#arch-cerca").value = ""; arch.showModal(); mostraArchivio(); });
+$("#arch-chiudi").addEventListener("click", () => arch.close());
+$("#arch-cerca").addEventListener("input", mostraArchivio);
+$("#arch-nuovo").addEventListener("click", () => { apriScheda({id: nuovoId()}); arch.close(); });
+$("#arch-lista").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-az]"); if (!b) return;
+  const id = b.closest("li").dataset.id;
+  const v = await archivio("readonly", st => st.get(id)); if (!v) return mostraArchivio();
+  const nome = v.dati.nome || t("senzaNome");
+  if (b.dataset.az === "apri") { apriScheda(v.dati); arch.close(); return; }
+  if (b.dataset.az === "duplica") { const d = Object.assign({}, v.dati, {id: nuovoId(), nome: `${nome} (${t("copia")})`}); await archivio("readwrite", st => st.put(voce(d))); }
+  if (b.dataset.az === "rinomina") {
+    const n = prompt(t("nuovoNome"), v.dati.nome || ""); if (n === null) return;
+    if (id === S.id) { S.nome = n; riempiForm(); salva(); disegna(); }
+    await archivio("readwrite", st => st.put(Object.assign(voce(v.dati), {dati: Object.assign({}, v.dati, {nome: n})})));
+  }
+  if (b.dataset.az === "elimina") {
+    if (!confirm(t("confElimina", nome))) return;
+    await archivio("readwrite", st => st.delete(id));
+    if (id === S.id) { // tolta quella aperta: si apre la più recente, o una vuota
+      const resto = (await archivio("readonly", st => st.getAll())).sort((a, b) => b.aggiornato - a.aggiornato);
+      apriScheda(resto.length ? resto[0].dati : {id: nuovoId()});
+    }
+  }
+  mostraArchivio();
+});
+$("#arch-esporta").addEventListener("click", async () => {
+  const tutti = await archivio("readonly", st => st.getAll());
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({holeeArchivio: 1, esportato: new Date().toISOString(), mostri: tutti})], {type:"application/json"}));
+  a.download = `holee-sheet-archivio-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("#arch-importa").addEventListener("click", () => $("#f-arch").click());
+$("#f-arch").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  file.text().then(async x => {
+    try {
+      const d = JSON.parse(x);
+      // un archivio intero, oppure una scheda singola .holee.json
+      const voci = d && Array.isArray(d.mostri) ? d.mostri.filter(v => v && v.id && v.dati && v.dati.v) : d && d.v ? [voce(Object.assign(d, {id: d.id || nuovoId()}))] : null;
+      if (!voci) throw 0;
+      const esistenti = new Map((await archivio("readonly", st => st.getAll())).map(v => [v.id, v]));
+      // a parità di mostro vince la versione modificata più di recente
+      const daScrivere = voci.filter(v => !esistenti.has(v.id) || (v.aggiornato || 0) > esistenti.get(v.id).aggiornato);
+      await archivio("readwrite", st => { daScrivere.forEach(v => st.put(Object.assign({aggiornato: Date.now()}, v))); return null; });
+      alert(t("archImportato", daScrivere.length)); mostraArchivio();
+    } catch { alert(t("archNo")); }
+    e.target.value = "";
+  });
+});
+
 /* ================= Avvio ================= */
+// se nel browser c'è una versione più recente della scheda aperta nell'archivio, si usa quella
+(async () => {
+  try {
+    const id = localStorage.getItem(CHIAVE + "-id");
+    const v = id && await archivio("readonly", st => st.get(id));
+    // la copia veloce nel browser vince; l'archivio serve se quella manca (es. immagine troppo grande)
+    if (v && (!caricata || v.id !== S.id)) { S = Object.assign(vuoto(), v.dati); riempiForm(); disegna(); }
+    salvaArchivio();
+  } catch { archOk = false; }
+})();
 applicaLingua();
 window.addEventListener("resize", scala);
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(disegna);
