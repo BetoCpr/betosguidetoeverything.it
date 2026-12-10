@@ -122,6 +122,9 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .pagina .cols{display:flex;gap:7mm;align-items:flex-start}
 .pagina .col{position:relative;overflow:hidden;flex:0 0 auto}
 .pagina .col > .flusso{position:absolute;left:0}
+/* una colonna sola: stat e CA/Iniziativa non si allargano su tutto il foglio */
+.flusso.c1 .sb-car{max-width:110mm}
+.flusso.c1 .sb-due{max-width:90mm}
 .pagina.misura{position:absolute;left:-10000px;top:0;height:auto;visibility:hidden;box-shadow:none;background:none;padding:0;display:block}
 .pagina .img-col{margin:0 0 .8em;text-align:center}
 .pagina .img-col img{max-width:100%;max-height:150mm;object-fit:contain}
@@ -129,8 +132,8 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .pagina p{margin:0}
 /* titoli con il separatore disegnato a mano sotto */
 .sb-nome,.sb-sez,.descr-tit{font-family:"Happy Times","Times New Roman",serif;color:var(--rosso);break-after:avoid;
-  background:url(separatore.svg) left bottom/100% auto no-repeat;padding-bottom:.32em}
-.sb-nome{font-weight:700;font-size:2.1em;line-height:1.1;margin:0;padding-bottom:.42em}
+  background:url(separatore.svg) left bottom/100% 2.4mm no-repeat;padding-bottom:3.2mm}
+.sb-nome{font-weight:700;font-size:2.1em;line-height:1.1;margin:0;padding-bottom:3.6mm}
 .sb-tipo{font-style:italic;color:#5c5670;margin:.25em 0 .5em .05em;break-after:avoid}
 .sb-testa{break-inside:avoid}
 .sb-riga{margin:.05em 0}
@@ -620,7 +623,7 @@ function riempi(Z, T, s, capacita){
 }
 function impagina(fs, G, html){
   misura.style.setProperty("--fs", fs + "pt");
-  misura.innerHTML = `<div class="flusso" style="width:${G.W}px">${html}</div>`;
+  misura.innerHTML = `<div class="flusso c${G.ncol}" style="width:${G.W}px">${html}</div>`;
   const fl = misura.firstChild, Z = zone(fl, fs, G);
   const T = Z.length ? Z[Z.length - 1][1] : 0, s0 = Z.length ? Z[0][0] : 0;
   const capPag = i => (i < G.ncol ? G.H1 : G.H);
@@ -652,7 +655,7 @@ function disegna(){
   let h = "";
   for (let p = 0; p < nPag; p++) {
     const colonne = pezzi.slice(p * G.ncol, (p + 1) * G.ncol).map(([a, b]) =>
-      `<div class="col" style="width:${G.W}px;height:${Math.ceil(b - a)}px"><div class="flusso" style="width:${G.W}px;top:${-a}px">${html}</div></div>`).join("");
+      `<div class="col" style="width:${G.W}px;height:${Math.ceil(b - a)}px"><div class="flusso c${G.ncol}" style="width:${G.W}px;top:${-a}px">${html}</div></div>`).join("");
     h += `<div class="pagina">${p === 0 ? imgAlto : ""}<div class="cols">${colonne}</div></div>`;
   }
   pagine.style.setProperty("--fs", fs + "pt");
