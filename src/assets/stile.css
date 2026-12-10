@@ -229,6 +229,47 @@ a.copertina-uscita:hover img{opacity:.9}
   .u-bandiera{display:inline}
 }
 
+/* Compendio: creazione mostri (tabella per GS nello stile della vecchia tabella di Beto) */
+.gs-scorre{border-bottom:10px solid var(--viola);border-radius:0 0 6px 6px}
+.gs-filigrana{position:relative;min-width:33rem}
+.gs-filigrana::after{content:"";position:absolute;inset:4.5rem 6% 2rem;background:url(/assets/img/filigrana-beto.svg) center/contain no-repeat;opacity:.09;pointer-events:none}
+.tabella-gs{width:100%;border-collapse:collapse;font:500 .95rem/1.15 var(--titoli);text-align:center;color:#3a3a3a;font-variant-numeric:tabular-nums}
+.tabella-gs thead th{background:#3d3d3d;color:#fff;font:600 .8rem/1.1 var(--titoli);text-transform:uppercase;letter-spacing:.02em;padding:.8rem .35rem;vertical-align:middle}
+.tabella-gs thead th:nth-child(even){background:var(--viola)}
+.tabella-gs abbr{text-decoration:none;border:0}
+.tabella-gs tbody th,.tabella-gs td{padding:.45rem .35rem;border-bottom:2px solid #9a9a9a}
+.tabella-gs tbody th{font-weight:600;background:#e6e6e6;white-space:nowrap}
+.tabella-gs td:nth-child(odd){background:#ececec}
+.tabella-gs td:nth-child(even){background:#f6f6f6}
+.tabella-gs strong{font-weight:600}
+.tabella-gs small{display:block;font:400 .72rem/1.2 var(--titoli);color:#77737f;white-space:nowrap}
+.tabella-gs sup{font-size:.62rem;color:var(--accento);margin-left:.1rem}
+.tabella-gs tbody th{position:sticky;left:0;z-index:1}
+.gs-suggerimento{display:none;font-size:.82rem;color:var(--muted);margin:-.3rem 0 .5rem}
+@media (max-width:700px){.gs-suggerimento{display:block}}
+.bollino{display:inline-block;vertical-align:middle;padding:.2rem .55rem;border-radius:999px;font:600 .68rem/1.2 var(--titoli);text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#3d3d3d}
+.bollino-casa{background:var(--accento)}
+.bollino-mm{background:#3d3d3d}
+.bollino-calcolo{background:#7a7585}
+.riquadro-app{padding:1rem 1.1rem;border:2px solid #1a868f;border-radius:6px}
+.riquadro-app .pulsante{background:#1a868f;color:#fff;margin-top:.6rem}
+.riquadro-app .pulsante:hover{background:#136a71}
+.licenza{font-size:.85rem;color:var(--muted)}
+.tabella-mostri{table-layout:auto}
+.tabella-mostri th:nth-child(n){width:auto}
+.tabella-mostri td:first-child{font-weight:600;white-space:nowrap}
+.tabella-scorre:has(.tabella-mostri){container-type:inline-size;overflow-x:visible}
+@container (max-width:560px){
+  .tabella-mostri,.tabella-mostri tbody,.tabella-mostri tr{display:block;width:auto}
+  .tabella-mostri thead{display:none}
+  .tabella-mostri tr{display:flex;flex-wrap:wrap;gap:.15rem .9rem;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .tabella-mostri tr:nth-child(even){background:#faf9fc}
+  .tabella-mostri td{display:block;padding:0;border:0;background:none!important}
+  .tabella-mostri td:first-child,.tabella-mostri td:not([data-etichetta]){flex:1 0 100%}
+  .tabella-mostri td:not([data-etichetta]):not(:first-child){font-size:.88rem;color:#6b6478;margin-top:.2rem}
+  .tabella-mostri td[data-etichetta]::before{content:attr(data-etichetta) ": ";font:600 .8rem/1 var(--titoli);color:var(--accento)}
+}
+
 /* ---------- Footer ---------- */
 .piede{margin-top:2rem}
 .fascia{background:var(--viola-scuro) url(/assets/img/fascia-dadi.webp) center/auto 100% repeat-x;min-height:13.25rem;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
