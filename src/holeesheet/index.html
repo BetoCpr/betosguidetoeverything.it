@@ -212,6 +212,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 <nav class="comandi"><div class="dentro">
   <button class="btn primario" id="b-stampa" type="button" data-t="stampa"></button>
   <button class="btn" id="b-jpeg" type="button" data-t="jpeg"></button>
+  <button class="btn" id="b-foundry" type="button" data-t="foundry"></button>
   <button class="btn" id="b-archivio" type="button" data-t="archivio"></button>
   <button class="btn" id="b-incolla" type="button" data-t="incolla"></button>
   <button class="btn" id="b-salva" type="button" data-t="salva"></button>
@@ -390,7 +391,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 /* ================= Lingue ================= */
 const UI = {
 it: {
-  home:"←", stampa:"Stampa / PDF", jpeg:"Esporta JPEG", incolla:"Incolla testo", salva:"Salva file", apri:"Apri file", esempio:"Esempio", nuovo:"Nuova scheda",
+  home:"←", stampa:"Stampa / PDF", jpeg:"Esporta JPEG", foundry:"Esporta per Foundry VTT", incolla:"Incolla testo", salva:"Salva file", apri:"Apri file", esempio:"Esempio", nuovo:"Nuova scheda",
   lMostro:"Mostro", fNome:"Nome", pNome:"Mephit della polvere", fTipo:"Taglia, tipo e allineamento", pTipo:"Elementale Piccolo, neutrale malvagio",
   fCa:"CA", fIniz:"Iniziativa", oDes:"Destrezza", oBc:"Destrezza + BC", o2bc:"Destrezza + 2 × BC", oMan:"Scrivo io",
   fDadi:"Dadi vita", fPf:"PF (vuoto = calcolati)", pAuto:"automatici", fVel:"Velocità", pVel:"9 m, volo 9 m",
@@ -438,7 +439,7 @@ it: {
   tg_mi:"Minuscola", tg_pi:"Piccola", tg_me:"Media", tg_gr:"Grande", tg_en:"Enorme", tg_ma:"Mastodontica",
 },
 en: {
-  home:"←", stampa:"Print / PDF", jpeg:"Export JPEG", incolla:"Paste text", salva:"Save file", apri:"Open file", esempio:"Example", nuovo:"New sheet",
+  home:"←", stampa:"Print / PDF", jpeg:"Export JPEG", foundry:"Export for Foundry VTT", incolla:"Paste text", salva:"Save file", apri:"Open file", esempio:"Example", nuovo:"New sheet",
   lMostro:"Monster", fNome:"Name", pNome:"Dust Mephit", fTipo:"Size, type and alignment", pTipo:"Small Elemental, Neutral Evil",
   fCa:"AC", fIniz:"Initiative", oDes:"Dexterity", oBc:"Dexterity + PB", o2bc:"Dexterity + 2 × PB", oMan:"I’ll write it",
   fDadi:"Hit Dice", fPf:"HP (empty = calculated)", pAuto:"automatic", fVel:"Speed", pVel:"30 ft., Fly 30 ft.",
@@ -1169,6 +1170,190 @@ function esempio(){
   }
   return s;
 }
+
+/* ================= Esporta per Foundry VTT (attore npc, sistema dnd5e 6.x) ================= */
+const FVTT = {
+  abil: {for:"str", des:"dex", cos:"con", int:"int", sag:"wis", car:"cha"},
+  abilNomi: [["str",/^(forza|strength)/i],["dex",/^(destrezza|dexterity)/i],["con",/^(costituzione|constitution)/i],["int",/^(intelligenza|intelligence)/i],["wis",/^(saggezza|wisdom)/i],["cha",/^(carisma|charisma)/i]],
+  skill: {"Acrobazia":"acr","Addestrare animali":"ani","Arcano":"arc","Atletica":"ath","Furtività":"ste","Indagare":"inv","Inganno":"dec","Intimidire":"itm",
+    "Intrattenere":"prf","Intuizione":"ins","Medicina":"med","Natura":"nat","Percezione":"prc","Persuasione":"per","Rapidità di mano":"slt","Religione":"rel","Sopravvivenza":"sur","Storia":"his"},
+  taglia: [["tiny",/^(minuscol|tiny)/i],["sm",/^(piccol|small)/i],["med",/^(medi[oa]|medium)$/i],["lg",/^(grande|large)$/i],["huge",/^(enorme|huge)$/i],["grg",/^(mastodontic|gargantuan)/i]],
+  tipo: [["aberration",/^aberrazion|^aberration/i],["beast",/^besti|^beast/i],["celestial",/^celestial/i],["construct",/^costrutt|^construct/i],["dragon",/^drag/i],
+    ["elemental",/^elemental/i],["fey",/^follett|^fata|^fey/i],["fiend",/^immond|^fiend/i],["giant",/^gigant|^giant/i],["humanoid",/^umanoid|^humanoid/i],
+    ["monstrosity",/^mostruosit|^monstrosit/i],["ooze",/^melm|^ooze/i],["plant",/^vegetal|^piant|^plant/i],["undead",/^non mort|^undead/i]],
+  danni: [["acid",/acid/i],["bludgeoning",/contundent|bludgeon/i],["cold",/fredd|cold/i],["fire",/fuoco|fire/i],["force",/forza|force/i],["lightning",/fulmin|lightning/i],
+    ["necrotic",/necrotic/i],["piercing",/perforant|piercing/i],["poison",/velen|poison/i],["psychic",/psichic|psychic/i],["radiant",/radiant/i],["slashing",/taglient|slashing/i],["thunder",/tuono|thunder/i]],
+  condizioni: [["blinded",/^(accecat|blinded)/i],["charmed",/^(affascinat|charmed)/i],["deafened",/^(assordat|deafened)/i],["exhaustion",/^(indebolimento|esaurimento|exhaustion)/i],
+    ["frightened",/^(spaventat|frightened)/i],["grappled",/^(afferrat|grappled)/i],["incapacitated",/^(incapacitat|incapacitated)/i],["invisible",/^(invisibil|invisible)/i],
+    ["paralyzed",/^(paralizzat|paralyzed)/i],["petrified",/^(pietrificat|petrified)/i],["poisoned",/^(avvelenat|poisoned)/i],["prone",/^(pron[oa]|prone)$/i],
+    ["restrained",/^(trattenut|restrained)/i],["stunned",/^(stordit|stunned)/i],["unconscious",/^(priv[oa] di sensi|unconscious)/i]],
+  lingue: [["common",/^(comune|common)$/i],["draconic",/^(draconico|draconic)$/i],["dwarvish",/^(nanico|dwarvish)$/i],["elvish",/^(elfico|elvish)$/i],["giant",/^(gigante|giant)$/i],
+    ["gnomish",/^(gnomesco|gnomish)$/i],["goblin",/^goblin$/i],["halfling",/^halfling$/i],["orc",/^(orchesco|orco|orc|orcish)$/i],["sign",/^(linguaggio dei segni( comune)?|common sign language|sign language)$/i],
+    ["abyssal",/^(abissale|abyssal)$/i],["celestial",/^(celestiale|celestial)$/i],["deep",/^(gergo delle profondità|linguaggio delle profondità|deep speech)$/i],
+    ["infernal",/^(infernale|infernal)$/i],["primordial",/^(primordiale|primordial)$/i],["sylvan",/^(silvano|sylvan)$/i],["undercommon",/^(sottocomune|undercommon)$/i],
+    ["druidic",/^(druidico|druidic)$/i],["cant",/^(gergo ladresco|thieves' cant|thieves’ cant)$/i],["aquan",/^aquan$/i],["auran",/^auran$/i],["ignan",/^ignan$/i],["terran",/^terran$/i]],
+  numeri: {un:1,uno:1,una:1,one:1,due:2,two:2,tre:3,three:3,quattro:4,four:4,cinque:5,five:5}
+};
+const fvttId = () => { const c = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; let s = ""; for (let i = 0; i < 16; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };
+const trova = (lista, x) => (lista.find(([, re]) => re.test(x)) || [])[0];
+const piano = x => token(String(x || "")).replace(/\*\*?/g, "").replace(/−/g, "-");
+// distanze sempre in piedi: 1,5 m = 5 ft
+function piedi(n, unita){ n = parseFloat(String(n).replace(",", ".")); if (isNaN(n)) return null; return /^m/i.test(unita || "") ? Math.round(n / 1.5 * 5) : Math.round(n); }
+const reDist = "(\\d+(?:[.,]\\d+)?)\\s*(m\\b|metri|ft\\.?|feet|foot|piedi)";
+function separa(x){ // virgole e punti e virgola fuori dalle parentesi
+  const out = []; let liv = 0, cur = "";
+  for (const ch of String(x || "")) { if (ch === "(") liv++; if (ch === ")") liv--; if ((ch === "," || ch === ";") && liv <= 0) { out.push(cur); cur = ""; } else cur += ch; }
+  out.push(cur); return out.map(s => s.trim()).filter(s => s && !/^[—–-]$/.test(s));
+}
+function fvttTratti(testo, conCondizioni){
+  const r = {dmg: [], cond: [], custom: []};
+  separa(testo).flatMap(p => p.split(/\s+(?:e|and)\s+/i)).forEach(p => {
+    const x = p.trim().replace(/^danni\s+(da\s+)?/i, "").replace(/\s+damage$/i, "").replace(/\.$/, "");
+    if (!x) return;
+    const c = conCondizioni && trova(FVTT.condizioni, x);
+    const d = !c && x.split(/\s+/).length <= 2 && trova(FVTT.danni, x);
+    if (c) r.cond.push(c); else if (d) r.dmg.push(d); else r.custom.push(p.trim());
+  });
+  return r;
+}
+function fvttDanni(testo){ // "4 (1d4 + 2) danni taglienti" -> parti di danno
+  const parti = [], re = /\d+\s*\((\d+)d(\d+)(?:\s*([+-])\s*(\d+))?\)\s*([^.;()]{0,40})/g; let m;
+  while ((m = re.exec(testo))) {
+    const tipo = trova(FVTT.danni, m[5].split(/\b(?:più|plus|e|and|se|if)\b/i)[0]);
+    parti.push({number: +m[1], denomination: +m[2], bonus: m[4] ? (m[3] === "-" ? "-" : "") + m[4] : "", types: tipo ? [tipo] : [],
+      custom: {enabled: false, formula: ""}, scaling: {mode: "", number: 1}, modifiers: []});
+  }
+  return parti;
+}
+function fvttAttivita(testo, attivazione){
+  const base = id => ({_id: id, activation: {type: attivazione || "special", value: 1, override: false},
+    consumption: {scaling: {allowed: false}, spellSlot: true, targets: []}, description: {value: ""}, duration: {units: "inst", concentration: false, override: false},
+    effects: [], flags: {}, sort: 0, uses: {spent: 0, recovery: []}, visibility: {level: {}, requireAttunement: false, requireIdentification: false, requireMagic: false}});
+  const att = testo.match(/(?:Tiro per colpire\s+(in mischia o a distanza|in mischia|a distanza)|(Melee or Ranged|Melee|Ranged)\s+Attack Roll)\s*:\s*([+-]?\d+)/i);
+  if (att) {
+    const tipo = /distanza|^ranged/i.test(att[1] || att[2] || "") && !/mischia|melee/i.test(att[1] || att[2] || "") ? "ranged" : "melee";
+    const portata = testo.match(new RegExp("(?:portata|reach)\\s+" + reDist, "i")), gitt = testo.match(new RegExp("(?:gittata|range)\\s+(\\d+(?:[.,]\\d+)?)(?:\\s*/\\s*(\\d+(?:[.,]\\d+)?))?\\s*(m\\b|metri|ft\\.?|feet|piedi)", "i"));
+    const range = tipo === "melee" && portata ? {value: String(piedi(portata[1], portata[2])), long: null, units: "ft"}
+      : gitt ? {value: String(piedi(gitt[1], gitt[3])), long: gitt[2] ? piedi(gitt[2], gitt[3]) : null, units: "ft"} : {units: "self"};
+    const colpito = testo.split(/\b(?:Colpito|Hit)\s*:/i)[1] || "";
+    const a = Object.assign(base(fvttId()), {type: "attack", attack: {ability: "", bonus: String(parseInt(att[3])), flat: true, critical: {threshold: null}, type: {value: tipo, classification: "weapon"}},
+      damage: {critical: {bonus: ""}, includeBase: false, parts: fvttDanni(colpito.split(/\b(?:Mancato|Miss)\s*:/i)[0])},
+      range: Object.assign({override: true, special: ""}, range), target: {prompt: true, affects: {choice: false}, template: {contiguous: false, stationary: false, units: "ft"}, override: false}});
+    return a;
+  }
+  const ts = testo.match(/(?:Tiro salvezza su\s+(\p{L}+)(?:\s+o\s+(\p{L}+))?|(\p{L}+)(?:\s+or\s+(\p{L}+))?\s+Saving Throw)\s*:\s*(?:CD|DC)\s*(\d+)/iu);
+  if (ts) {
+    const abil = [ts[1] || ts[3], ts[2] || ts[4]].filter(Boolean).map(x => trova(FVTT.abilNomi, x)).filter(Boolean);
+    const fall = (testo.split(/\b(?:Fallimento|Failure)\s*:/i)[1] || "").split(/\b(?:Successo|Success)\s*:/i)[0];
+    const succ = testo.split(/\b(?:Successo|Success)\s*:/i)[1] || "";
+    return Object.assign(base(fvttId()), {type: "save", save: {ability: abil, dc: {calculation: "", formula: ts[5]}, visible: true},
+      damage: {onSave: /metà|dimezzat|half/i.test(succ) ? "half" : "none", parts: fvttDanni(fall)},
+      range: {units: "self", override: false}, target: {prompt: true, affects: {choice: false}, template: {contiguous: false, stationary: false, units: "ft"}, override: false}});
+  }
+  return attivazione ? Object.assign(base(fvttId()), {type: "utility", roll: {prompt: false, visible: false}, range: {units: "self", override: false},
+    target: {prompt: true, affects: {choice: false}, template: {contiguous: false, stationary: false, units: "ft"}, override: false}}) : null;
+}
+function fvttVoce(v, sez){
+  const attivazione = {tratti: "", azioni: "action", bonus: "bonus", reazioni: "reaction", legg: "legendary"}[sez];
+  let nome = (v.nome || "").trim(); const uses = {max: "", spent: 0, recovery: []};
+  const ric = nome.match(/\s*\((?:ricarica|recharge)\s*(\d)(?:\s*[–-]\s*6)?\)/i), gg = nome.match(/\s*\((\d+)\s*\/\s*(?:giorno|day)[^)]*\)/i);
+  if (ric) { uses.max = "1"; uses.recovery = [{period: "recharge", type: "recoverAll", formula: ric[1]}]; nome = nome.replace(ric[0], ""); }
+  else if (gg) { uses.max = gg[1]; uses.recovery = [{period: "day", type: "recoverAll", formula: ""}]; nome = nome.replace(gg[0], ""); }
+  const testo = piano(v.testo), activities = {};
+  const att = fvttAttivita(testo, attivazione) || (uses.max ? fvttAttivita(testo, "special") : null);
+  if (att) { if (uses.max) att.consumption.targets = [{type: "itemUses", target: "", value: "1", scaling: {mode: "", formula: ""}}]; activities[att._id] = att; }
+  return {_id: fvttId(), name: nome || "—", type: "feat", img: att?.type === "attack" ? "icons/svg/sword.svg" : "icons/svg/book.svg",
+    system: {description: {value: paragrafi(v.testo).map(p => `<p>${inline(p)}</p>`).join(""), chat: ""}, source: {custom: "Holee Sheet", rules: "2024"},
+      requirements: "", uses, type: {value: "monster", subtype: ""}, properties: [], activities, identifier: ""},
+    effects: [], flags: {}, folder: null, sort: 0, ownership: {default: 0}};
+}
+function fvttAttore(){
+  const p = pf(), en = lang === "en", tipoTesto = S.tipo.trim();
+  const [sinistra, ...destra] = tipoTesto.split(",");
+  const parole = (sinistra || "").replace(/\([^)]*\)/g, " ").split(/\s+/).filter(Boolean);
+  const taglia = parole.map(w => trova(FVTT.taglia, w)).find(Boolean) || "med";
+  const tipo = parole.map(w => trova(FVTT.tipo, w)).find(Boolean) || (/non morto/i.test(sinistra || "") ? "undead" : "");
+  const sottotipo = ((sinistra || "").match(/\(([^)]*)\)/) || [])[1] || "";
+  const abilities = {}, skills = {};
+  ABIL.forEach(k => abilities[FVTT.abil[k]] = {value: Number(S.car[k].v) || 10, proficient: S.car[k].s ? 1 : 0, max: null, bonuses: {check: "", save: ""}});
+  SKILLS.forEach(sk => skills[FVTT.skill[sk[0]]] = {ability: FVTT.abil[sk[1]], value: S.abil[sk[0]] === "e" ? 2 : S.abil[sk[0]] === "c" ? 1 : 0, bonuses: {check: "", passive: ""}, roll: {min: null, max: null, mode: 0}});
+  // velocità e sensi
+  const speeds = {}; let hover = false; const specialeVel = [];
+  separa(S.velocita).forEach(x => {
+    const m = x.match(new RegExp(reDist, "i")); if (/fluttu|hover/i.test(x)) hover = true;
+    if (!m) { specialeVel.push(x); return; }
+    const k = /vol[oa]|fly/i.test(x) ? "fly" : /nuot|swim/i.test(x) ? "swim" : /scal|climb/i.test(x) ? "climb" : /scav|burrow/i.test(x) ? "burrow" : "walk";
+    speeds[k] = String(piedi(m[1], m[2]));
+  });
+  const ranges = {}, specialeSensi = [];
+  separa(S.sensi).forEach(x => {
+    if (/percezione passiva|passive perception/i.test(x)) return;
+    const m = x.match(new RegExp(reDist, "i"));
+    const k = /scurovision|darkvision/i.test(x) ? "darkvision" : /vista cieca|blindsight/i.test(x) ? "blindsight" : /tellurica|tremorsense/i.test(x) ? "tremorsense" : /vista pura|vista vera|truesight/i.test(x) ? "truesight" : null;
+    if (k && m) ranges[k] = piedi(m[1], m[2]); else specialeSensi.push(x);
+  });
+  // lingue
+  const lv = new Set(), lc = []; const communication = {};
+  separa(S.lingue.replace(/[()]/g, ",")).forEach(x => {
+    const tel = x.match(new RegExp("(?:telepatia|telepathy)\\s+" + reDist, "i"));
+    if (tel) { communication.telepathy = {value: piedi(tel[1], tel[2]), units: "ft"}; return; }
+    if (/^(nessuna|none)$/i.test(x)) return;
+    const k = trova(FVTT.lingue, x); if (k) lv.add(k); else lc.push(x);
+  });
+  if (["aquan","auran","ignan","terran"].some(k => lv.has(k))) lv.delete("primordial");
+  const vuln = fvttTratti(S.vuln, false), res = fvttTratti(S.res, false), imm = fvttTratti(S.imm, true);
+  // azioni leggendarie e resistenza leggendaria
+  const nLegg = (() => { const m = piano(S.leggIntro).match(/(\d+)|\b(un|uno|una|one|due|two|tre|three|quattro|four|cinque|five)\b/i); return m ? (+m[1] || FVTT.numeri[m[2].toLowerCase()]) : (S.sez.legg.length ? 3 : 0); })();
+  const resLegg = S.sez.tratti.map(v => v.nome.match(/(?:resistenza leggendaria|legendary resistance)\s*\((\d+)/i)).find(Boolean);
+  const items = [];
+  SEZIONI.forEach(k => S.sez[k].forEach(v => { if ((v.nome || "").trim() || (v.testo || "").trim()) items.push(fvttVoce(v, k)); }));
+  items.forEach((it, i) => it.sort = (i + 1) * 100000);
+  const bio = (S.descrTitolo.trim() ? `<h2>${esc(S.descrTitolo.trim())}</h2>` : "") + paragrafi(S.descr).map(x => `<p>${inline(x)}</p>`).join("")
+    + (S.img && S.imgCrediti.trim() ? `<p><i>${t("crediti")} ${esc(S.imgCrediti.trim())}</i></p>` : "");
+  const caNum = parseInt(S.ca), hp = parseInt(String(p.valore).replace(/\D/g, "")) || p.media || 1;
+  const dimToken = {tiny: .5, sm: 1, med: 1, lg: 2, huge: 3, grg: 4}[taglia];
+  const ini = iniziativa() - mod("des");
+  return {
+    name: S.nome.trim() || t("senzaNome"), type: "npc", img: "icons/svg/mystery-man.svg",
+    system: {
+      abilities, skills,
+      attributes: {
+        ac: {calcs: ["natural"], flat: isNaN(caNum) ? 10 : caNum, formulas: [], override: null},
+        init: {ability: "dex", roll: {min: null, max: null, mode: 0, bonus: ini ? String(ini) : ""}},
+        hp: {value: hp, max: hp, temp: 0, tempmax: 0, formula: p.dadi.replace(/−/g, "-")},
+        movement: {speeds, units: "ft", hover, special: specialeVel.join(", ")},
+        senses: {ranges, units: "ft", special: specialeSensi.join(", ")}
+      },
+      details: {
+        biography: {value: bio, public: ""}, alignment: destra.join(",").trim(),
+        type: {value: tipo, subtype: sottotipo, swarm: "", custom: tipo ? "" : (sinistra || "").trim()},
+        cr: numGs(S.gs) || ({"0": 0, "1/8": .125, "1/4": .25, "1/2": .5})[S.gs] || 0
+      },
+      traits: {
+        size: taglia,
+        dv: {value: vuln.dmg, custom: vuln.custom.join("; "), bypasses: []},
+        dr: {value: res.dmg, custom: res.custom.join("; "), bypasses: []},
+        di: {value: imm.dmg, custom: imm.custom.join("; "), bypasses: []},
+        ci: {value: imm.cond, custom: ""},
+        languages: {value: [...lv], custom: lc.join("; "), communication}
+      },
+      resources: {legact: {max: nLegg, spent: 0}, legres: {max: resLegg ? +resLegg[1] : 0, spent: 0}, lair: {value: false, initiative: null, inside: false}},
+      source: {custom: "Holee Sheet", rules: "2024", book: "", page: "", license: ""}
+    },
+    prototypeToken: {name: S.nome.trim() || t("senzaNome"), displayName: 20, actorLink: false, disposition: -1, width: dimToken, height: dimToken,
+      bar1: {attribute: "attributes.hp"}, sight: {enabled: !!ranges.darkvision, range: ranges.darkvision || 0, visionMode: ranges.darkvision ? "darkvision" : "basic"}},
+    items, effects: [], folder: null, flags: {"holee-sheet": {lingua: lang}},
+    _stats: {systemId: "dnd5e", systemVersion: "6.1.2", coreVersion: "14.371", createdTime: Date.now(), modifiedTime: Date.now(), lastModifiedBy: null,
+      compendiumSource: null, duplicateSource: null, exportSource: null},
+    ownership: {default: 0}
+  };
+}
+$("#b-foundry").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(fvttAttore(), null, 2)], {type: "application/json"}));
+  a.download = `fvtt-Actor-${nomeFile()}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
 
 /* ---------- Torna su ---------- */
 /* ---------- Telefono: sezioni del modulo a fisarmonica (aperta solo la prima) ---------- */
