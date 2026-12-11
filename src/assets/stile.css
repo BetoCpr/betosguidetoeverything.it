@@ -347,3 +347,16 @@ address{font-style:normal;margin-bottom:.8rem}
 @media (max-width:30rem){
   .piede-colonne{grid-template-columns:1fr}
 }
+
+/* Figure negli articoli e video YouTube leggero (si carica solo al clic, da youtube-nocookie) */
+.testo .figura{margin:1.5rem 0}
+.testo .figura img{display:block;width:100%;height:auto;margin:0}
+.testo .figura figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.video-yt{position:relative;aspect-ratio:16/9;margin:1.2rem 0;background:linear-gradient(135deg,var(--viola-scuro),#1a1030);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:#fff;text-align:center}
+.video-yt::before{content:"";position:absolute;inset:0;background:rgba(10,6,20,.25)}
+.video-yt>*{position:relative}
+.video-yt a{color:#fff}
+.video-yt-play{width:4.5rem;height:4.5rem;border-radius:50%;border:0;background:var(--accento,#613dc1);color:#fff;font-size:1.8rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.video-yt-play:hover,.video-yt-play:focus-visible{transform:scale(1.06)}
+.video-yt-nota{margin:0;padding:0 1rem;font-size:.85rem}
+.video-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

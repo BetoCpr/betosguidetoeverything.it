@@ -18,3 +18,19 @@
     if (e.key === "ArrowRight") { e.preventDefault(); vai(1); }
   });
 })();
+
+// Video YouTube leggero: niente richieste a YouTube finché non si preme play
+(function () {
+  var vv = document.querySelectorAll(".video-yt[data-yt]");
+  Array.prototype.forEach.call(vv, function (v) {
+    var id = v.getAttribute("data-yt");
+    if (!/^[\w-]{6,20}$/.test(id)) return;
+    var link = v.querySelector("a");
+    var url = link ? link.href : "https://www.youtube.com/watch?v=" + id;
+    v.innerHTML = '<button type="button" class="video-yt-play" aria-label="Guarda il video"><span aria-hidden="true">▶</span></button>' +
+      '<p class="video-yt-nota">Il video si carica da YouTube solo quando premi play. <a href="' + url + '" target="_blank" rel="noopener">Oppure guardalo su YouTube</a>.</p>';
+    v.querySelector("button").addEventListener("click", function () {
+      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    });
+  });
+})();
