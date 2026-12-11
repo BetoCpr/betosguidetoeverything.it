@@ -67,7 +67,7 @@ Ultimo aggiornamento: 7 dicembre 2026.
 - `fumble/`: Fu.MBLE pubblicato. **Non modificare `fumble/index.html` a mano**: i sorgenti sono in
   **`fumble-sorgenti/`** (leggi il suo README). Fu.MBLE è escluso dall’elaborazione di Eleventy e viene solo copiato.
 - `holeesheet/`: **Holee Sheet** (builder di schede mostro A4, pagina unica `index.html` + `modern-screenshot.js` per l’export JPEG).
-  Online su `/holeesheet/` dal 9/12/2026 ma **in prova**: volutamente non linkata (menu, `webapp.json`, sitemap) e con `noindex`.
+  Pubblica dall’11/12/2026: in `webapp.json` (banner `assets/img/holeesheet-banner.webp`, di Beto), nella sitemap, senza `noindex`. Provata su Chrome e iPhone.
   Copiata così com’è come Fu.MBLE (passthrough + ignore in `eleventy.config.js`).
 - Le **bozze** (`bozza: true`) non vengono pubblicate affatto (preprocessore in `eleventy.config.js`).
 

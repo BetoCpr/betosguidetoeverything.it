@@ -6,5 +6,13 @@
     "banner": "/assets/img/fumble-banner.webp",
     "descrizione": "Carte Fumble casuali compatibili con la 5.5e (Edizione 2024). In italiano e in inglese.",
     "lingue": "IT · EN"
+  },
+  {
+    "nome": "Holee Sheet",
+    "url": "/holeesheet/",
+    "icona": "/assets/holeesheet-icon.png",
+    "banner": "/assets/img/holeesheet-banner.webp",
+    "descrizione": "Crea schede mostro per D&D 5.5e (edizione 2024), anche generate per GS e ruolo, e stampale su un foglio A4. In italiano e in inglese.",
+    "lingue": "IT · EN"
   }
 ]

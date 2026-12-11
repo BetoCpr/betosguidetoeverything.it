@@ -15,6 +15,7 @@ eleventyExcludeFromCollections: true
   <url><loc>{{ sito.url }}/compendio/</loc></url>
   <url><loc>{{ sito.url }}/privacy/</loc></url>
   <url><loc>{{ sito.url }}/fumble/</loc></url>
+  <url><loc>{{ sito.url }}/holeesheet/</loc></url>
 {#- Categorie: solo quelle che hanno almeno un articolo (le vuote sarebbero pagine senza contenuto) #}
 {%- for c in elenco_categorie.categorie %}
 {%- if collections.articoli | perCategoria(c.nome) | length %}
