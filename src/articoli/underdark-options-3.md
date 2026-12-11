@@ -1,12 +1,12 @@
 ---
-title: "Underdark Options 3: l’Unlight è morta, lunga vita all’Irradiance!"
-description: "Terzo playtest sull’Underdark in quattro mesi: quattro sottoclassi rimaneggiate, l’Unlight cambia nome e un paio di opzioni finiscono in pasto ai funghi. Ecco cosa si salva, cosa sparisce e perché dovrebbe interessarti."
+title: 'Unearthed Arcana - Underdark Options 3: l’Unlight è morta, lunga vita all’Irradiance!'
+description: 'Terzo playtest sull’Underdark in quattro mesi: quattro sottoclassi rimaneggiate, l’Unlight cambia nome e un paio di opzioni finiscono in pasto ai funghi. Ecco cosa si salva, cosa sparisce e perché dovrebbe interessarti.'
 date: 2026-12-11
 categorie:
   - Unearthed Arcana
 evidenza: false
 immagine: /assets/articoli/underdark-options-3-slider.jpg
-immagine_alt: "Una grotta dell’Underdark invasa da funghi giganti, con una cascata di luce bianca al centro"
+immagine_alt: Una grotta dell’Underdark invasa da funghi giganti, con una cascata di luce bianca al centro
 bozza: false
 allegati: []
 ---
@@ -39,8 +39,8 @@ La prima versione era piaciuta, ma correva un po’ troppo: pestava i piedi al D
 
 ### Druido: Circle of Spores (Circolo delle Spore)
 
-Vecchia conoscenza della *Guildmasters’ Guide to Ravnica* (2018), aggiornata al 2024, con tanto di cerimonia di fusione con i miconidi tra le origini possibili.
-Era indeciso tra menare, lanciare incantesimi e fare il negromante. Ha scelto: **mena**. Al 6° livello i cadaveri non si rialzano più: i funghi se li riciclano. Gli zombi di spore salutano e se ne vanno (anche se *animare morti* resta tra gli incantesimi del circolo, per i nostalgici).
+Vecchia conoscenza della _Guildmasters’ Guide to Ravnica_ (2018), aggiornata al 2024, con tanto di cerimonia di fusione con i miconidi tra le origini possibili.
+Era indeciso tra menare, lanciare incantesimi e fare il negromante. Ha scelto: **mena**. Al 6° livello i cadaveri non si rialzano più: i funghi se li riciclano. Gli zombi di spore salutano e se ne vanno (anche se _animare morti_ resta tra gli incantesimi del circolo, per i nostalgici).
 
 ### Mago: Imaskarcanist (Imaskarcanista)
 
@@ -50,7 +50,7 @@ Ora il pedaggio non c’è più.
 
 ## Perché Unlight è diventata Irradiance?
 
-Perché una magia chiamata “non-luce” che fa luce aveva lasciato qualcuno *leggermente* perplesso. Chissà come mai.
+Perché una magia chiamata “non-luce” che fa luce aveva lasciato qualcuno _leggermente_ perplesso. Chissà come mai.
 “Irradiance” rende meglio l’idea di roba radioattiva che ti corrompe e ti muta, e chiarisce che fa danni radiosi.
 
 ## Un minuto di silenzio per i caduti
@@ -68,7 +68,7 @@ Perché una magia chiamata “non-luce” che fa luce aveva lasciato qualcuno *l
 ## E quindi?
 
 Tre playtest in quattro mesi non si fanno per sport. Specie e Ceremorfosi sembrano al sicuro, le sottoclassi più deboli sono state potate e il materiale ha l’aria di essere quasi cotto.
-Di annunci ufficiali non ce ne sono. L’ipotesi che gira, lanciata da [Dungeons & Dragons Fan](https://dungeonsanddragonsfan.com/unearthed-arcana-underdark-options-3-playtest/), è un manuale sull’Underdark verso la fine del 2027. Ipotesi, appunto: nessuna data, nessuna conferma, solo tanti indizi e un po’ di spore nell’aria.
+Di annunci ufficiali non ce ne sono. L’ipotesi che gira, è un manuale sull’Underdark verso la fine del 2027. Ipotesi, appunto: nessuna data, nessuna conferma, solo tanti indizi e un po’ di spore nell’aria.
 
 Il playtest lo trovi qui: **[Unearthed Arcana: Underdark Options 3](https://www.dndbeyond.com/posts/2293-designer-insights-from-unearthed-arcana-underdark)**.
 Dal **17 dicembre** si aprono i sondaggi su D&D Beyond: leggilo, provalo al tavolo e diglielo.
