@@ -251,6 +251,14 @@ a.copertina-uscita:hover img{opacity:.9}
 .bollino-casa{background:var(--accento)}
 .bollino-mm{background:#3d3d3d}
 .bollino-calcolo{background:#7a7585}
+.consigli{list-style:none;counter-reset:consiglio;padding:0;margin:0 0 1.4rem;display:grid;gap:.9rem}
+.consiglio{counter-increment:consiglio;position:relative;padding:1rem 1.1rem 1rem 4rem;background:var(--soft);border-left:5px solid var(--viola)}
+.consiglio::before{content:counter(consiglio);position:absolute;left:1rem;top:.85rem;width:2.1rem;height:2.1rem;border-radius:50%;background:#3d3d3d;color:#fff;font:600 1.15rem/2.1rem var(--titoli);text-align:center}
+.consiglio h3{font:600 1.15rem/1.2 var(--titoli);margin:.15rem 0 .4rem;text-transform:uppercase;letter-spacing:.02em}
+.consiglio p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55}
+.consiglio-nota{font-size:.88rem!important;color:#4a4652;padding-top:.4rem;border-top:1px dashed #cfcbd6}
+@media (max-width:500px){.consiglio{padding-left:1.1rem;padding-top:3.3rem}.consiglio::before{top:.9rem}}
+.riquadro-app p{margin:0}
 .riquadro-app{padding:1rem 1.1rem;border:2px solid #1a868f;border-radius:6px}
 .riquadro-app .pulsante{background:#1a868f;color:#fff;margin-top:.6rem}
 .riquadro-app .pulsante:hover{background:#136a71}
