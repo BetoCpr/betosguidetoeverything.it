@@ -3,15 +3,15 @@ layout: base.njk
 slider: true
 ---
 <h1 class="vh">{{ sito.nome }}</h1>
-{#- Il primo articolo è già nello slider: l'elenco parte dal secondo. Al massimo 5: uno grande e quattro a due colonne #}
-{%- set lista = collections.articoli | dopo(1) | primi(5) %}
+{#- Il primo articolo è già nello slider: l'elenco parte dal secondo. Lo slider fa da articolo grande: qui al massimo 4 schede piccole a due colonne #}
+{%- set lista = collections.articoli | dopo(1) | primi(4) %}
 {%- if lista.length %}
-{%- set primoGrande = true %}
+{%- set primoGrande = false %}
 <div class="home-articoli">
 {% include "griglia.njk" %}
 </div>
 {%- endif %}
-{%- if collections.articoli.length > 6 %}
+{%- if collections.articoli.length > 5 %}
 <p class="altri"><a class="pulsante pulsante-largo" href="/articoli/">Altri articoli</a></p>
 {%- endif %}
 
