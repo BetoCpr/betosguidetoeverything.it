@@ -8,6 +8,8 @@ layout: base.njk
   {%- if content | trim %}<div class="testo">{{ content | safe }}</div>{% endif %}
   {%- if formato == "uscite" %}
   {%- include "compendio-uscite.njk" %}
+  {%- elif formato == "mostri" %}
+  {%- include "compendio-mostri.njk" %}
   {%- else %}
   {%- set gruppi = voci | gruppi %}
   {%- set conNote = voci | conNote %}

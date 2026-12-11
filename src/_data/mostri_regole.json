@@ -1,0 +1,25 @@
+{
+  "ruoli": [
+    { "nome": "Soldato (base)", "ca": "=", "pf": "=", "att": "=", "danno": "=", "note": "Nessuna modifica: è la riga della tabella così com’è." },
+    { "nome": "Bruto", "ca": "−2", "pf": "+20%", "att": "−1", "danno": "+10%", "note": "Corpo a corpo, colpi pesanti, spesso un effetto in più quando colpisce (prono, spinta)." },
+    { "nome": "Difensore", "ca": "+2", "pf": "+10%", "att": "=", "danno": "−25%", "note": "Protegge gli altri: una reazione che impone svantaggio o attira gli attacchi su di sé." },
+    { "nome": "Cecchino", "ca": "−1", "pf": "−25%", "att": "+1", "danno": "+25%", "note": "Attacchi a distanza con gittata lunga; si tiene alla larga." },
+    { "nome": "Schermagliatore", "ca": "+1", "pf": "−20%", "att": "+1", "danno": "=", "note": "Mobilità: Disimpegno o Scatto come azione bonus, velocità alta." },
+    { "nome": "Controllore", "ca": "−1", "pf": "−25%", "att": "CD +1", "danno": "−15%", "note": "Almeno metà del danno con tiri salvezza ad area; condizioni (prono, trattenuto, spaventato)." },
+    { "nome": "Capo / supporto", "ca": "=", "pf": "−10%", "att": "=", "danno": "−25%", "note": "Azione bonus o reazione che aiuta gli alleati (vantaggio, movimento, punti ferita temporanei)." },
+    { "nome": "Gregario", "ca": "=", "pf": "1 (o 20%)", "att": "=", "danno": "fisso, −50%", "note": "Cade al primo colpo. Vale 1/4 dei PE di un mostro dello stesso GS. Si usa a gruppi." }
+  ],
+  "leggendari": [
+    { "gs": "5–14", "multi": "60% del danno per round della tabella", "azioni": "3 per round. Opzioni: 1 attacco; 1 movimento senza attacchi di opportunità; 1 effetto ad area da circa 1/3 del danno (una volta per round)", "resistenza": "3 al giorno (4 nella tana)" },
+    { "gs": "15–19", "multi": "80%", "azioni": "Come sopra", "resistenza": "3 al giorno (4 nella tana)" },
+    { "gs": "20+", "multi": "100%", "azioni": "Come sopra", "resistenza": "4 al giorno (5 nella tana)" }
+  ],
+  "ts": [
+    { "gs": "0–1", "ts": "Nessuno", "quali": "—", "abilita": "1 (Percezione o Furtività)", "perc": "+3 / +4", "res": "29%" },
+    { "gs": "2–4", "ts": "Di solito nessuno (alcuni 1)", "quali": "Sag, Des", "abilita": "1", "perc": "+4", "res": "46%" },
+    { "gs": "5–9", "ts": "1–2", "quali": "Sag, Des, Cos", "abilita": "1", "perc": "+5 / +6 (GS 9: +8)", "res": "55%" },
+    { "gs": "10–14", "ts": "2", "quali": "Sag, Des", "abilita": "2", "perc": "da +8 a +11", "res": "65%" },
+    { "gs": "15–19", "ts": "2", "quali": "Sag, Des", "abilita": "2", "perc": "da +10 a +13", "res": "91%" },
+    { "gs": "20+", "ts": "2", "quali": "Des, Sag", "abilita": "2", "perc": "da +13 a +17", "res": "100%" }
+  ]
+}

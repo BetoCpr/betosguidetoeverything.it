@@ -1,0 +1,162 @@
+{#- Pagina "Creare un mostro": tabella per GS (dati in _data/mostri_gs.json) e regole. Testi qui, introduzione nel .md -#}
+<div class="testo">
+<h2 id="come-si-usa">Un mostro in cinque mosse</h2>
+</div>
+<ol class="consigli">
+  <li class="consiglio">
+    <h3>Quanto è tosto?</h3>
+    <p>Prima di tutto decidi il grado sfida, pensando a che posto ha il mostro nel tuo mondo. Mena più o meno come uno scheletro? 1/4. Siamo dalle parti di un gigante del fuoco? Allora 9.</p>
+  </li>
+  <li class="consiglio">
+    <h3>Segnati i numeri</h3>
+    <p>Prendi dalla <a href="#tabella-gs">tabella</a> le statistiche di quel GS e buttale giù dove ti pare: un foglietto, il PC, il retro di una scheda. Tanto poi qualcosa lo cambierai.</p>
+  </li>
+  <li class="consiglio">
+    <h3>In cosa è bravo?</h3>
+    <p>Pensa a chi è. Un energumeno avrà Forza e Costituzione, un genio del male Intelligenza e Saggezza. Per i tiri salvezza e le abilità in cui è bravo usa il numero della colonna <strong>Attacco</strong>: è già completo (caratteristica più bonus di competenza), non aggiungere altro.</p>
+    <p class="consiglio-nota">Dal GS 15 in su togli 3: nel manuale i boss hanno tiri salvezza un po’ più bassi dei loro attacchi.</p>
+  </li>
+  <li class="consiglio">
+    <h3>E il resto?</h3>
+    <p>Per tutto quello in cui è scarso vai da −2 a +4, a sensazione, anche se il GS è alto. Non ti viene in mente niente? Metti +0 e vai avanti.</p>
+    <p class="consiglio-nota"><strong>Iniziativa</strong>: il modificatore di Destrezza (se non vuoi tirare, 10 + quel numero: con +2 fa 12 fisso). Dal GS 10 aggiungi il bonus di competenza, dal GS 15 aggiungilo due volte, come fa il manuale: un drago antico che agisce per ultimo è una barzelletta.</p>
+  </li>
+  <li class="consiglio">
+    <h3>Fallo picchiare a modo suo</h3>
+    <p>La tabella ti dà attacchi, bonus e danni, il colore ce lo metti tu: spade in fiamme, rocce in faccia, raggi arcani. Puoi spezzare i danni come ti pare.</p>
+    <p class="consiglio-nota"><strong>Più bersagli</strong>: se il mostro può farlo ogni turno, dimezza il danno. Se invece è una mossa che si ricarica (Ricarica 5–6) o che usa una volta al giorno, come i soffi dei draghi, può fare a ciascuno il danno di un round intero.</p>
+  </li>
+</ol>
+<div class="testo">
+<p>Poi, se vuoi rifinire: dagli un <a href="#ruoli">ruolo</a>, il pacchetto <a href="#leggendari">leggendario</a> se è il boss, e <a href="#ts-abilita">resistenze e abilità</a> tipiche del suo GS. Se hai cambiato qualcosa a mano, <a href="#bilanciamento">ricontrolla il GS</a> prima che i giocatori lo facciano per te, a colpi di TPK.</p>
+{%- set holee = webapp | selectattr("url", "equalto", "/holeesheet/") | first %}
+{%- if holee %}
+<div class="riquadro-app">
+  <p><strong>Pigro come me?</strong> Apri <strong>Holee Sheet</strong> e premi <em>Genera</em>. Scegli GS, ruolo, taglia, caratteristica d’attacco, mischia o distanza e se è leggendario (dal GS 15 te lo propone da sola). Ti ritrovi nell’archivio una scheda con CA, PF, caratteristiche, attacchi e danni del suo GS. Poi ci metti il colore, come al punto 5, e la stampi su A4 o la salvi in JPEG.</p>
+  <a class="pulsante" href="/holeesheet/" target="_blank" rel="noopener">Apri Holee Sheet</a>
+</div>
+{%- endif %}
+</div>
+
+<h2 class="compendio-gruppo" id="tabella-gs">Statistiche mostro per grado sfida</h2>
+<p class="gs-suggerimento">Scorri la tabella di lato per vedere i danni →</p>
+<div class="tabella-scorre gs-scorre">
+<div class="gs-filigrana">
+<table class="tabella-gs">
+  <thead><tr>
+    <th scope="col">GS</th>
+    <th scope="col"><abbr title="Bonus di competenza">Bonus comp.</abbr></th>
+    <th scope="col"><abbr title="Classe armatura">CA</abbr></th>
+    <th scope="col"><abbr title="Punti ferita">PF</abbr></th>
+    <th scope="col"><abbr title="Bonus di attacco">Attacco</abbr></th>
+    <th scope="col"><abbr title="CD dei tiri salvezza imposti dal mostro">CD TS</abbr></th>
+    <th scope="col"><abbr title="Numero di attacchi del Multiattacco">N. att.</abbr></th>
+    <th scope="col">Danno attacco</th>
+    <th scope="col">Danno round</th>
+  </tr></thead>
+  <tbody>
+  {%- for r in mostri_gs %}
+    <tr>
+      <th scope="row">{{ r.gs }}{% if r.nota and r.nota[0] == "L" %}<sup title="{% if r.nota == 'L' %}Di solito leggendario{% else %}Di solito leggendario; riga stimata{% endif %}">{{ r.nota }}</sup>{% endif %}</th>
+      <td>{{ r.bc }}</td>
+      <td>{{ r.ca }}</td>
+      <td><strong>{{ r.pf }}</strong><small>{{ r.pf_min }}–{{ r.pf_max }}</small></td>
+      <td>{{ r.att }}</td>
+      <td>{{ r.cd }}</td>
+      <td>{{ r.n }}{% if r.nota and r.nota[0] == "N" %}<small>{{ r.nota | replace("N: ", "") }}</small>{% endif %}</td>
+      <td><strong>{{ r.danno }}</strong>{% if r.dadi != r.danno %}<small>{{ r.dadi }}</small>{% endif %}</td>
+      <td>{{ r.round }}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+</div>
+
+<div class="testo">
+<h3>Come leggere la tabella</h3>
+<ul>
+  <li><strong>PF</strong>: il numero grande è il valore tipico, quello piccolo l’intervallo (±25%). Dentro l’intervallo sei ancora nello stesso GS.</li>
+  <li><strong>CD TS</strong> è la classe difficoltà dei tiri salvezza che il mostro impone (soffi, veleni, incantesimi). Non confonderla con la CA: fino al GS 16 è uguale o più bassa, dal GS 17 la supera.</li>
+  <li><strong>Danno per round</strong> = attacco più forte × numero di attacchi del Multiattacco. Soffi, incantesimi e azioni leggendarie <em>non</em> sono contati. I dadi sono solo un modo di arrivare a quella media: 2d6 + 1 o 1d10 + 3 fanno lo stesso male.</li>
+  <li><strong>L</strong> = a quel GS i mostri di solito sono leggendari (vedi <a href="#leggendari">sotto</a>). <strong>L*</strong> = nel Manuale dei Mostri 2024 c’è un solo mostro di quel GS, quindi la riga è una stima. <strong>L**</strong> = non ce n’è nessuno: numeri interpolati tra il GS 25 e il Tarrasque. Prendili per quello che sono: congetture educate.</li>
+</ul>
+<p>Una tabella così ti dà la <em>media</em>, non la legge. Nel Manuale dei Mostri 2024 i mostri dello stesso GS variano parecchio: al GS 2 si va da 22 a 85 PF. Se il tuo ogre è una montagna di carne con la CA di un sacco di patate, va benissimo, basta che <a href="#bilanciamento">compensi</a>.</p>
+
+<h2 id="ruoli">Ruoli <span class="bollino bollino-casa">Regola Homebrew</span></h2>
+<p>Il Manuale dei Mostri 2024 i ruoli non li ha: un mostro è un mostro, e se ti morde ti morde. Questi ritocchi sono miei. Sono calcolati perché il mostro resti dello stesso GS (difesa per attacco più o meno invariati) e cambi solo <em>come</em> ti uccide. Non li ho ancora provati abbastanza al tavolo: se qualcosa si rompe, raccontamelo.</p>
+</div>
+<div class="tabella-scorre">
+<table class="tabella tabella-mostri">
+  <thead><tr><th scope="col">Ruolo</th><th scope="col">CA</th><th scope="col">PF</th><th scope="col">Attacco / CD</th><th scope="col">Danno round</th><th scope="col">Cosa lo distingue</th></tr></thead>
+  <tbody>
+  {%- for r in mostri_regole.ruoli %}
+    <tr><td>{{ r.nome }}</td><td data-etichetta="CA">{{ r.ca }}</td><td data-etichetta="PF">{{ r.pf }}</td><td data-etichetta="Attacco / CD">{{ r.att }}</td><td data-etichetta="Danno">{{ r.danno }}</td><td>{{ r.note }}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+<div class="testo">
+<p>Il <strong>gregario</strong> è l’unico ruolo che cambia davvero la difficoltà: cade al primo colpo, quindi vale un quarto dei PE di un mostro dello stesso GS. L’idea viene dai <em>minion</em> della 4ª edizione, non dalla 5.5e. Funzionano in branco: dieci coboldi da 1 PF sono una festa per il mago con <em>Palla di fuoco</em>, e tu hai il diritto di godertela lo stesso.</p>
+
+<h2 id="leggendari">Leggendari e boss</h2>
+<p><span class="bollino bollino-mm">Dal Manuale dei Mostri 2024</span></p>
+<ul>
+  <li>I leggendari stanno quasi tutti dal GS 10 in su: 10 mostri su 48 tra i GS 10 e 14, 12 su 22 tra i GS 15 e 19, 20 su 21 dal GS 20. Sotto il GS 10 c’è solo l’unicorno (GS 5).</li>
+  <li><strong>Resistenza leggendaria</strong>: 3 al giorno fino al GS 19 (4 nella tana), 4 al giorno dal GS 20 (5 nella tana).</li>
+  <li><strong>Azioni leggendarie</strong>: sempre 3 per round (4 nella tana), con 2 o 3 opzioni. Quelle che fanno danni di solito non si possono ripetere prima dell’inizio del turno successivo del mostro.</li>
+  <li><strong>PF e CA</strong> uguali ai mostri normali dello stesso GS. Il manuale <em>non</em> gonfia i PF dei boss: la differenza la fanno resistenze e azioni leggendarie.</li>
+  <li><strong>Multiattacco più basso</strong> (GS 10–14: circa 60% della tabella; GS 15–19: 80%; GS 20+: 100%). Il resto del danno arriva dalle azioni leggendarie.</li>
+  <li>Le <strong>azioni di tana</strong> separate non ci sono più: la tana dà solo +1 resistenza leggendaria e +1 azione leggendaria.</li>
+</ul>
+<p>Tradotto in una ricetta per il tuo boss (percentuali dal manuale, scelta delle opzioni mia):</p>
+</div>
+<div class="tabella-scorre">
+<table class="tabella tabella-mostri">
+  <thead><tr><th scope="col">GS</th><th scope="col">Multiattacco</th><th scope="col">Azioni leggendarie</th><th scope="col">Resistenza leggendaria</th></tr></thead>
+  <tbody>
+  {%- for r in mostri_regole.leggendari %}
+    <tr><td>{{ r.gs }}</td><td data-etichetta="Multiattacco">{{ r.multi }}</td><td data-etichetta="Azioni leggendarie">{{ r.azioni }}</td><td data-etichetta="Resistenza leggendaria">{{ r.resistenza }}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+<div class="testo">
+<p><span class="bollino bollino-casa">Regola Homebrew</span> <strong>Boss piccoli.</strong> Sotto il GS 5 il manuale non fa leggendari, ma a volte il capo dei banditi deve durare più di un round, altrimenti è un capo solo di nome. Dagli 1 resistenza leggendaria, 2 azioni leggendarie (solo movimento o 1 attacco) e +25% PF.</p>
+
+<h2 id="bilanciamento">Bilanciamento rapido <span class="bollino bollino-calcolo">Calcolo</span></h2>
+<p>Se sposti un numero, sposta anche l’altro. Questi scambi valgono contro personaggi che colpiscono circa il 65% delle volte:</p>
+<ul>
+  <li><strong>+1 CA ≈ +8% PF</strong>. Quindi +2 CA vale circa −15% PF, non −25%: con −25% il mostro diventa più debole.</li>
+  <li><strong>+1 al bonus di attacco o alla CD ≈ +8% danno</strong>.</li>
+  <li><strong>Resistenza ai danni contundenti, perforanti e taglienti</strong>: sotto il GS 5 vale circa +50% PF; dal GS 10 in su quasi niente, perché i personaggi hanno alternative.</li>
+</ul>
+<p>Attenzione: il Manuale dei Mostri questi conti <em>non</em> li fa. Dentro lo stesso GS, un mostro con +1 CA ha in media solo l’1,6% di PF in meno: la CA viene dall’armatura o dalla pelle del mostro e nessuno la compensa. Gli scambi servono a te per non sbagliare il GS, non per copiare il manuale.</p>
+<h3>Ricontrollare il GS</h3>
+<ol>
+  <li><strong>GS difensivo</strong>: trova la riga con i PF più vicini ai tuoi; sali o scendi di 1 riga ogni 2 punti di CA sopra o sotto quella riga.</li>
+  <li><strong>GS offensivo</strong>: trova la riga con il danno per round più vicino; sali o scendi di 1 riga ogni 2 punti di attacco (o di CD) sopra o sotto.</li>
+  <li><strong>GS finale</strong> = media dei due, arrotondata. È il metodo della Guida del Dungeon Master 2014: quella del 2024 non ne ha uno.</li>
+</ol>
+
+<h2 id="ts-abilita">Tiri salvezza, abilità e resistenze per GS</h2>
+<p><span class="bollino bollino-mm">Dal Manuale dei Mostri 2024</span></p>
+</div>
+<div class="tabella-scorre">
+<table class="tabella tabella-mostri">
+  <thead><tr><th scope="col">GS</th><th scope="col">TS con competenza</th><th scope="col">Quali</th><th scope="col">Abilità</th><th scope="col">Percezione tipica</th><th scope="col">Con almeno una resistenza o immunità</th></tr></thead>
+  <tbody>
+  {%- for r in mostri_regole.ts %}
+    <tr><td>{{ r.gs }}</td><td data-etichetta="TS">{{ r.ts }}</td><td data-etichetta="Quali">{{ r.quali }}</td><td data-etichetta="Abilità">{{ r.abilita }}</td><td data-etichetta="Percezione">{{ r.perc }}</td><td data-etichetta="Resistenze">{{ r.res }}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+<div class="testo">
+<ul>
+  <li>TS o abilità = modificatore di caratteristica + bonus di competenza (colonna BC della tabella grande).</li>
+  <li>Percezione è l’abilità più comune a ogni GS, poi Furtività. I draghi e molti leggendari hanno la Percezione con doppia competenza: ti vedono anche se ti nascondi dietro il chierico.</li>
+  <li>Le immunità a condizioni crescono con il GS: in media 1 sotto il GS 15, 2 o 3 dal GS 15 in su.</li>
+</ul>
+
+</div>
