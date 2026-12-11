@@ -7,7 +7,7 @@ categorie:
 evidenza: false
 immagine: /assets/articoli/underdark-options-3-slider.jpg
 immagine_alt: "Una grotta dell’Underdark invasa da funghi giganti, con una cascata di luce bianca al centro"
-bozza: true
+bozza: false
 allegati: []
 ---
 
@@ -68,7 +68,7 @@ Perché una magia chiamata “non-luce” che fa luce aveva lasciato qualcuno *l
 ## E quindi?
 
 Tre playtest in quattro mesi non si fanno per sport. Specie e Ceremorfosi sembrano al sicuro, le sottoclassi più deboli sono state potate e il materiale ha l’aria di essere quasi cotto.
-Di annunci ufficiali non ce ne sono, ma secondo [Dungeons & Dragons Fan](https://dungeonsanddragonsfan.com/unearthed-arcana-underdark-options-3-playtest/) un manuale sull’Underdark potrebbe arrivare verso la fine del 2027. È una loro ipotesi, non una data.
+Di annunci ufficiali non ce ne sono. L’ipotesi che gira, lanciata da [Dungeons & Dragons Fan](https://dungeonsanddragonsfan.com/unearthed-arcana-underdark-options-3-playtest/), è un manuale sull’Underdark verso la fine del 2027. Ipotesi, appunto: nessuna data, nessuna conferma, solo tanti indizi e un po’ di spore nell’aria.
 
 Il playtest lo trovi qui: **[Unearthed Arcana: Underdark Options 3](https://www.dndbeyond.com/posts/2293-designer-insights-from-unearthed-arcana-underdark)**.
 Dal **17 dicembre** si aprono i sondaggi su D&D Beyond: leggilo, provalo al tavolo e diglielo.
