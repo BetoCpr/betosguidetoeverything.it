@@ -60,6 +60,17 @@ button,input,select,textarea{font:inherit}
 .avviso{margin:0 0 .6rem;padding:.5rem .75rem;border-radius:6px;font-size:.9rem;background:#fff4d6;border:1px solid #e9cf86}
 .avviso:empty{display:none}
 .info{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
+.avviso-gs{margin:.1rem 0 .6rem;padding:.45rem .7rem;border-radius:6px;font-size:.85rem;line-height:1.4;background:#fff4d6;border:1px solid #e9cf86}
+/* telefono: le sezioni del modulo si aprono e chiudono (fisarmonica) */
+@media (max-width:900px){
+  .editor fieldset{padding:.75rem 0 .3rem}
+  .editor fieldset > legend{cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;padding:.15rem 0 .4rem;-webkit-tap-highlight-color:transparent}
+  .editor fieldset > legend::after{content:"−";font-size:1.3rem;line-height:1;color:var(--muted)}
+  .editor fieldset.chiuso > legend::after{content:"+"}
+  .editor fieldset.chiuso{padding-bottom:.35rem}
+  .editor fieldset.chiuso > legend{padding-bottom:0}
+  .editor fieldset.chiuso > :not(legend){display:none!important}
+}
 @media (max-width:900px){.area{grid-template-columns:minmax(0,1fr)}.anteprima{position:static;order:-1}}
 .legale{max-width:1340px;margin:0 auto;padding:.5rem 1rem 2rem;font-size:.8rem;color:var(--muted);text-align:center;line-height:1.5}
 .legale a{color:var(--accento)}
@@ -128,7 +139,8 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 .pagina{position:relative}
 .pagina .filigrana{position:absolute;right:12mm;bottom:3.5mm;display:flex;align-items:center;gap:2.5mm;opacity:.35;pointer-events:none}
 .pagina .filigrana img{display:block;height:6.5mm;width:auto}
-.pagina .crediti{position:absolute;left:12mm;bottom:4.2mm;max-width:130mm;font:italic 6.5pt/1.2 Karla,Arial,sans-serif;color:#6b6680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagina .note-piede{position:absolute;left:12mm;bottom:4.2mm;max-width:128mm;display:flex;flex-direction:column;gap:.5mm;font:italic 6.5pt/1.2 Karla,Arial,sans-serif;color:#6b6680}
+.pagina .note-piede p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pagina .img-alto{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
 .pagina .img-alto img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .pagine{width:210mm;display:flex;flex-direction:column;gap:8mm}
@@ -248,6 +260,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
       <label><span data-t="fGs"></span><select name="gs" id="sel-gs"></select><span class="calc" id="c-gs"></span></label>
       <label><span data-t="fPe"></span><input type="text" name="peMan" data-tp="pAuto"></label>
     </div>
+    <p class="avviso-gs" id="av-gs" hidden></p>
   </fieldset>
 
   <fieldset>
@@ -312,6 +325,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
       </label>
       <label><span data-t="fDim"></span> <span id="c-fs"></span><input type="range" name="testoMan" min="6.5" max="13" step="0.25"></label>
     </div>
+    <label class="check"><input type="checkbox" name="notaSrd"> <span data-t="fSrd"></span></label>
   </fieldset>
 </form>
 
@@ -382,6 +396,9 @@ it: {
   fDadi:"Dadi vita", fPf:"PF (vuoto = calcolati)", pAuto:"automatici", fVel:"Velocità", pVel:"9 m, volo 9 m",
   lCar:"Caratteristiche", iTs:"Spunta “TS” se il mostro è competente in quel tiro salvezza: il bonus di competenza (BC) si aggiunge da solo.", ts:"TS",
   lGs:"Grado di sfida", fGs:"GS", fPe:"PE (vuoto = da tabella)",
+  gsAvviso:"Controllo GS {x}:", gsAlto:"{x} {y} sopra il tipico per questo GS ({z})", gsBasso:"{x} {y} sotto il tipico per questo GS ({z})",
+  gsCa:"CA", gsPf:"PF", gsAtt:"tiro per colpire", gsCd:"CD", gsCoda:"È solo un’indicazione (valori tipici del Manuale dei Mostri 2024): se è voluto, ignoralo.",
+  fSrd:"Nota SRD 5.2.1 in fondo alla scheda (serve se usi testi presi dall’SRD)", srdNota:"Include materiale dell’SRD 5.2.1 di Wizards of the Coast LLC, licenza CC BY 4.0.",
   lAbil:"Abilità", iAbil:"C = competente, E = maestria. Il bonus si calcola da solo.", cC:"C", cE:"E", fAltro:"Altro (aggiunto così com’è)", pAltro:"es. Arcano +10",
   lDif:"Difese e sensi", fVuln:"Vulnerabilità", pVuln:"fuoco", fRes:"Resistenze", pRes:"contundenti, perforanti", fImm:"Immunità", pImm:"veleno; avvelenato, indebolimento",
   fEquip:"Equipaggiamento", pEquip:"lancia, scudo", fSensi:"Sensi (la percezione passiva si aggiunge da sola)", pSensi:"scurovisione 18 m", fLingue:"Lingue", pLingue:"Primordiale (Auran, Terran)",
@@ -427,6 +444,9 @@ en: {
   fDadi:"Hit Dice", fPf:"HP (empty = calculated)", pAuto:"automatic", fVel:"Speed", pVel:"30 ft., Fly 30 ft.",
   lCar:"Abilities", iTs:"Tick “ST” if the monster is proficient in that saving throw: the Proficiency Bonus (PB) is added automatically.", ts:"ST",
   lGs:"Challenge rating", fGs:"CR", fPe:"XP (empty = from table)",
+  gsAvviso:"CR {x} check:", gsAlto:"{x} {y} is above typical for this CR ({z})", gsBasso:"{x} {y} is below typical for this CR ({z})",
+  gsCa:"AC", gsPf:"HP", gsAtt:"attack bonus", gsCd:"DC", gsCoda:"Just a hint (typical 2024 Monster Manual values): ignore it if it’s on purpose.",
+  fSrd:"SRD 5.2.1 note at the bottom of the sheet (needed if you use SRD text)", srdNota:"Includes material from the SRD 5.2.1 by Wizards of the Coast LLC, licensed under CC BY 4.0.",
   lAbil:"Skills", iAbil:"P = proficient, E = expertise. The bonus is calculated automatically.", cC:"P", cE:"E", fAltro:"Other (added as is)", pAltro:"e.g. Arcana +10",
   lDif:"Defenses and senses", fVuln:"Vulnerabilities", pVuln:"Fire", fRes:"Resistances", pRes:"Bludgeoning, Piercing", fImm:"Immunities", pImm:"Poison; Exhaustion, Poisoned",
   fEquip:"Gear", pEquip:"Spear, Shield", fSensi:"Senses (Passive Perception is added automatically)", pSensi:"Darkvision 60 ft.", fLingue:"Languages", pLingue:"Primordial (Auran, Terran)",
@@ -502,6 +522,16 @@ const GS = ["0","1/8","1/4","1/2"].concat(Array.from({length:30},(_,i)=>String(i
 const PE = {"0":10,"1/8":25,"1/4":50,"1/2":100,"1":200,"2":450,"3":700,"4":1100,"5":1800,"6":2300,"7":2900,"8":3900,"9":5000,"10":5900,
   "11":7200,"12":8400,"13":10000,"14":11500,"15":13000,"16":15000,"17":18000,"18":20000,"19":22000,"20":25000,"21":33000,"22":41000,
   "23":50000,"24":62000,"25":75000,"26":90000,"27":105000,"28":120000,"29":135000,"30":155000};
+// Tabella corretta sul Monster Manual 2024 (base: Lazy GM's 5e Monster Builder di Sly Flourish).
+// GS: [CA, CD, PF, attacco, numero di attacchi, danno per round]
+const TAB_GS = {"0":[11,10,3,2,1,2],"1/8":[12,10,8,4,1,4],"1/4":[12,11,13,4,1,6],"1/2":[12,11,19,4,1,7],"1":[13,12,27,4,1,10],
+  "2":[13,12,45,5,2,16],"3":[14,13,65,5,2,22],"4":[15,13,75,5,2,26],"5":[15,14,93,7,2,30],"6":[15,14,110,7,2,36],"7":[16,15,125,7,2,41],
+  "8":[16,15,136,7,2,46],"9":[16,16,150,8,2,50],"10":[17,17,165,9,3,56],"11":[17,17,180,9,3,65],"12":[17,17,190,10,3,69],
+  "13":[18,17,195,10,3,69],"14":[18,18,205,10,3,72],"15":[18,18,215,11,3,72],"16":[19,19,235,12,3,75],"17":[19,20,245,12,3,75],
+  "18":[19,20,275,13,3,78],"19":[20,21,300,14,3,78],"20":[20,21,330,14,3,81],"21":[21,22,345,15,3,81],"22":[21,23,390,15,3,84],
+  "23":[22,23,450,16,3,84],"24":[22,24,505,17,3,87],"25":[23,25,550,17,3,90],"26":[23,25,580,17,3,93],"27":[24,26,610,18,3,96],
+  "28":[24,26,640,18,3,99],"29":[24,26,670,18,3,102],"30":[25,27,700,19,3,105]};
+
 const SEZIONI = ["tratti","azioni","bonus","reazioni","legg"];
 
 const numGs = g => g.includes("/") ? 0 : Number(g);
@@ -517,7 +547,7 @@ function vuoto(){
   return {v:1, nome:"", tipo:"", ca:"", iniz:"des", inizMan:"", pfDadi:"", pfMan:"", velocita:"",
     car, gs:"1", peMan:"", abil:{}, abilExtra:"", vuln:"", res:"", imm:"", equip:"", sensi:"", lingue:"",
     sez:{tratti:[],azioni:[],bonus:[],reazioni:[],legg:[]}, leggIntro:"",
-    img:"", imgPos:"alto", imgAlt:35, imgMolt:true, imgCrediti:"", descrTitolo:"", descr:"", colonne:"2", testo:"auto", testoMan:9};
+    img:"", imgPos:"alto", imgAlt:35, imgMolt:true, imgCrediti:"", descrTitolo:"", descr:"", colonne:"2", testo:"auto", testoMan:9, notaSrd:true};
 }
 function carica(){
   try { const s = JSON.parse(localStorage.getItem(CHIAVE)); return s && s.v ? Object.assign(vuoto(), s) : null; } catch { return null; }
@@ -789,8 +819,9 @@ function disegna(){
   for (let p = 0; p < nPag; p++) {
     const colonne = pezzi.slice(p * G.ncol, (p + 1) * G.ncol).map(([a, b]) =>
       `<div class="col" style="width:${G.W}px;height:${Math.ceil(b - a)}px"><div class="flusso c${G.ncol}" style="width:${G.W}px;top:${-a}px">${html}</div></div>`).join("");
-    const crediti = p === 0 && S.img && S.imgCrediti.trim() ? `<p class="crediti">${t("crediti")} ${esc(S.imgCrediti.trim())}</p>` : "";
-    h += `<div class="pagina">${p === 0 ? imgAlto : ""}<div class="cols">${colonne}</div>${crediti}${FILIGRANA}</div>`;
+    let note = p === 0 && S.img && S.imgCrediti.trim() ? `<p>${t("crediti")} ${esc(S.imgCrediti.trim())}</p>` : "";
+    if (p === nPag - 1 && S.notaSrd) note += `<p>${t("srdNota")}</p>`;
+    h += `<div class="pagina">${p === 0 ? imgAlto : ""}<div class="cols">${colonne}</div>${note ? `<div class="note-piede">${note}</div>` : ""}${FILIGRANA}</div>`;
   }
   pagine.style.setProperty("--fs", fs + "pt");
   pagine.innerHTML = h;
@@ -880,6 +911,31 @@ function aggiornaCalcoli(){
   form.querySelector('[name="inizMan"]').style.display = S.iniz === "man" ? "" : "none";
   $("#c-gs").textContent = `${t("bc")} ${segno(bc())}, ${t("pe")} ${fmtNum(PE[S.gs] ?? 0)}`;
   $("#c-imgalt").textContent = S.imgAlt + "%";
+  controlloGs();
+}
+
+/* ---------- Controllo di coerenza del GS (solo un'indicazione) ---------- */
+function controlloGs(){
+  const r = TAB_GS[S.gs], el = $("#av-gs"); if (!r) { el.hidden = true; return; }
+  const num = x => { const n = parseInt(String(x).replace(/[.\s]/g, "").replace("−", "-")); return isNaN(n) ? null : n; };
+  const testi = Object.values(S.sez).flat().map(v => token(v.testo || "")).concat(token(S.leggIntro || "")).join("\n");
+  const massimo = re => { let m, x = null; re.lastIndex = 0; while ((m = re.exec(testi))) { const n = num(m[1]); if (n !== null && (x === null || n > x)) x = n; } return x; };
+  const fuori = [], frase = (k, x, y, z) => String(UI[lang][k]).replace("{x}", x).replace("{y}", y).replace("{z}", z);
+  const confronta = (val, tip, chiave, scarto) => {
+    if (val === null) return;
+    if (val >= tip + scarto) fuori.push(frase("gsAlto", t(chiave), val, tip));
+    else if (val <= tip - scarto) fuori.push(frase("gsBasso", t(chiave), val, tip));
+  };
+  confronta(num(S.ca), r[0], "gsCa", 3);
+  const hp = num(pf().valore);
+  if (hp !== null) {
+    if (hp > r[2] * 1.6 && hp - r[2] > 6) fuori.push(frase("gsAlto", t("gsPf"), hp, r[2]));
+    else if (hp < r[2] * .6 && r[2] - hp > 6) fuori.push(frase("gsBasso", t("gsPf"), hp, r[2]));
+  }
+  confronta(massimo(/(?:Tiro per colpire[^:\n]*|Attack Roll):\s*([+−-]?\d+)/g), r[3], "gsAtt", 3);
+  confronta(massimo(/\b(?:CD|DC)\s*(\d+)/g), r[1], "gsCd", 3);
+  el.hidden = !fuori.length;
+  el.textContent = fuori.length ? t("gsAvviso", S.gs) + " " + fuori.join("; ") + ". " + t("gsCoda") : "";
 }
 
 /* ---------- Lingua dell'interfaccia e della scheda ---------- */
@@ -1115,6 +1171,17 @@ function esempio(){
 }
 
 /* ---------- Torna su ---------- */
+/* ---------- Telefono: sezioni del modulo a fisarmonica (aperta solo la prima) ---------- */
+const telefono = matchMedia("(max-width:900px)");
+form.querySelectorAll(":scope > fieldset").forEach((fs, i) => {
+  const lg = fs.querySelector(":scope > legend");
+  lg.tabIndex = 0; lg.setAttribute("role", "button");
+  const imposta = chiuso => { fs.classList.toggle("chiuso", chiuso); lg.setAttribute("aria-expanded", String(!chiuso || !telefono.matches)); };
+  imposta(telefono.matches && i > 0);
+  const apriChiudi = () => { if (telefono.matches) imposta(!fs.classList.contains("chiuso")); };
+  lg.addEventListener("click", apriChiudi);
+  lg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apriChiudi(); } });
+});
 const su = $("#b-su");
 window.addEventListener("scroll", () => su.classList.toggle("visibile", window.scrollY > 500), {passive:true});
 su.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
@@ -1194,15 +1261,6 @@ $("#f-arch").addEventListener("change", e => {
 });
 
 /* ================= Generatore di mostri per GS ================= */
-// Tabella corretta sul Monster Manual 2024 (base: Lazy GM's 5e Monster Builder di Sly Flourish).
-// GS: [CA, CD, PF, attacco, numero di attacchi, danno per round]
-const TAB_GS = {"0":[11,10,3,2,1,2],"1/8":[12,10,8,4,1,4],"1/4":[12,11,13,4,1,6],"1/2":[12,11,19,4,1,7],"1":[13,12,27,4,1,10],
-  "2":[13,12,45,5,2,16],"3":[14,13,65,5,2,22],"4":[15,13,75,5,2,26],"5":[15,14,93,7,2,30],"6":[15,14,110,7,2,36],"7":[16,15,125,7,2,41],
-  "8":[16,15,136,7,2,46],"9":[16,16,150,8,2,50],"10":[17,17,165,9,3,56],"11":[17,17,180,9,3,65],"12":[17,17,190,10,3,69],
-  "13":[18,17,195,10,3,69],"14":[18,18,205,10,3,72],"15":[18,18,215,11,3,72],"16":[19,19,235,12,3,75],"17":[19,20,245,12,3,75],
-  "18":[19,20,275,13,3,78],"19":[20,21,300,14,3,78],"20":[20,21,330,14,3,81],"21":[21,22,345,15,3,81],"22":[21,23,390,15,3,84],
-  "23":[22,23,450,16,3,84],"24":[22,24,505,17,3,87],"25":[23,25,550,17,3,90],"26":[23,25,580,17,3,93],"27":[24,26,610,18,3,96],
-  "28":[24,26,640,18,3,99],"29":[24,26,670,18,3,102],"30":[25,27,700,19,3,105]};
 // ruoli (regole della casa): CA, PF ×, attacco, CD, danno ×
 const RUOLI = {soldato:[0,1,0,0,1], bruto:[-2,1.2,-1,0,1.1], difensore:[2,1.1,0,0,.75], cecchino:[-1,.75,1,0,1.25],
   schermagliatore:[1,.8,1,0,1], controllore:[-1,.75,0,1,.85], capo:[0,.9,0,0,.75], gregario:[0,1,0,0,.5]};
