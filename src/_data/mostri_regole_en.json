@@ -1,0 +1,25 @@
+{
+  "ruoli": [
+    { "nome": "Soldier (baseline)", "ca": "=", "pf": "=", "att": "=", "danno": "=", "note": "No changes: it’s the table row as is." },
+    { "nome": "Brute", "ca": "−2", "pf": "+20%", "att": "−1", "danno": "+10%", "note": "Melee, heavy hits, often an extra effect on a hit (Prone, push)." },
+    { "nome": "Defender", "ca": "+2", "pf": "+10%", "att": "=", "danno": "−25%", "note": "Protects others: a Reaction that imposes Disadvantage or draws attacks onto itself." },
+    { "nome": "Sniper", "ca": "−1", "pf": "−25%", "att": "+1", "danno": "+25%", "note": "Long-range attacks; keeps its distance." },
+    { "nome": "Skirmisher", "ca": "+1", "pf": "−20%", "att": "+1", "danno": "=", "note": "Mobility: Disengage or Dash as a Bonus Action, high Speed." },
+    { "nome": "Controller", "ca": "−1", "pf": "−25%", "att": "DC +1", "danno": "−15%", "note": "At least half its damage through area saving throws; conditions (Prone, Restrained, Frightened)." },
+    { "nome": "Leader / support", "ca": "=", "pf": "−10%", "att": "=", "danno": "−25%", "note": "A Bonus Action or Reaction that helps allies (Advantage, movement, Temporary Hit Points)." },
+    { "nome": "Minion", "ca": "=", "pf": "1 (or 20%)", "att": "=", "danno": "fixed, −50%", "note": "Drops on the first hit. Worth 1/4 the XP of a monster of the same CR. Use in groups." }
+  ],
+  "leggendari": [
+    { "gs": "5–14", "multi": "60% of the table’s damage per round", "azioni": "3 per round. Options: 1 attack; 1 move that doesn’t provoke Opportunity Attacks; 1 area effect dealing about 1/3 of the damage (once per round)", "resistenza": "3/day (4 in lair)" },
+    { "gs": "15–19", "multi": "80%", "azioni": "As above", "resistenza": "3/day (4 in lair)" },
+    { "gs": "20+", "multi": "100%", "azioni": "As above", "resistenza": "4/day (5 in lair)" }
+  ],
+  "ts": [
+    { "gs": "0–1", "ts": "None", "quali": "—", "abilita": "1 (Perception or Stealth)", "perc": "+3 / +4", "res": "29%" },
+    { "gs": "2–4", "ts": "Usually none (a few have 1)", "quali": "Wis, Dex", "abilita": "1", "perc": "+4", "res": "46%" },
+    { "gs": "5–9", "ts": "1–2", "quali": "Wis, Dex, Con", "abilita": "1", "perc": "+5 / +6 (CR 9: +8)", "res": "55%" },
+    { "gs": "10–14", "ts": "2", "quali": "Wis, Dex", "abilita": "2", "perc": "+8 to +11", "res": "65%" },
+    { "gs": "15–19", "ts": "2", "quali": "Wis, Dex", "abilita": "2", "perc": "+10 to +13", "res": "91%" },
+    { "gs": "20+", "ts": "2", "quali": "Dex, Wis", "abilita": "2", "perc": "+13 to +17", "res": "100%" }
+  ]
+}

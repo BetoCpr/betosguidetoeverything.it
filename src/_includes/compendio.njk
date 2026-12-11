@@ -2,7 +2,7 @@
 layout: base.njk
 ---
 <article class="compendio" data-pagefind-body>
-  <p class="scheda-meta" data-pagefind-ignore><a href="/compendio/">Compendio 5.5e</a>{% if aggiornato %} · aggiornato al <time datetime="{{ aggiornato | dataIso }}">{{ aggiornato | dataIt }}</time>{% endif %}</p>
+  <p class="scheda-meta" data-pagefind-ignore><a href="/compendio/">Compendio 5.5e</a>{% if aggiornato %} · aggiornato al <time datetime="{{ aggiornato | dataIso }}">{{ aggiornato | dataIt }}</time>{% endif %}{% include "cambio-lingua.njk" %}</p>
   <h1 class="articolo-titolo">{{ title }}</h1>
   {%- if description %}<p class="articolo-sommario">{{ description }}</p>{% endif %}
   {%- if content | trim %}<div class="testo">{{ content | safe }}</div>{% endif %}

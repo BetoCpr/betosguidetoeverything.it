@@ -1,0 +1,2 @@
+{#- Link all'altra lingua, se la pagina ha una traduzione in _data/traduzioni.json -#}
+{%- for t in traduzioni %}{% if t.it == page.url %} · <a class="cambio-lingua" href="{{ t.en }}" hreflang="en" lang="en">🇬🇧 Read in English</a>{% elif t.en == page.url %} · <a class="cambio-lingua" href="{{ t.it }}" hreflang="it" lang="it">🇮🇹 Leggi in italiano</a>{% endif %}{% endfor -%}

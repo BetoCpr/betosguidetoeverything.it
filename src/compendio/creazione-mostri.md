@@ -1,5 +1,5 @@
 ---
-title: 'Creare un mostro: statistiche per grado sfida'
+title: 'Come creare un mostro per D&D 5.5e (2024)'
 description: CA, PF, attacco, CD e danni per ogni GS dal 0 al 30, ricalcolati sul Manuale dei Mostri 2024. Più ruoli, leggendari e come ricontrollare il GS.
 aggiornato: 2026-12-10
 ordine: 5
