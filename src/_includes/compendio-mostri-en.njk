@@ -1,0 +1,161 @@
+{#- English version of compendio-mostri.njk. Same numbers (_data/mostri_gs.json), texts here, rules in _data/mostri_regole_en.json -#}
+<div class="testo">
+<h2 id="five-steps">A monster in five moves</h2>
+</div>
+<ol class="consigli">
+  <li class="consiglio">
+    <h3>How tough is it?</h3>
+    <p>First, pick the Challenge Rating, thinking about where the monster sits in your world. Hits roughly as hard as a skeleton? 1/4. Are we in fire giant territory? Then 9.</p>
+  </li>
+  <li class="consiglio">
+    <h3>Write down the numbers</h3>
+    <p>Grab that CR’s stats from the <a href="#cr-table">table</a> and jot them down wherever you like: a scrap of paper, your laptop, the back of a character sheet. You’re going to change something anyway.</p>
+  </li>
+  <li class="consiglio">
+    <h3>What is it good at?</h3>
+    <p>Think about who it is. A meathead gets Strength and Constitution, an evil genius Intelligence and Wisdom. For the saving throws and skills it’s good at, use the number in the <strong>Attack</strong> column: it’s already complete (ability plus Proficiency Bonus), don’t add anything.</p>
+    <p class="consiglio-nota">From CR 15 up, subtract 3: in the Monster Manual, bosses have saving throws a bit lower than their attacks.</p>
+  </li>
+  <li class="consiglio">
+    <h3>And everything else?</h3>
+    <p>For everything it’s bad at, go anywhere from −2 to +4, by feel, even at high CR. Nothing comes to mind? Put +0 and move on.</p>
+    <p class="consiglio-nota"><strong>Initiative</strong>: its Dexterity modifier (if you don’t want to roll, 10 + that number: +2 means a flat 12). From CR 10 add its Proficiency Bonus, from CR 15 add it twice, like the Monster Manual does: an ancient dragon that acts last is a joke.</p>
+  </li>
+  <li class="consiglio">
+    <h3>Let it hit in its own style</h3>
+    <p>The table gives you attacks, bonuses and damage; you bring the flavor: flaming swords, rocks to the face, arcane beams. Split the damage however you like.</p>
+    <p class="consiglio-nota"><strong>Multiple targets</strong>: if the monster can do it every turn, halve the damage. If it’s a Recharge 5–6 or once-a-day move, like a dragon’s breath, it can deal a whole round’s worth to each target.</p>
+  </li>
+</ol>
+<div class="testo">
+<p>Then, if you want to polish it: give it a <a href="#roles">role</a>, the <a href="#legendary">legendary</a> package if it’s the boss, and the <a href="#saves-skills">resistances and skills</a> typical of its CR. If you changed something by hand, <a href="#balance">double-check the CR</a> before your players do it for you, one TPK at a time.</p>
+{%- set holee = webapp | selectattr("url", "equalto", "/holeesheet/") | first %}
+{%- if holee %}
+<div class="riquadro-app">
+  <p><strong>Lazy like me?</strong> Open <strong>Holee Sheet</strong> (it speaks English too) and hit <em>Generate</em>. Pick CR, role, size, attack ability, melee or ranged and whether it’s legendary (from CR 15 it suggests it on its own). You get a new sheet in your library with AC, HP, ability scores, attacks and damage for its CR. Then add the flavor, as in step 5, and print it on A4 or save it as a JPEG.</p>
+  <a class="pulsante" href="/holeesheet/" target="_blank" rel="noopener">Open Holee Sheet</a>
+</div>
+{%- endif %}
+</div>
+
+<h2 class="compendio-gruppo" id="cr-table">Monster statistics by Challenge Rating</h2>
+<p class="gs-suggerimento">Scroll the table sideways to see the damage →</p>
+<div class="tabella-scorre gs-scorre">
+<div class="gs-filigrana">
+<table class="tabella-gs">
+  <thead><tr>
+    <th scope="col"><abbr title="Challenge Rating">CR</abbr></th>
+    <th scope="col"><abbr title="Proficiency Bonus">Prof. bonus</abbr></th>
+    <th scope="col"><abbr title="Armor Class">AC</abbr></th>
+    <th scope="col"><abbr title="Hit Points">HP</abbr></th>
+    <th scope="col"><abbr title="Attack bonus">Attack</abbr></th>
+    <th scope="col"><abbr title="Saving throw DC the monster imposes">Save DC</abbr></th>
+    <th scope="col"><abbr title="Number of attacks in its Multiattack">No. att.</abbr></th>
+    <th scope="col">Damage per attack</th>
+    <th scope="col">Damage per round</th>
+  </tr></thead>
+  <tbody>
+  {%- for r in mostri_gs %}
+    <tr>
+      <th scope="row">{{ r.gs }}{% if r.nota and r.nota[0] == "L" %}<sup title="{% if r.nota == 'L' %}Usually legendary{% else %}Usually legendary; estimated row{% endif %}">{{ r.nota }}</sup>{% endif %}</th>
+      <td>{{ r.bc }}</td>
+      <td>{{ r.ca }}</td>
+      <td><strong>{{ r.pf }}</strong><small>{{ r.pf_min }}–{{ r.pf_max }}</small></td>
+      <td>{{ r.att }}</td>
+      <td>{{ r.cd }}</td>
+      <td>{{ r.n }}{% if r.nota and r.nota[0] == "N" %}<small>{{ r.nota | replace("N: ", "") | replace(" o ", " or ") }}</small>{% endif %}</td>
+      <td><strong>{{ r.danno }}</strong>{% if r.dadi != r.danno %}<small>{{ r.dadi }}</small>{% endif %}</td>
+      <td>{{ r.round }}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+</div>
+
+<div class="testo">
+<h3>How to read the table</h3>
+<ul>
+  <li><strong>HP</strong>: the big number is the typical value, the small one the range (±25%). Anywhere in the range you’re still at the same CR.</li>
+  <li><strong>Save DC</strong> is the Difficulty Class of the saving throws the monster forces on you (breath, poison, spells). Don’t mix it up with AC: up to CR 16 it’s equal or lower, from CR 17 it’s higher.</li>
+  <li><strong>Damage per round</strong> = strongest attack × number of attacks in its Multiattack. Breath weapons, spells and Legendary Actions are <em>not</em> included. The dice are just one way to reach that average: 2d6 + 1 or 1d10 + 3 hurt the same.</li>
+  <li><strong>L</strong> = monsters at that CR are usually legendary (see <a href="#legendary">below</a>). <strong>L*</strong> = the 2024 Monster Manual has only one monster at that CR, so the row is an estimate. <strong>L**</strong> = it has none: numbers interpolated between CR 25 and the Tarrasque. Take them for what they are: educated guesses.</li>
+</ul>
+<p>A table like this gives you the <em>average</em>, not the law. In the 2024 Monster Manual, monsters of the same CR vary a lot: at CR 2 they range from 22 to 85 HP. If your ogre is a mountain of meat with the AC of a sack of potatoes, that’s fine, just <a href="#balance">compensate</a>.</p>
+
+<h2 id="roles">Roles <span class="bollino bollino-casa">Homebrew rule</span></h2>
+<p>The 2024 Monster Manual has no roles: a monster is a monster, and if it bites you, it bites you. These tweaks are mine. They’re calculated so the monster stays at the same CR (defense times offense roughly unchanged) and only changes <em>how</em> it kills you. I haven’t playtested them enough yet: if something breaks, tell me.</p>
+</div>
+<div class="tabella-scorre">
+<table class="tabella tabella-mostri">
+  <thead><tr><th scope="col">Role</th><th scope="col">AC</th><th scope="col">HP</th><th scope="col">Attack / DC</th><th scope="col">Damage per round</th><th scope="col">What sets it apart</th></tr></thead>
+  <tbody>
+  {%- for r in mostri_regole_en.ruoli %}
+    <tr><td>{{ r.nome }}</td><td data-etichetta="AC">{{ r.ca }}</td><td data-etichetta="HP">{{ r.pf }}</td><td data-etichetta="Attack / DC">{{ r.att }}</td><td data-etichetta="Damage">{{ r.danno }}</td><td>{{ r.note }}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+<div class="testo">
+<p>The <strong>minion</strong> is the only role that really changes the difficulty: it drops on the first hit, so it’s worth a quarter of the XP of a monster of the same CR. The idea comes from 4th edition minions, not from 5.5e. They work in packs: ten 1-HP kobolds are a party for the wizard with <em>Fireball</em>, and you’re allowed to enjoy it anyway.</p>
+
+<h2 id="legendary">Legendary monsters and bosses</h2>
+<p><span class="bollino bollino-mm">From the 2024 Monster Manual</span></p>
+<ul>
+  <li>Legendary monsters are almost all CR 10 and up: 10 out of 48 at CR 10–14, 12 out of 22 at CR 15–19, 20 out of 21 from CR 20. Below CR 10 there’s only the unicorn (CR 5).</li>
+  <li><strong>Legendary Resistance</strong>: 3/day up to CR 19 (4 in its lair), 4/day from CR 20 (5 in its lair).</li>
+  <li><strong>Legendary Actions</strong>: always 3 per round (4 in its lair), with 2 or 3 options. Damaging ones usually can’t be repeated until the start of the monster’s next turn.</li>
+  <li><strong>HP and AC</strong> are the same as normal monsters of the same CR. The Monster Manual does <em>not</em> inflate boss HP: Legendary Resistance and Legendary Actions make the difference.</li>
+  <li><strong>Lower Multiattack</strong> (CR 10–14: about 60% of the table; CR 15–19: 80%; CR 20+: 100%). The rest of the damage comes from Legendary Actions.</li>
+  <li>Separate <strong>lair actions</strong> are gone: the lair just gives +1 Legendary Resistance and +1 Legendary Action.</li>
+</ul>
+<p>Turned into a recipe for your boss (percentages from the Monster Manual, choice of options mine):</p>
+</div>
+<div class="tabella-scorre">
+<table class="tabella tabella-mostri">
+  <thead><tr><th scope="col">CR</th><th scope="col">Multiattack</th><th scope="col">Legendary Actions</th><th scope="col">Legendary Resistance</th></tr></thead>
+  <tbody>
+  {%- for r in mostri_regole_en.leggendari %}
+    <tr><td>{{ r.gs }}</td><td data-etichetta="Multiattack">{{ r.multi }}</td><td data-etichetta="Legendary Actions">{{ r.azioni }}</td><td data-etichetta="Legendary Resistance">{{ r.resistenza }}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+<div class="testo">
+<p><span class="bollino bollino-casa">Homebrew rule</span> <strong>Small bosses.</strong> Below CR 5 the Monster Manual has no legendary monsters, but sometimes the bandit captain needs to last more than one round, or it’s a captain in name only. Give it 1 Legendary Resistance, 2 Legendary Actions (movement or 1 attack only) and +25% HP.</p>
+
+<h2 id="balance">Quick balancing <span class="bollino bollino-calcolo">Math</span></h2>
+<p>If you move one number, move the other too. These trades hold against characters who hit about 65% of the time:</p>
+<ul>
+  <li><strong>+1 AC ≈ +8% HP</strong>. So +2 AC is worth about −15% HP, not −25%: at −25% the monster gets weaker.</li>
+  <li><strong>+1 to attack bonus or DC ≈ +8% damage</strong>.</li>
+  <li><strong>Resistance to Bludgeoning, Piercing and Slashing damage</strong>: below CR 5 it’s worth about +50% HP; from CR 10 up almost nothing, because characters have alternatives.</li>
+</ul>
+<p>Careful: the Monster Manual does <em>not</em> do this math. Within the same CR, a monster with +1 AC has on average only 1.6% fewer HP: AC comes from the monster’s armor or hide and nobody compensates for it. The trades are there so you don’t get the CR wrong, not to copy the book.</p>
+<h3>Double-checking the CR</h3>
+<ol>
+  <li><strong>Defensive CR</strong>: find the row with the HP closest to yours; move up or down 1 row for every 2 points of AC above or below that row.</li>
+  <li><strong>Offensive CR</strong>: find the row with the closest damage per round; move up or down 1 row for every 2 points of attack bonus (or DC) above or below.</li>
+  <li><strong>Final CR</strong> = average of the two, rounded. It’s the 2014 Dungeon Master’s Guide method: the 2024 one doesn’t have one.</li>
+</ol>
+
+<h2 id="saves-skills">Saving throws, skills and resistances by CR</h2>
+<p><span class="bollino bollino-mm">From the 2024 Monster Manual</span></p>
+</div>
+<div class="tabella-scorre">
+<table class="tabella tabella-mostri">
+  <thead><tr><th scope="col">CR</th><th scope="col">Proficient saves</th><th scope="col">Which</th><th scope="col">Skills</th><th scope="col">Typical Perception</th><th scope="col">With at least one resistance or immunity</th></tr></thead>
+  <tbody>
+  {%- for r in mostri_regole_en.ts %}
+    <tr><td>{{ r.gs }}</td><td data-etichetta="Saves">{{ r.ts }}</td><td data-etichetta="Which">{{ r.quali }}</td><td data-etichetta="Skills">{{ r.abilita }}</td><td data-etichetta="Perception">{{ r.perc }}</td><td data-etichetta="Resistances">{{ r.res }}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+<div class="testo">
+<ul>
+  <li>Save or skill = ability modifier + Proficiency Bonus (Prof. bonus column of the big table).</li>
+  <li>Perception is the most common skill at every CR, then Stealth. Dragons and many legendary monsters have Perception with Expertise: they see you even if you hide behind the cleric.</li>
+  <li>Condition immunities grow with CR: on average 1 below CR 15, 2 or 3 from CR 15 up.</li>
+</ul>
+</div>

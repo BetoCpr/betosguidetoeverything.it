@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ sito.lingua }}">
+<html lang="{{ lingua or sito.lingua }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,12 @@
 <meta name="description" content="{{ description or sito.descrizione }}">
 <link rel="canonical" href="{{ sito.url }}{{ page.url }}">
 <meta property="og:type" content="{{ 'article' if tipo == 'articolo' else 'website' }}">
-<meta property="og:locale" content="it_IT">
+<meta property="og:locale" content="{{ 'en_GB' if lingua == 'en' else 'it_IT' }}">
+{%- for t in traduzioni %}{% if t.it == page.url or t.en == page.url %}
+<link rel="alternate" hreflang="it" href="{{ sito.url }}{{ t.it }}">
+<link rel="alternate" hreflang="en" href="{{ sito.url }}{{ t.en }}">
+<link rel="alternate" hreflang="x-default" href="{{ sito.url }}{{ t.it }}">
+{%- endif %}{% endfor %}
 <meta property="og:site_name" content="{{ sito.nome }}">
 <meta property="og:title" content="{{ title or sito.nome }}">
 <meta property="og:description" content="{{ description or sito.descrizione }}">
@@ -30,7 +35,7 @@
 {%- endif %}
 </head>
 <body>
-<a class="salta" href="#contenuto">Vai al contenuto</a>
+<a class="salta" href="#contenuto">{{ "Skip to content" if lingua == "en" else "Vai al contenuto" }}</a>
 <header class="testata">
   <div class="testata-img">
     <a class="marchio" href="/"><img src="/assets/img/logo-testata.webp" alt="{{ sito.nome }} – Home" width="342" height="220"></a>
