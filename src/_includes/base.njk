@@ -18,10 +18,7 @@
 <meta property="og:title" content="{{ title or sito.nome }}">
 <meta property="og:description" content="{{ description or sito.descrizione }}">
 <meta property="og:url" content="{{ sito.url }}{{ page.url }}">
-{%- if immagine %}
-<meta property="og:image" content="{{ immagine if (immagine.startsWith('http')) else (sito.url + immagine) }}">
-<meta name="twitter:card" content="summary_large_image">
-{%- endif %}
+{% metaImmagine immagine, immagine_alt, (title or sito.nome), sito.url %}
 <link rel="icon" href="/assets/icone/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/icone/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">

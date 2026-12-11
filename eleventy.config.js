@@ -1,4 +1,8 @@
 import markdownIt from "markdown-it";
+import sharp from "sharp";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 
 export default function (eleventyConfig) {
   // File copiati così come sono, senza elaborazione
@@ -93,6 +97,55 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("primi", (arr, n) => arr.slice(0, n));
   eleventyConfig.addFilter("dopo", (arr, n) => arr.slice(n));
   eleventyConfig.addFilter("nomeFile", (p) => String(p).split("/").pop());
+
+  // Anteprima per Facebook, WhatsApp & co.: l'immagine dell'articolo ritagliata a 1200×630
+  // e compressa (WhatsApp scarta le immagini pesanti). Senza immagine: quella predefinita.
+  const SOCIAL_W = 1200, SOCIAL_H = 630, SOCIAL_MAX = 300 * 1024;
+  const PREDEFINITA = "/assets/img/social-predefinita.jpg";
+  const socialFatte = new Map();
+  async function immagineSocial(src) {
+    if (!src || /^https?:/.test(src)) return src || null;
+    const file = path.join("src", decodeURI(src));
+    if (!existsSync(file)) return null;
+    if (socialFatte.has(file)) return socialFatte.get(file);
+    const dati = readFileSync(file);
+    const hash = createHash("sha1").update(dati).digest("hex").slice(0, 8);
+    const nome = path.basename(file).replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9-]+/g, "-");
+    const url = `/assets/social/${nome}-${hash}.jpg`;
+    const dest = path.join("_site", url);
+    if (!existsSync(dest)) {
+      mkdirSync(path.dirname(dest), { recursive: true });
+      const base = sharp(dati).resize(SOCIAL_W, SOCIAL_H, { fit: "cover", position: "centre" }).flatten({ background: "#ffffff" });
+      let out;
+      for (const q of [82, 72, 62, 52]) {
+        out = await base.clone().jpeg({ quality: q, mozjpeg: true }).toBuffer();
+        if (out.length <= SOCIAL_MAX) break;
+      }
+      await sharp(out).toFile(dest);
+    }
+    socialFatte.set(file, url);
+    return url;
+  }
+  eleventyConfig.addShortcode("metaImmagine", async function (immagine, alt, titolo, urlSito) {
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    let url = await immagineSocial(immagine);
+    let dimensioni = true;
+    if (!url) { url = PREDEFINITA; alt = "Logo di Beto’s Guide to Everything e lo stregone della testata"; }
+    else if (/^https?:/.test(url)) dimensioni = false;
+    const assoluto = /^https?:/.test(url) ? url : urlSito + url;
+    const righe = [
+      `<meta property="og:image" content="${esc(assoluto)}">`,
+      ...(dimensioni ? [
+        `<meta property="og:image:type" content="image/jpeg">`,
+        `<meta property="og:image:width" content="${SOCIAL_W}">`,
+        `<meta property="og:image:height" content="${SOCIAL_H}">`,
+      ] : []),
+      `<meta property="og:image:alt" content="${esc(alt || titolo)}">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:image" content="${esc(assoluto)}">`,
+    ];
+    return righe.join("\n");
+  });
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
