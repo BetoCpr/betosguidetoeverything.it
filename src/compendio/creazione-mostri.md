@@ -16,10 +16,10 @@ Prima o poi capita a ogni DM. I giocatori stanno per sfondare la porta della Cri
 
 Niente panico.
 
-Un mostro, sotto sotto, è una manciata di numeri: classe armatura, punti ferita, bonus di attacco, danni. Il resto è carisma, puzza e descrizione. Qui trovi i numeri giusti per ogni grado sfida (GS), dal ratto di fogna (GS 0) alla Tarrasca (GS 30).
+Un mostro, sotto sotto, è una manciata di numeri: classe armatura, punti ferita, bonus di attacco, danni. Il resto è carisma, puzza e descrizione. Qui trovi i numeri giusti per ogni grado sfida (GS), dal ratto di fogna (GS 0) al Tarrasque (GS 30).
 
 I numeri li ho ricalcolati da zero sui 503 mostri del **Manuale dei Mostri 2024**: per ogni GS, il valore tipico di CA, PF, attacco, CD e danni.
 
 Se ti ricordi la mia vecchia tabella della 5e: dimenticala. Al GS 1 dava 60 PF. Nel manuale nuovo la media è 27. Un capo goblin da 60 PF non è un incontro, è un trauma infantile.
 
-Le parti che ho inventato io sono segnate come **regola della casa**: usale, ma sappi che non le trovi in nessun manuale.
+Le parti che ho inventato io sono segnate come **regola homebrew**: usale, ma sappi che non le trovi in nessun manuale.
