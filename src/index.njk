@@ -3,12 +3,30 @@ layout: base.njk
 slider: true
 ---
 <h1 class="vh">{{ sito.nome }}</h1>
-{#- Il primo articolo è già nello slider: l'elenco parte dal secondo #}
-{%- set lista = collections.articoli | dopo(1) | primi(7) %}
+{#- Il primo articolo è già nello slider: l'elenco parte dal secondo. Al massimo 5: uno grande e quattro a due colonne #}
+{%- set lista = collections.articoli | dopo(1) | primi(5) %}
+{%- if lista.length %}
 {%- set primoGrande = true %}
+<div class="home-articoli">
 {% include "griglia.njk" %}
-{%- if collections.articoli.length > 8 %}
-<p class="altri"><a class="pulsante pulsante-largo" href="/articoli/pagina/2/">Altri articoli</a></p>
+</div>
+{%- endif %}
+{%- if collections.articoli.length > 6 %}
+<p class="altri"><a class="pulsante pulsante-largo" href="/articoli/">Altri articoli</a></p>
+{%- endif %}
+
+{#- Compendio: al massimo 6 pagine, nello stesso ordine della pagina Compendio (campo "Ordine") #}
+{%- set pagineComp = collections.compendio | primi(6) %}
+{%- if pagineComp.length %}
+<section class="comp-home">
+  <h2 class="titoletto-centro">Dal Compendio 5.5e</h2>
+  <ul class="comp-home-elenco">
+    {%- for p in pagineComp %}
+    <li><a href="{{ p.url }}"><strong>{{ p.data.title }}</strong><span>{{ p.data.description }}</span></a></li>
+    {%- endfor %}
+  </ul>
+  <p class="altri"><a class="pulsante pulsante-pieno pulsante-largo" href="/compendio/">Vai al Compendio</a></p>
+</section>
 {%- endif %}
 
 <section class="app-home">

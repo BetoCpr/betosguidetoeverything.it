@@ -122,6 +122,15 @@ a.copertina-uscita:hover img{opacity:.9}
 .vuoto{color:var(--muted)}
 .paginazione{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.85rem;color:var(--muted)}
 
+/* Compendio in home */
+.comp-home{border-top:1px solid #cfcbd6;padding-top:1.4rem}
+.vh+.comp-home{border-top:0;padding-top:0}
+.comp-home-elenco{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.comp-home-elenco a{display:block;height:100%;padding:.85rem 1rem;border:1px solid var(--line);border-left:4px solid var(--viola);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.comp-home-elenco a:hover{border-color:var(--accento)}
+.comp-home-elenco strong{display:block;font:600 1.02rem/1.25 var(--titoli)}
+.comp-home-elenco span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.3rem;font-size:.8rem;line-height:1.4;color:var(--muted)}
+
 /* App in home */
 .app-home{border-top:1px solid #cfcbd6;padding-top:1.4rem}
 .app-banner{display:block;margin-bottom:1rem}
@@ -323,6 +332,12 @@ address{font-style:normal;margin-bottom:.8rem}
   .slider-freccia.prec{left:auto;right:3.2rem}.slider-freccia.succ{right:.8rem}
   .colonne{grid-template-columns:minmax(0,1fr);grid-template-areas:"centro" "dx" "sx";margin-top:1.8rem}
   .griglia{grid-template-columns:1fr}
+  .comp-home-elenco{grid-template-columns:1fr}
+  /* Home su telefono: le quattro schede piccole diventano righe compatte con miniatura */
+  .home-articoli .griglia .scheda{display:grid;grid-template-columns:7.5rem minmax(0,1fr);column-gap:.9rem;padding-bottom:1.1rem;margin-bottom:1.1rem}
+  .home-articoli .griglia .scheda-img{grid-row:1/4;margin:0;aspect-ratio:1}
+  .home-articoli .griglia .scheda-titolo{font-size:1rem}
+  .home-articoli .griglia .scheda-sommario,.home-articoli .griglia .pulsante{display:none}
   .destra,.sinistra{border-top:1px solid var(--line);padding-top:1.6rem}
   .sinistra{max-width:none}
   .uscite{max-width:18rem;margin:0 auto}
