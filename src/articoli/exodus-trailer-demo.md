@@ -7,7 +7,7 @@ categorie:
 evidenza: false
 immagine: /assets/articoli/exodus-trailer-slider.jpg
 immagine_alt: Una figura umana in ginocchio davanti a un essere snello e dorato, circondata da quattro creature aliene in armatura su una piattaforma sopra le nuvole
-bozza: true
+bozza: false
 allegati: []
 ---
 
