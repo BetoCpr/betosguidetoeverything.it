@@ -203,7 +203,7 @@ voci:
     fonte: ''
     link: ''
     note: ''
-    amazon: https://link.amazon/B01DLl6Qz
+    amazon: https://www.amazon.it/dp/0786970022?tag=betosguidetoe-21
     copertina: /assets/copertine/ravenloft-the-horrors-within.webp
     data: 2026-06-16
     lingua: en
@@ -273,7 +273,7 @@ voci:
     fonte: ''
     link: ''
     note: ''
-    amazon: https://link.amazon/B0cnHJOzx
+    amazon: https://www.amazon.it/dp/0786970340?tag=betosguidetoe-21
     copertina: /assets/copertine/ravenloft-nebbie-del-terrore.webp
     data: 2026-09-08
     lingua: it
