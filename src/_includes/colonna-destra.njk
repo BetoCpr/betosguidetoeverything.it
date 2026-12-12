@@ -14,8 +14,12 @@
   <section class="categorie">
     <h2 class="titoletto">Categorie</h2>
     <ul>
+      {#- Le categorie senza articoli non si mostrano: compaiono da sole al primo articolo #}
       {%- for c in elenco_categorie.categorie %}
-      <li><a href="/categorie/{{ c.nome | slugCat }}/">&gt; {{ c.nome }} <span class="conteggio">({{ (collections.articoli | perCategoria(c.nome)).length }})</span></a></li>
+      {%- set nArt = (collections.articoli | perCategoria(c.nome)).length %}
+      {%- if nArt > 0 %}
+      <li><a href="/categorie/{{ c.nome | slugCat }}/">&gt; {{ c.nome }} <span class="conteggio">({{ nArt }})</span></a></li>
+      {%- endif %}
       {%- endfor %}
     </ul>
   </section>
