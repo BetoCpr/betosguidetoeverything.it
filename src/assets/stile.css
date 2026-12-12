@@ -78,6 +78,8 @@ h1,h2,h3{line-height:1.2}
 .uscite-altre[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
 .uscite-altre:hover{background:var(--soft)}
 .uscite-righe li>a:hover strong{color:var(--accento)}
+/* Computer: miniature più grandi (la colonna è stretta ma sta di fianco al contenuto) */
+@media (min-width:45.01rem){.uscite-righe li>a,.uscite-righe li>span{grid-template-columns:5.4rem minmax(0,1fr);gap:.8rem}.uscite-righe img{width:5.4rem}}
 
 /* Colonna destra */
 .cerca input{width:100%;padding:.55rem .7rem;border:1px solid var(--line);font:inherit;font-size:.9rem}
