@@ -310,6 +310,9 @@ address{font-style:normal;margin-bottom:.8rem}
 #ricerca{--pagefind-ui-primary:var(--accento);--pagefind-ui-font:var(--testo);--pagefind-ui-border-radius:.3rem}
 
 /* ---------- Schermi più stretti ---------- */
+
+/* Barra compatta, elenco uscite compatto e "continua a leggere": solo su telefono */
+.barra,.uscite-righe,.uscite-altre,.bio-altro{display:none}
 @media (max-width:75rem){
   .testata,.slider{max-width:none}
   .colonne{padding:0 1rem}
@@ -319,11 +322,41 @@ address{font-style:normal;margin-bottom:.8rem}
   .sinistra{max-width:18rem;width:100%;justify-self:center}
 }
 @media (max-width:45rem){
-  .testata-img{aspect-ratio:auto;min-height:11rem;background-size:auto 100%}
-  .marchio{left:1rem;top:.9rem;width:9.5rem}
-  .menu{position:static;padding:7.6rem .5rem .7rem;flex-wrap:wrap;gap:.3rem 1rem}
-  .menu::before,.menu::after{display:none}
-  .menu a{font-size:.9rem}
+  /* Testata: il volto dello stregone va a destra, il logo a sinistra non lo copre più */
+  .testata-img{aspect-ratio:auto;height:9.5rem;background-size:cover;background-position:43% center}
+  .marchio{left:1rem;top:50%;transform:translateY(-50%);width:8.6rem}
+  .testata .menu{display:none}
+  /* Barra compatta che segue lo scorrimento */
+  .barra{display:flex;align-items:center;gap:.4rem;position:sticky;top:0;z-index:50;height:3.1rem;padding:0 .6rem 0 1rem;background:#111014;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .barra-marchio{margin-right:auto;opacity:0;transition:opacity .2s;pointer-events:none}
+  .barra.staccata .barra-marchio{opacity:1;pointer-events:auto}
+  .barra-marchio img{display:block;height:2.1rem;width:auto}
+  .barra-cerca,.barra-pulsante{display:flex;align-items:center;gap:.5rem;height:2.4rem;padding:0 .7rem;border:0;background:none;color:#fff;font:600 1rem/1 var(--titoli);letter-spacing:.03em;cursor:pointer;text-decoration:none}
+  .barra-cerca svg{width:1.25rem;height:1.25rem;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+  .barra-icona,.barra-icona::before,.barra-icona::after{display:block;width:1.15rem;height:2px;background:#fff;transition:transform .2s,background .2s}
+  .barra-icona{position:relative}
+  .barra-icona::before,.barra-icona::after{content:"";position:absolute;left:0}
+  .barra-icona::before{top:-6px}.barra-icona::after{top:6px}
+  .barra-pulsante[aria-expanded="true"] .barra-icona{background:transparent}
+  .barra-pulsante[aria-expanded="true"] .barra-icona::before{transform:translateY(6px) rotate(45deg)}
+  .barra-pulsante[aria-expanded="true"] .barra-icona::after{transform:translateY(-6px) rotate(-45deg)}
+  .barra-voci{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2a2730;box-shadow:0 10px 20px rgba(0,0,0,.3)}
+  .barra-voci[hidden]{display:none}
+  .barra-voci a{padding:1rem 1.1rem;background:#111014;color:#fff;text-decoration:none;font:600 1.05rem/1 var(--titoli);letter-spacing:.02em}
+  .barra-voci a[aria-current="page"]{color:#c9b6ff;box-shadow:inset 3px 0 0 var(--viola)}
+  /* Il modulo Cerca della colonna c'è già nella barra (lente) */
+  .destra .cerca{display:none}
+  .laterale section:last-child{padding-bottom:0;margin-bottom:0}
+  .colonne{margin-bottom:2.5rem}
+  /* Bio: solo il primo paragrafo, il resto con "Continua a leggere" */
+  .bio:not(.aperta) .bio-testo p:nth-child(n+2){display:none}
+  .bio-altro{display:block;margin:-.2rem 0 1rem;padding:0;border:0;background:none;color:var(--accento);font:600 .95rem/1.4 var(--titoli);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+  .bio.aperta .bio-altro{display:none}
+  /* Compendio in home: solo i titoli */
+  .comp-home-elenco span{display:none}
+  .comp-home-elenco a{padding:.75rem 1rem}
+  /* Footer: i "Link veloci" ripetono il menu */
+  .piede-colonne section:nth-child(2){display:none}
   .slider{margin-top:0}
   .slider-binario{aspect-ratio:4/3}
   .slide-testo{padding:2rem 1rem 1.2rem}
@@ -340,13 +373,26 @@ address{font-style:normal;margin-bottom:.8rem}
   .home-articoli .griglia .scheda-sommario,.home-articoli .griglia .pulsante{display:none}
   .destra,.sinistra{border-top:1px solid var(--line);padding-top:1.6rem}
   .sinistra{max-width:none}
-  .uscite{max-width:18rem;margin:0 auto}
-  .uscite .copertina-uscita{margin:0}
+  /* Uscite: righe compatte al posto delle copertine grandi; dalla terza in poi nella fisarmonica */
+  .uscite>.mese,.uscite>.copertina-uscita{display:none}
+  .uscite-righe{display:block;list-style:none;margin:0;padding:0}
+  .uscite-righe li>a,.uscite-righe li>span{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.9rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+  .uscite-righe img{width:3.6rem;height:auto;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .riga-mese{display:inline-block;margin-bottom:.3rem;padding:.2rem .45rem;background:var(--viola);color:#fff;font:600 .75rem/1 var(--titoli);text-transform:uppercase;letter-spacing:.04em}
+  .riga-testo strong{display:block;font:600 1.02rem/1.25 var(--titoli)}
+  .uscite-altre{display:block;margin-top:.2rem}
+  .uscite-altre summary{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.8rem;padding:.6rem 1rem;border:2px solid var(--viola);border-radius:999px;font:600 1rem/1 var(--titoli);cursor:pointer;list-style:none}
+  .uscite-altre summary::-webkit-details-marker{display:none}
+  .uscite-altre summary::after{content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+  .uscite-altre[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .uscite-altre[open] summary{margin-bottom:.3rem}
   .piede-colonne{grid-template-columns:1fr 1fr;gap:2rem 1.5rem}
 }
 @media (max-width:30rem){
   .piede-colonne{grid-template-columns:1fr}
 }
+/* Telefono in orizzontale e tablet piccoli: lo slider in 4:3 occuperebbe tutto lo schermo */
+@media (min-width:30.01rem) and (max-width:45rem){.slider-binario{aspect-ratio:16/9}}
 
 /* Figure negli articoli e video YouTube leggero (si carica solo al clic, da youtube-nocookie) */
 .testo .figura{margin:1.5rem 0}

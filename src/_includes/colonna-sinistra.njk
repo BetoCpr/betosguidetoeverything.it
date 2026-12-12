@@ -17,6 +17,26 @@
       {%- if l.link %}</a>{% else %}</span>{% endif %}
     {%- endfor %}
     {%- endfor %}
+    {#- Telefono: elenco compatto (miniatura, titolo, mese); oltre le prime due uscite, le altre in una fisarmonica #}
+    {%- set righe = [] %}
+    {%- for m in uscite.mesi %}{% for l in m.libri %}{% if righe.push({ mese: m.mese, libro: l }) %}{% endif %}{% endfor %}{% endfor %}
+    {%- macro rigaUscita(r) %}
+      <li>{% if r.libro.link %}<a href="{{ r.libro.link }}" target="_blank" rel="sponsored noopener">{% else %}<span>{% endif %}
+        <img src="{{ r.libro.immagine }}" alt="" width="245" height="325" loading="lazy">
+        <span class="riga-testo"><span class="riga-mese">{{ r.mese }}</span><strong>{{ r.libro.titolo }}</strong></span>
+      {% if r.libro.link %}</a>{% else %}</span>{% endif %}</li>
+    {%- endmacro %}
+    <ul class="uscite-righe">
+      {%- for r in righe %}{% if loop.index <= 2 %}{{ rigaUscita(r) }}{% endif %}{% endfor %}
+    </ul>
+    {%- if righe.length > 2 %}
+    <details class="uscite-altre">
+      <summary>Altre {{ righe.length - 2 }} uscite</summary>
+      <ul class="uscite-righe">
+        {%- for r in righe %}{% if loop.index > 2 %}{{ rigaUscita(r) }}{% endif %}{% endfor %}
+      </ul>
+    </details>
+    {%- endif %}
   </section>
   {%- endif %}
 </aside>

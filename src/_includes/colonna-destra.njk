@@ -7,7 +7,8 @@
   <section class="bio">
     <img class="bio-foto" src="{{ profilo.foto }}" alt="Foto di Beto" width="130" height="130" loading="lazy">
     <h2 class="titoletto">{{ profilo.titolo }}</h2>
-    <div class="bio-testo">{{ profilo.testo | md | safe }}</div>
+    <div class="bio-testo" id="bio-testo">{{ profilo.testo | md | safe }}</div>
+    <button class="bio-altro" type="button" aria-expanded="false" aria-controls="bio-testo">Continua a leggere</button>
     {%- include "social.njk" %}
   </section>
   <section class="categorie">

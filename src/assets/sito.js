@@ -34,3 +34,34 @@
     });
   });
 })();
+
+// Telefono: barra compatta (menu a comparsa; il logo piccolo appare quando la testata esce dallo schermo)
+(function () {
+  var barra = document.getElementById("barra");
+  if (!barra) return;
+  var bott = barra.querySelector(".barra-pulsante"), voci = document.getElementById("barra-voci");
+  function chiudi() { bott.setAttribute("aria-expanded", "false"); voci.hidden = true; }
+  bott.addEventListener("click", function () {
+    var aperto = bott.getAttribute("aria-expanded") === "true";
+    bott.setAttribute("aria-expanded", aperto ? "false" : "true");
+    voci.hidden = aperto;
+  });
+  document.addEventListener("click", function (e) { if (!barra.contains(e.target)) chiudi(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
+  var testata = document.querySelector(".testata");
+  if (testata && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (ee) {
+      barra.classList.toggle("staccata", !ee[0].isIntersecting);
+    }).observe(testata);
+  }
+})();
+
+// Bio: "Continua a leggere" su telefono
+(function () {
+  var b = document.querySelector(".bio-altro");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    b.closest(".bio").classList.add("aperta");
+    b.setAttribute("aria-expanded", "true");
+  });
+})();

@@ -43,6 +43,17 @@
     </nav>
   </div>
 </header>
+{#- Telefono: barra compatta che resta in alto durante lo scorrimento (sul computer è nascosta) #}
+<div class="barra" id="barra">
+  <a class="barra-marchio" href="/" tabindex="-1" aria-hidden="true"><img src="/assets/img/logo-testata.webp" alt="" width="53" height="34"></a>
+  <a class="barra-cerca" href="/cerca/" aria-label="{{ 'Search' if lingua == 'en' else 'Cerca' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+  <button class="barra-pulsante" type="button" aria-expanded="false" aria-controls="barra-voci"><span class="barra-icona" aria-hidden="true"></span>Menu</button>
+  <nav class="barra-voci" id="barra-voci" aria-label="{{ 'Main menu' if lingua == 'en' else 'Menu principale' }}" hidden>
+    {%- for v in sito.menu %}
+    <a href="{{ v.url }}"{% if (v.url == "/" and page.url == "/") or (v.url != "/" and page.url.startsWith(v.url)) or (v.url == "/articoli/" and tipo == "articolo") %} aria-current="page"{% endif %}>{{ v.testo }}</a>
+    {%- endfor %}
+  </nav>
+</div>
 {%- if slider %}{% include "slider.njk" %}{% endif %}
 <div class="colonne">
   <main id="contenuto" class="centro">
