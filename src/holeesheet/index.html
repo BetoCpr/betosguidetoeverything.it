@@ -48,6 +48,17 @@ button,input,select,textarea{font:inherit}
 .comandi{padding:.6rem 1rem;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:.4rem .75rem;cursor:pointer;font:500 .9rem Oswald,sans-serif;letter-spacing:.02em}
 .btn:hover{border-color:var(--accento);color:var(--accento)}
+#b-altro{display:none}
+/* telefono: solo i comandi principali, gli altri sotto "Altro" */
+@media (max-width:600px){
+  .comandi .btn{order:2;padding:.4rem .55rem;font-size:.85rem}
+  .comandi{padding:.5rem .75rem}
+  #b-stampa,#b-jpeg{order:0}
+  #b-genera{order:1}
+  #b-altro{display:inline-block;order:1}
+  .comandi:not(.aperto) .btn:not(#b-stampa):not(#b-jpeg):not(#b-genera):not(#b-altro){display:none}
+  .comandi.aperto #b-altro span[aria-hidden]{display:inline-block;transform:rotate(180deg)}
+}
 .btn.primario{background:var(--accento);border-color:var(--accento);color:#fff}
 .btn.primario:hover{background:#4e2fa3;color:#fff}
 .btn.piccolo{padding:.15rem .5rem;font-size:.8rem}
@@ -209,7 +220,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   </div>
   <a href="/" class="home"><span data-t="home"></span> Beto’s Guide to Everything</a>
 </div></header>
-<nav class="comandi"><div class="dentro">
+<nav class="comandi" id="comandi"><div class="dentro">
   <button class="btn primario" id="b-stampa" type="button" data-t="stampa"></button>
   <button class="btn" id="b-jpeg" type="button" data-t="jpeg"></button>
   <button class="btn" id="b-foundry" type="button" data-t="foundry"></button>
@@ -220,6 +231,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   <button class="btn" id="b-genera" type="button" data-t="genera"></button>
   <button class="btn" id="b-esempio" type="button" data-t="esempio"></button>
   <button class="btn" id="b-nuovo" type="button" data-t="nuovo"></button>
+  <button class="btn" id="b-altro" type="button" aria-expanded="false" aria-controls="comandi"><span data-t="altro"></span> <span aria-hidden="true">▾</span></button>
   <input type="file" id="f-apri" accept=".json,application/json" hidden>
 </div></nav>
 
@@ -391,7 +403,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
 /* ================= Lingue ================= */
 const UI = {
 it: {
-  home:"←", stampa:"Stampa / PDF", jpeg:"Esporta JPEG", foundry:"Esporta per Foundry VTT", incolla:"Incolla testo", salva:"Salva file", apri:"Apri file", esempio:"Esempio", nuovo:"Nuova scheda",
+  home:"←", stampa:"Stampa / PDF", jpeg:"Esporta JPEG", foundry:"Esporta per Foundry VTT", incolla:"Incolla testo", salva:"Salva file", apri:"Apri file", esempio:"Esempio", nuovo:"Nuova scheda", altro:"Altro",
   lMostro:"Mostro", fNome:"Nome", pNome:"Mephit della polvere", fTipo:"Taglia, tipo e allineamento", pTipo:"Elementale Piccolo, neutrale malvagio",
   fCa:"CA", fIniz:"Iniziativa", oDes:"Destrezza", oBc:"Destrezza + BC", o2bc:"Destrezza + 2 × BC", oMan:"Scrivo io",
   fDadi:"Dadi vita", fPf:"PF (vuoto = calcolati)", pAuto:"automatici", fVel:"Velocità", pVel:"9 m, volo 9 m",
@@ -439,7 +451,7 @@ it: {
   tg_mi:"Minuscola", tg_pi:"Piccola", tg_me:"Media", tg_gr:"Grande", tg_en:"Enorme", tg_ma:"Mastodontica",
 },
 en: {
-  home:"←", stampa:"Print / PDF", jpeg:"Export JPEG", foundry:"Export for Foundry VTT", incolla:"Paste text", salva:"Save file", apri:"Open file", esempio:"Example", nuovo:"New sheet",
+  home:"←", stampa:"Print / PDF", jpeg:"Export JPEG", foundry:"Export for Foundry VTT", incolla:"Paste text", salva:"Save file", apri:"Open file", esempio:"Example", nuovo:"New sheet", altro:"More",
   lMostro:"Monster", fNome:"Name", pNome:"Dust Mephit", fTipo:"Size, type and alignment", pTipo:"Small Elemental, Neutral Evil",
   fCa:"AC", fIniz:"Initiative", oDes:"Dexterity", oBc:"Dexterity + PB", o2bc:"Dexterity + 2 × PB", oMan:"I’ll write it",
   fDadi:"Hit Dice", fPf:"HP (empty = calculated)", pAuto:"automatic", fVel:"Speed", pVel:"30 ft., Fly 30 ft.",
@@ -1012,6 +1024,9 @@ $("#b-img-via").addEventListener("click", () => { S.img = ""; mostraImg(); cambi
 /* ---------- Comandi ---------- */
 const nomeFile = () => (S.nome.trim() || t("mostro")).replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase();
 $("#b-stampa").addEventListener("click", () => { disegna(); window.print(); });
+// telefono: "Altro" apre e chiude i comandi secondari; dopo un comando si richiudono
+$("#b-altro").addEventListener("click", () => { const n = $("#comandi"), su = n.classList.toggle("aperto"); $("#b-altro").setAttribute("aria-expanded", su); });
+$("#comandi").addEventListener("click", e => { const b = e.target.closest(".btn"); if (b && b.id !== "b-altro") { $("#comandi").classList.remove("aperto"); $("#b-altro").setAttribute("aria-expanded", "false"); } });
 // le schede vecchie restano nell'archivio: "Nuova" ed "Esempio" ne creano una in più
 function apriScheda(dati){ scriviArchivio(); S = Object.assign(vuoto(), dati); if (!S.id) S.id = nuovoId(); riempiForm(); salva(); disegna(); }
 $("#b-nuovo").addEventListener("click", () => apriScheda({id: nuovoId()}));
