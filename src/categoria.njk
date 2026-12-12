@@ -6,7 +6,7 @@ pagination:
   alias: cat
 permalink: "categorie/{{ cat.nome | slugCat }}/"
 eleventyComputed:
-  title: "{{ cat.nome }}"
+  title: "{{ cat.nome | safe }}"
 eleventyExcludeFromCollections: true
 ---
 <h1 class="pagina-titolo"><small>Categoria</small> {{ cat.nome }}</h1>
