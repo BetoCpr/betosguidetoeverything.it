@@ -9,33 +9,19 @@
   {%- if uscite.mesi and uscite.mesi.length %}
   <section class="uscite">
     <h2 class="titoletto">Uscite in programma &amp; recenti</h2>
-    {%- for m in uscite.mesi %}
-    <h3 class="mese">{{ m.mese }}</h3>
-    {%- for l in m.libri %}
-      {%- if l.link %}<a class="copertina-uscita" href="{{ l.link }}" target="_blank" rel="sponsored noopener">{% else %}<span class="copertina-uscita">{% endif %}
-        <img src="{{ l.immagine }}" alt="{{ l.titolo }}" width="245" height="325" loading="lazy">
-      {%- if l.link %}</a>{% else %}</span>{% endif %}
-    {%- endfor %}
-    {%- endfor %}
-    {#- Telefono: elenco compatto (miniatura, titolo, mese); oltre le prime due uscite, le altre in una fisarmonica #}
+    {#- Elenco compatto (miniatura, mese, titolo). Computer: tutte visibili. Telefono: le prime due, le altre con "Altre N uscite" #}
     {%- set righe = [] %}
     {%- for m in uscite.mesi %}{% for l in m.libri %}{% if righe.push({ mese: m.mese, libro: l }) %}{% endif %}{% endfor %}{% endfor %}
-    {%- macro rigaUscita(r) %}
+    <ul class="uscite-righe" id="uscite-righe">
+      {%- for r in righe %}
       <li>{% if r.libro.link %}<a href="{{ r.libro.link }}" target="_blank" rel="sponsored noopener">{% else %}<span>{% endif %}
         <img src="{{ r.libro.immagine }}" alt="" width="245" height="325" loading="lazy">
         <span class="riga-testo"><span class="riga-mese">{{ r.mese }}</span><strong>{{ r.libro.titolo }}</strong></span>
       {% if r.libro.link %}</a>{% else %}</span>{% endif %}</li>
-    {%- endmacro %}
-    <ul class="uscite-righe">
-      {%- for r in righe %}{% if loop.index <= 2 %}{{ rigaUscita(r) }}{% endif %}{% endfor %}
+      {%- endfor %}
     </ul>
     {%- if righe.length > 2 %}
-    <details class="uscite-altre">
-      <summary>Altre {{ righe.length - 2 }} uscite</summary>
-      <ul class="uscite-righe">
-        {%- for r in righe %}{% if loop.index > 2 %}{{ rigaUscita(r) }}{% endif %}{% endfor %}
-      </ul>
-    </details>
+    <button class="uscite-altre" type="button" aria-expanded="false" aria-controls="uscite-righe">Altre {{ righe.length - 2 }} uscite</button>
     {%- endif %}
   </section>
   {%- endif %}

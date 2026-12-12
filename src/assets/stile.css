@@ -66,11 +66,18 @@ h1,h2,h3{line-height:1.2}
 .pill-paypal{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.45rem 1rem;border:2px solid var(--viola);border-radius:999px;color:var(--ink);text-decoration:none;font:600 1rem/1 var(--titoli)}
 .pill-paypal svg{width:1.05rem;height:1.05rem;flex:0 0 auto}
 .pill-paypal:hover{background:var(--soft)}
-.mese{margin:1rem 0 .5rem;padding:.55rem;background:var(--viola);color:#fff;text-align:center;font:600 1.1rem/1 var(--titoli);text-transform:uppercase}
 .uscite .titoletto{margin-bottom:.6rem}
-.copertina-uscita{display:block;margin-bottom:.5rem}
-.copertina-uscita img{width:100%}
-a.copertina-uscita:hover img{opacity:.9}
+/* Uscite: righe compatte (miniatura, mese, titolo); dalla terza in poi nella fisarmonica */
+.uscite-righe{display:block;list-style:none;margin:0;padding:0}
+.uscite-righe li>a,.uscite-righe li>span{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.9rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.uscite-righe img{width:3.6rem;height:auto;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.riga-mese{display:inline-block;margin-bottom:.3rem;padding:.2rem .45rem;background:var(--viola);color:#fff;font:600 .75rem/1 var(--titoli);text-transform:uppercase;letter-spacing:.04em}
+.riga-testo strong{display:block;font:600 1.02rem/1.25 var(--titoli)}
+.uscite-altre{display:none;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.8rem;padding:.6rem 1rem;border:2px solid var(--viola);border-radius:999px;background:none;color:var(--ink);font:600 1rem/1 var(--titoli);cursor:pointer}
+.uscite-altre::after{content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.uscite-altre[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.uscite-altre:hover{background:var(--soft)}
+.uscite-righe li>a:hover strong{color:var(--accento)}
 
 /* Colonna destra */
 .cerca input{width:100%;padding:.55rem .7rem;border:1px solid var(--line);font:inherit;font-size:.9rem}
@@ -311,8 +318,8 @@ address{font-style:normal;margin-bottom:.8rem}
 
 /* ---------- Schermi più stretti ---------- */
 
-/* Barra compatta, elenco uscite compatto e "continua a leggere": solo su telefono */
-.barra,.uscite-righe,.uscite-altre,.bio-altro{display:none}
+/* Barra compatta e "continua a leggere": solo su telefono */
+.barra,.bio-altro{display:none}
 @media (max-width:75rem){
   .testata,.slider{max-width:none}
   .colonne{padding:0 1rem}
@@ -347,6 +354,9 @@ address{font-style:normal;margin-bottom:.8rem}
   /* Il modulo Cerca della colonna c'è già nella barra (lente) */
   .destra .cerca{display:none}
   .laterale section:last-child{padding-bottom:0;margin-bottom:0}
+  /* Uscite: le prime due, le altre con il pulsante */
+  .uscite-altre{display:flex}
+  .uscite:not(.aperte) .uscite-righe li:nth-child(n+3){display:none}
   .colonne{margin-bottom:2.5rem}
   /* Bio: solo il primo paragrafo, il resto con "Continua a leggere" */
   .bio:not(.aperta) .bio-testo p:nth-child(n+2){display:none}
@@ -373,19 +383,6 @@ address{font-style:normal;margin-bottom:.8rem}
   .home-articoli .griglia .scheda-sommario,.home-articoli .griglia .pulsante{display:none}
   .destra,.sinistra{border-top:1px solid var(--line);padding-top:1.6rem}
   .sinistra{max-width:none}
-  /* Uscite: righe compatte al posto delle copertine grandi; dalla terza in poi nella fisarmonica */
-  .uscite>.mese,.uscite>.copertina-uscita{display:none}
-  .uscite-righe{display:block;list-style:none;margin:0;padding:0}
-  .uscite-righe li>a,.uscite-righe li>span{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.9rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
-  .uscite-righe img{width:3.6rem;height:auto;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-  .riga-mese{display:inline-block;margin-bottom:.3rem;padding:.2rem .45rem;background:var(--viola);color:#fff;font:600 .75rem/1 var(--titoli);text-transform:uppercase;letter-spacing:.04em}
-  .riga-testo strong{display:block;font:600 1.02rem/1.25 var(--titoli)}
-  .uscite-altre{display:block;margin-top:.2rem}
-  .uscite-altre summary{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.8rem;padding:.6rem 1rem;border:2px solid var(--viola);border-radius:999px;font:600 1rem/1 var(--titoli);cursor:pointer;list-style:none}
-  .uscite-altre summary::-webkit-details-marker{display:none}
-  .uscite-altre summary::after{content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-  .uscite-altre[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-  .uscite-altre[open] summary{margin-bottom:.3rem}
   .piede-colonne{grid-template-columns:1fr 1fr;gap:2rem 1.5rem}
 }
 @media (max-width:30rem){

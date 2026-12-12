@@ -65,3 +65,14 @@
     b.setAttribute("aria-expanded", "true");
   });
 })();
+
+// Uscite su telefono: "Altre N uscite" mostra e nasconde le righe dalla terza in poi
+(function () {
+  var b = document.querySelector(".uscite-altre");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    var aperto = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", aperto ? "false" : "true");
+    b.closest(".uscite").classList.toggle("aperte", !aperto);
+  });
+})();
