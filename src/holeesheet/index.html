@@ -1485,7 +1485,13 @@ function generaDati(o){
   else if (c >= 10) s.abil["Intuizione"] = "c";
   const f = DADO_TAGLIA[o.taglia];
   if (o.ruolo === "gregario") s.pfMan = "1";
-  else s.pfDadi = `${Math.max(1, Math.round(hp / ((f + 1) / 2 + v.cos)))}d${f}`;
+  else {
+    const nd = Math.max(1, Math.round(hp / ((f + 1) / 2 + v.cos)));
+    const media = Math.max(1, Math.floor(nd * (f + 1) / 2 + nd * v.cos));
+    // a GS molto bassi anche un solo dado della taglia sfora (es. 1d8 = 4 PF quando ne servono 2): PF fissi, senza dadi
+    if (Math.abs(media - hp) > Math.max(1, hp * .2)) s.pfMan = String(Math.max(1, Math.round(hp)));
+    else s.pfDadi = `${nd}d${f}`;
+  }
   s.ca = String(ca); s.gs = o.gs;
   s.iniz = c >= 15 ? "2bc" : c >= 10 ? "bc" : "des"; // come il MM 2024 (vedi la pagina Creare un mostro)
   if (o.ruolo === "gregario") s.peMan = fmtNum(Math.round((PE[o.gs] || 0) / 4));

@@ -1,4 +1,4 @@
-var CACHE="holeesheet-v7";
+var CACHE="holeesheet-v8";
 var FILES=["./","index.html","manifest.json","logo.svg","modern-screenshot.js","basefoglio.jpg","separatore.svg","icon-192.png","icon-512.png","apple-touch-icon.png","filigrana-beto.svg"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));
