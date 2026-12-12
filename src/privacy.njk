@@ -8,7 +8,7 @@ eleventyExcludeFromCollections: true
 <div class="testo">
 
 <p>Informativa sul trattamento dei dati personali ai sensi dell’art. 13 del Regolamento UE 2016/679 (GDPR).<br>
-<em>Ultimo aggiornamento: 11 dicembre 2026.</em></p>
+<em>Ultimo aggiornamento: 12 dicembre 2026.</em></p>
 
 <h2>1. Titolare del trattamento</h2>
 <p>Il titolare del trattamento è {{ contatti.nome }}{% if contatti.indirizzo %}, {{ contatti.indirizzo }}{% endif %}. Puoi scrivere a <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>{% if contatti.telefono %} o chiamare il {{ contatti.telefono }}{% endif %}.</p>
@@ -27,17 +27,18 @@ eleventyExcludeFromCollections: true
 <h2>5. Chi riceve i dati e trasferimenti fuori dall’UE</h2>
 <p>I dati non vengono venduti né diffusi. Per far funzionare il sito e il modulo ci appoggiamo a questi fornitori, che trattano i dati per nostro conto:</p>
 <ul>
-<li><strong>Cloudflare, Inc.</strong>: ospita il sito e gestisce il traffico; registra dati tecnici delle connessioni (per esempio l’indirizzo IP) per sicurezza e funzionamento.</li>
+<li><strong>Cloudflare, Inc.</strong>: ospita il sito e gestisce il traffico; registra dati tecnici delle connessioni (per esempio l’indirizzo IP) per sicurezza e funzionamento, e fornisce le statistiche di visita anonime descritte al punto 6 (Cloudflare Web Analytics).</li>
 <li><strong>Web3Forms</strong>: riceve i dati del modulo di contatto e li inoltra via email.</li>
 <li><strong>Google (Gmail)</strong>: il servizio di posta su cui arrivano e vengono conservati i messaggi.</li>
 </ul>
 <p>Questi fornitori possono trattare i dati anche fuori dall’Unione europea, in particolare negli Stati Uniti. In questi casi il trasferimento avviene con le garanzie previste dal GDPR (artt. 44 e seguenti), come le decisioni di adeguatezza della Commissione europea o le clausole contrattuali standard.</p>
 
 <h2>6. Cookie e dati salvati nel browser</h2>
-<p>Il sito non usa cookie di profilazione, strumenti di statistica o pubblicità. I caratteri tipografici sono ospitati sul sito stesso, senza servizi esterni.</p>
+<p>Il sito non usa cookie di profilazione né pubblicità. I caratteri tipografici sono ospitati sul sito stesso, senza servizi esterni.</p>
+<p><strong>Statistiche di visita.</strong> Per sapere quante persone leggono il sito e quali pagine, usiamo Cloudflare Web Analytics. Funziona senza cookie e senza salvare nulla nel tuo browser: un piccolo script invia a Cloudflare dati tecnici della visita (pagina vista, provenienza, tipo di browser e di dispositivo, paese, tempi di caricamento). Secondo Cloudflare, il servizio non usa l’indirizzo IP per identificarti né per seguirti tra siti diversi. Vediamo solo numeri aggregati, mai i singoli visitatori. La base giuridica è il legittimo interesse del titolare a capire come viene usato il sito (art. 6, par. 1, lett. f del GDPR).</p>
 <p><strong>Link affiliati Amazon.</strong> Il titolare partecipa al Programma Affiliazione Amazon EU, un programma di affiliazione che consente ai siti di percepire una commissione pubblicitaria pubblicizzando e fornendo link al sito Amazon.it. In qualità di Affiliato Amazon, il titolare riceve un guadagno dagli acquisti idonei. Alcuni link del sito (per esempio nella pagina <a href="/compendio/manuali/">Manuali</a>) portano ad Amazon.it e contengono un codice di affiliazione. Il sito non imposta cookie per questo. Se clicchi su uno di questi link, Amazon può usare cookie propri per attribuire l’eventuale acquisto, secondo la propria informativa sulla privacy e sui cookie.</p>
 <p><strong>Video di YouTube.</strong> Alcuni articoli contengono video di YouTube. Finché non premi play, la pagina non contatta YouTube. Se premi play, il video viene caricato da YouTube (Google) in modalità “privacy avanzata” (youtube-nocookie.com): da quel momento Google riceve dati tecnici come l’indirizzo IP e può salvare dati nel browser, secondo la propria informativa sulla privacy.</p>
-<p>La web app <a href="/fumble/">Fu.MBLE</a> salva nel tuo browser solo la lingua scelta (localStorage) e una copia dei propri file per funzionare anche offline. Sono dati tecnici che restano sul tuo dispositivo, non vengono inviati a noi, e puoi cancellarli in qualsiasi momento dalle impostazioni del browser.</p>
+<p>Le web app <a href="/fumble/">Fu.MBLE</a> e <a href="/holeesheet/">Holee Sheet</a> salvano nel tuo browser la lingua scelta (localStorage) e una copia dei propri file per funzionare anche offline. Holee Sheet salva anche le schede mostro che crei, comprese le immagini che carichi (localStorage e IndexedDB). Sono dati tecnici che restano sul tuo dispositivo, non vengono inviati a noi, e puoi cancellarli in qualsiasi momento dalle impostazioni del browser.</p>
 
 <h2>7. I tuoi diritti</h2>
 <p>In qualsiasi momento puoi esercitare i diritti previsti dagli articoli 15–22 del GDPR: chiedere l’accesso ai tuoi dati, la rettifica o la cancellazione, la limitazione del trattamento, opporti al trattamento e richiedere la portabilità dei dati. Basta scrivere a <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a>.</p>

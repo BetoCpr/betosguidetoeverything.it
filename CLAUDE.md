@@ -51,7 +51,7 @@ Ultimo aggiornamento: 7 dicembre 2026.
   **Risorse** nel menu = categoria “Risorse & Homebrew”.
 - `compendio/*.md` pagine del Compendio 5.5e (tabelle raggruppate per `gruppo`, colonne con titolo configurabile);
   `compendio/index.njk` indice.
-- `contatti/` modulo + pagina “grazie”; `cerca.njk` ricerca; `privacy.njk` informativa (art. 13 GDPR, aggiornata il 7/12/2026);
+- `contatti/` modulo + pagina “grazie”; `cerca.njk` ricerca; `privacy.njk` informativa (art. 13 GDPR, aggiornata il 12/12/2026: statistiche Cloudflare Web Analytics, dati salvati da Fu.MBLE e Holee Sheet);
   `web-app.njk`; `404.njk`.
 - `sitemap.njk` → `/sitemap.xml` (indirizzo da dare a Google Search Console) e `robots.njk` → `/robots.txt`.
   Le pagine escluse dalle raccolte (indici di articoli e compendio, privacy, categorie) sono aggiunte a mano nella sitemap:
