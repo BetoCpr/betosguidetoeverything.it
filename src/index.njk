@@ -11,9 +11,8 @@ slider: true
 {% include "griglia.njk" %}
 </div>
 {%- endif %}
-{%- if collections.articoli.length > 5 %}
-<p class="altri"><a class="pulsante pulsante-largo" href="/articoli/">Altri articoli</a></p>
-{%- endif %}
+{#- Pulsante sempre visibile, come "Vai al Compendio" #}
+<p class="altri"><a class="pulsante pulsante-pieno pulsante-largo" href="/articoli/">Vai agli articoli</a></p>
 
 {#- Compendio: al massimo 6 pagine, nello stesso ordine della pagina Compendio (campo "Ordine") #}
 {%- set pagineComp = collections.compendio | primi(6) %}
