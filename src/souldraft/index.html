@@ -14,6 +14,12 @@
 @font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+/* Font della carta (licenza SIL OFL 1.1, testi in fonts/) */
+@font-face{font-family:"Rubik Burned";font-weight:400;font-display:swap;src:url(fonts/rubik-burned-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-sans-3-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
 
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -30,7 +36,11 @@ body{
 .testata{width:100%;max-width:60rem;padding:1rem 1.25rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .testata a{color:#c9b6f5;text-decoration:none;font:500 .85rem/1.2 Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
 .testata a:hover{opacity:1;text-decoration:underline}
-h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+.lingue{display:flex;gap:.25rem}
+.lingue button{border:1px solid rgba(201,182,245,.45);background:transparent;color:#c9b6f5;border-radius:999px;padding:.25rem .6rem;cursor:pointer;
+  font:500 .78rem/1 Oswald,sans-serif;letter-spacing:.08em}
+.lingue button[aria-pressed="true"]{background:#613dc1;border-color:#b79cff;color:#fff}
+h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswald,sans-serif;letter-spacing:.03em;
   background:linear-gradient(90deg,#b89bff,#f0d9ff 45%,#8fd3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sotto{margin:0 1rem;text-wrap:balance;font-style:italic;opacity:.7;text-align:center;font-size:.95rem}
 
@@ -83,10 +93,13 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
 }
 .dorso .cornice{position:absolute;inset:14px;border-radius:11px;border:1.5px solid rgba(225,205,255,.55);
   box-shadow:inset 0 0 22px rgba(160,110,255,.35)}
-.dorso svg{position:absolute;left:50%;top:50%;width:68%;transform:translate(-50%,-55%);overflow:visible;
-  filter:drop-shadow(0 0 8px rgba(200,160,255,.8))}
+.dorso .anello{position:absolute;left:50%;top:47%;width:72%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  border:1.5px solid rgba(240,230,255,.5);box-shadow:0 0 0 9px rgba(240,230,255,.06),inset 0 0 30px rgba(190,140,255,.35)}
+.dorso .anello::before{content:"";position:absolute;inset:10px;border-radius:50%;border:1.5px dashed rgba(240,230,255,.45)}
+.dorso .logo{position:absolute;left:50%;top:47%;width:44%;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 0 6px rgba(220,190,255,.9)) drop-shadow(0 0 18px rgba(150,100,255,.7))}
 .dorso .scritta{position:absolute;left:0;right:0;bottom:12%;text-align:center;
-  font:500 .9rem/1 Oswald,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#e7dcff;opacity:.85;padding-left:.35em}
+  font:400 clamp(1.1rem,5vw,1.35rem)/1 "Rubik Burned",sans-serif;letter-spacing:.08em;color:#efe6ff;opacity:.9;text-shadow:0 0 10px rgba(190,140,255,.8)}
 
 /* --- fronte --- */
 .fronte{
@@ -96,18 +109,19 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
     radial-gradient(ellipse at 50% 0%,rgba(200,150,255,.35),transparent 60%),
     linear-gradient(165deg,#5a32b0 0%,#3a1d80 45%,#2a145e 100%);
 }
-.intro{margin:0 0 6%;text-align:center;font:italic 400 clamp(.78rem,3.4vw,.98rem)/1.3 "Source Serif 4",serif;color:#f1e8ff;text-shadow:0 0 10px rgba(200,160,255,.6)}
+.intro{margin:0 0 6%;text-align:center;font:italic 400 clamp(.85rem,3.6vw,1.05rem)/1.3 "Source Sans 3",sans-serif;color:#f1e8ff;text-shadow:0 0 10px rgba(200,160,255,.6)}
 .ritratto{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;
   box-shadow:0 0 0 2px rgba(240,225,255,.95),0 0 14px 2px rgba(200,150,255,.8),inset 0 0 20px rgba(0,0,0,.25)}
 .ritratto img{display:block;width:100%;height:100%;object-fit:cover}
 .ritratto::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 25px rgba(60,20,120,.35)}
 .riga{width:100%;height:2px;margin:6% 0 4%;border-radius:2px;
   background:linear-gradient(90deg,transparent,#e9dbff 15%,#b38cff 50%,#e9dbff 85%,transparent);box-shadow:0 0 8px rgba(200,160,255,.9)}
-.nome{margin:0;text-align:center;font:600 clamp(1.5rem,7.5vw,2.05rem)/1.05 Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;
+.titolo{display:flex;align-items:center;justify-content:center;gap:.45em;max-width:100%}
+.titolo img{height:clamp(1.6rem,7.5vw,2.1rem);width:auto;flex:none;filter:drop-shadow(0 0 5px rgba(200,160,255,.9))}
+.nome{margin:0;text-align:left;font:700 clamp(1.5rem,7.2vw,2rem)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.01em;
   background:linear-gradient(90deg,#d7c3ff,#ffffff 50%,#c2e6ff);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 6px rgba(190,140,255,.7))}
-.fonte{margin:auto 0 0;padding-top:.6em;text-align:center;font:400 clamp(.66rem,2.8vw,.8rem)/1.3 "Source Serif 4",serif;color:#dccdfb}
-.fonte b{display:block;font:500 .95em/1.2 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f3ecff;margin-top:.25em}
+.fonte{margin:auto 0 0;padding-top:.6em;text-align:center;font:400 clamp(.74rem,3vw,.88rem)/1.3 "Source Sans 3",sans-serif;color:#e2d6fc;letter-spacing:.01em}
 
 /* ---------- Pulsante ---------- */
 .pesca{
@@ -132,33 +146,30 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
 <body>
 <header class="testata">
   <a href="/">← Beto's Guide to Everything</a>
+  <div class="lingue" role="group" aria-label="Lingua / Language">
+    <button type="button" data-lingua="it">IT</button><button type="button" data-lingua="en">EN</button>
+  </div>
 </header>
 
 <h1>Soul Draft</h1>
-<p class="sotto">Pesca una carta: il destino sceglie la tua prossima vita.</p>
+<p class="sotto" data-t="sotto">Pesca una carta: il destino sceglie la tua prossima vita.</p>
 
 <div class="tavolo">
   <div class="carta" id="carta" role="img" aria-label="Carta coperta">
     <div class="giro" id="giro">
       <div class="faccia dorso" aria-hidden="true">
         <div class="cornice"></div>
-        <svg viewBox="0 0 200 200" fill="none" stroke="#f0e6ff" stroke-width="2">
-          <circle cx="100" cy="100" r="92" opacity=".55"/>
-          <circle cx="100" cy="100" r="80" stroke-dasharray="2 6" opacity=".8"/>
-          <path d="M100 18 L118 82 L182 100 L118 118 L100 182 L82 118 L18 100 L82 82 Z" opacity=".9"/>
-          <path d="M100 46 L110 90 L154 100 L110 110 L100 154 L90 110 L46 100 L90 90 Z" fill="rgba(240,225,255,.18)"/>
-          <circle cx="100" cy="100" r="16" fill="#2b145c"/>
-          <text x="100" y="109" text-anchor="middle" fill="#fff" stroke="none" font-family="Oswald,sans-serif" font-weight="600" font-size="26">?</text>
-        </svg>
+        <div class="anello"></div>
+        <img class="logo" src="logo.svg" alt="">
         <div class="scritta">Soul Draft</div>
         <div class="olo"></div><div class="luce"></div><div class="bordo"></div>
       </div>
       <div class="faccia fronte" aria-live="polite">
-        <p class="intro">Benvenuto al mondo,<br>ti sei reincarnato in:</p>
+        <p class="intro" data-t="intro">Benvenuto al mondo,<br>ti sei reincarnato in:</p>
         <div class="ritratto"><img id="img" alt="" width="400" height="400"></div>
         <div class="riga"></div>
-        <h2 class="nome" id="nome"></h2>
-        <p class="fonte"><span id="manuale"></span><b id="pagina"></b></p>
+        <div class="titolo"><img src="logo.svg" alt=""><h2 class="nome" id="nome"></h2></div>
+        <p class="fonte" id="manuale"></p>
         <div class="olo"></div><div class="luce"></div><div class="bordo"></div>
       </div>
     </div>
@@ -168,7 +179,7 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
 <button class="pesca" id="pesca" type="button">Pesca la carta</button>
 <p class="nota" id="nota"></p>
 
-<p class="piede">Blog amatoriale non ufficiale, non approvato né sponsorizzato da Wizards of the Coast. Nomi, manuali e pagine sono riferimenti; le illustrazioni sono di Beto.</p>
+<p class="piede" data-t="piede">Blog amatoriale non ufficiale, non approvato né sponsorizzato da Wizards of the Coast. Nomi e manuali sono riferimenti; le illustrazioni sono di Beto.</p>
 
 <script src="specie.js"></script>
 <script>
@@ -181,7 +192,35 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
   const img = document.getElementById('img');
   const nome = document.getElementById('nome');
   const manuale = document.getElementById('manuale');
-  const pagina = document.getElementById('pagina');
+  const TESTI = {
+    it: { sotto: 'Pesca una carta: il destino sceglie la tua prossima vita.',
+          intro: 'Benvenuto al mondo,<br>ti sei reincarnato in:',
+          piede: 'Blog amatoriale non ufficiale, non approvato né sponsorizzato da Wizards of the Coast. Nomi e manuali sono riferimenti; le illustrazioni sono di Beto.',
+          pesca: 'Pesca la carta', ancora: 'Reincarnati di nuovo', coperta: 'Carta coperta', esito: 'Ti sei reincarnato in: ',
+          permesso: 'Senza permesso al movimento, il riflesso si muove da solo.' },
+    en: { sotto: 'Draw a card: fate picks your next life.',
+          intro: 'Welcome to the world,<br>you have been reincarnated as:',
+          piede: 'Unofficial fan blog, not approved or endorsed by Wizards of the Coast. Names and books are references; illustrations by Beto.',
+          pesca: 'Draw the card', ancora: 'Reincarnate again', coperta: 'Face-down card', esito: 'You have been reincarnated as: ',
+          permesso: 'Without motion access, the shine moves on its own.' }
+  };
+  let lingua = 'it';
+  try { lingua = localStorage.getItem('souldraft-lingua') || ''; } catch(e){}
+  if (!TESTI[lingua]) lingua = (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';
+  const T = k => TESTI[lingua][k];
+  function applicaLingua(){
+    document.documentElement.lang = lingua;
+    document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = T(el.dataset.t); });
+    document.querySelectorAll('[data-lingua]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lingua === lingua));
+    pesca.textContent = scoperta ? T('ancora') : T('pesca');
+    if (nota.textContent) nota.textContent = T('permesso');
+    if (ultima >= 0) mostra(ultima); else carta.setAttribute('aria-label', T('coperta'));
+  }
+  document.querySelectorAll('[data-lingua]').forEach(b => b.addEventListener('click', () => {
+    lingua = b.dataset.lingua;
+    try { localStorage.setItem('souldraft-lingua', lingua); } catch(e){}
+    applicaLingua();
+  }));
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // precarica le immagini
@@ -198,11 +237,11 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
   }
   function mostra(n){
     const s = SPECIE[n]; ultima = n;
-    img.src = 'specie/' + s.immagine; img.alt = s.nome;
-    nome.textContent = s.nome;
-    manuale.textContent = s.manuale;
-    pagina.textContent = 'pagina ' + s.pagina;
-    carta.setAttribute('aria-label', 'Ti sei reincarnato in: ' + s.nome + ', ' + s.manuale + ', pagina ' + s.pagina);
+    if (!img.src.endsWith(s.immagine)) img.src = 'specie/' + s.immagine;
+    const nn = (lingua === 'en' && s.nome_en) || s.nome;
+    const m = (lingua === 'en' && s.manuale_en) || s.manuale;
+    img.alt = nn; nome.textContent = nn; manuale.textContent = m;
+    carta.setAttribute('aria-label', T('esito') + nn + ', ' + m);
   }
   function gira(gradi, lungo){
     angolo += gradi;
@@ -219,7 +258,7 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
     if (img.decode) { try { await img.decode(); } catch(e){} }
     await gira(540, true);                      // giro e mezzo, si scopre
     scoperta = true;
-    pesca.textContent = 'Reincarnati di nuovo';
+    pesca.textContent = T('ancora');
     occupato = false; pesca.disabled = false;
   }
   pesca.addEventListener('click', draft);
@@ -253,7 +292,7 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
     if (typeof D.requestPermission === 'function') {   // iPhone / iPad
       D.requestPermission().then(s => {
         if (s === 'granted') window.addEventListener('deviceorientation', orientamento);
-        else if (matchMedia('(pointer: coarse)').matches) nota.textContent = 'Senza permesso al movimento, il riflesso si muove da solo.';
+        else if (matchMedia('(pointer: coarse)').matches) nota.textContent = T('permesso');
       }).catch(() => {});
     } else {
       window.addEventListener('deviceorientation', orientamento);
@@ -280,6 +319,7 @@ h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;l
     s.setProperty('--ang', (cx * 120 + cy * 60).toFixed(1) + 'deg');
     requestAnimationFrame(ciclo);
   }
+  applicaLingua();
   if (ridotto) { carta.style.setProperty('--mx','35%'); carta.style.setProperty('--my','30%'); }
   else requestAnimationFrame(ciclo);
 })();
