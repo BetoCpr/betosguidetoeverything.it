@@ -38,19 +38,23 @@ body{
 .testata{width:100%;max-width:60rem;padding:1rem 1.25rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .testata a{color:#c9b6f5;text-decoration:none;font:500 .85rem/1.2 Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
 .testata a:hover{opacity:1;text-decoration:underline}
+.testata a.blog{opacity:.92;line-height:0}
+.testata a.blog:hover{opacity:1}
+.testata a.blog img{height:3rem;width:auto;display:block}
 .lingue{display:flex;gap:.6rem}
 .lingue button{padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:.3rem;opacity:.6;transition:opacity .2s}
 .lingue button svg{width:2rem;aspect-ratio:3/2;height:auto;border-radius:.3rem;display:block;overflow:hidden}
 .lingue button[aria-pressed="true"]{opacity:1;outline:2px solid #b79cff;outline-offset:3px}
 .lingue button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswald,sans-serif;letter-spacing:.03em;
-  background:linear-gradient(90deg,#b89bff,#f0d9ff 45%,#8fd3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{display:flex;align-items:center;gap:.35em;margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswald,sans-serif;letter-spacing:.03em}
+h1 span{background:linear-gradient(90deg,#b89bff,#f0d9ff 45%,#8fd3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .spirale{height:1.05em;width:auto;flex:none;filter:drop-shadow(0 0 6px rgba(190,150,255,.7))}
 .sotto{margin:0 1rem;text-wrap:balance;font-style:italic;opacity:.7;text-align:center;font-size:.95rem}
 
 /* ---------- La carta ---------- */
 .tavolo{
   /* larghezza: limitata anche dall'altezza dello schermo, così carta e pulsante stanno sempre nella schermata */
-  --w:max(190px,min(76vw,330px,calc((100svh - 250px) * .716)));
+  --w:max(190px,min(76vw,330px,calc((100svh - 275px) * .716)));
   position:relative;margin:2rem 0 1.6rem;width:var(--w);aspect-ratio:63/88;
   perspective:1100px;container-type:inline-size;
 }
@@ -169,7 +173,9 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
 .piede a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 
 @media (max-height:560px){
-  h1{margin-top:.4rem;font-size:1.8rem}
+  h1{margin-top:.2rem;font-size:1.8rem}
+  .testata{padding-top:.5rem}
+  .testata a.blog img{height:2.2rem}
   .sotto{display:none}
   .tavolo{margin:1rem 0 1.1rem;--w:max(140px,min(76vw,330px,calc((100svh - 175px) * .716)))}
 }
@@ -181,13 +187,13 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
 </head>
 <body>
 <header class="testata">
-  <a href="/">← Beto's Guide to Everything</a>
+  <a class="blog" href="/" aria-label="Beto's Guide to Everything: torna al blog"><img src="logo-beto.svg" alt="Beto's Guide to Everything" width="74" height="48"></a>
   <div class="lingue" role="group" aria-label="Lingua / Language">
     <button type="button" data-lingua="it" aria-label="Italiano"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></button><button type="button" data-lingua="en" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="fu"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="fv"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fu)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fv)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
   </div>
 </header>
 
-<h1>Soul Draft</h1>
+<h1><img class="spirale" src="logo.svg" alt="" width="285" height="305"><span>Soul Draft</span></h1>
 <p class="sotto" data-t="sotto">Pesca una carta: il destino sceglie la tua prossima vita.</p>
 
 <div class="tavolo">
