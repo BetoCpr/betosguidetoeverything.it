@@ -14,5 +14,13 @@
     "banner": "/assets/img/holeesheet-banner.webp",
     "descrizione": "Crea schede mostro per D&D 5.5e (edizione 2024), anche generate per GS e ruolo, e stampale su un foglio A4. In italiano e in inglese.",
     "lingue": "IT · EN"
+  },
+  {
+    "nome": "Soul Draft",
+    "url": "/souldraft/",
+    "icona": "/assets/souldraft-icon.png",
+    "banner": "/assets/img/souldraft-banner.webp",
+    "descrizione": "Pesca una carta e scopri in quale specie di D&D 5.5e (edizione 2024) ti sei reincarnato: 67 specie dai manuali ufficiali. In italiano e in inglese.",
+    "lingue": "IT · EN"
   }
 ]
