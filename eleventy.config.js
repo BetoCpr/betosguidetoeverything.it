@@ -16,6 +16,9 @@ export default function (eleventyConfig) {
   // Holee Sheet: pagina unica già pronta, copiata così com'è
   eleventyConfig.addPassthroughCopy("src/holeesheet");
   eleventyConfig.ignores.add("src/holeesheet/**");
+  // Soul Draft: pagina unica già pronta, copiata così com'è (in prova)
+  eleventyConfig.addPassthroughCopy("src/souldraft");
+  eleventyConfig.ignores.add("src/souldraft/**");
   // Pannello per scrivere gli articoli (Sveltia CMS)
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.ignores.add("src/admin/**");

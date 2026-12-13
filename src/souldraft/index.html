@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soul Draft · Beto's Guide to Everything</title>
+<meta name="description" content="Pesca una carta e scopri in quale specie di D&amp;D 5.5e ti sei reincarnato.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120d22">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(/assets/fonts/oswald-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(/assets/fonts/oswald-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;
+  font-family:"Source Serif 4",Georgia,serif;color:#efe8ff;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 45%,#2a1a52 0%,rgba(42,26,82,0) 70%),
+    radial-gradient(#ffffff0d 1px,transparent 1.4px) 0 0/22px 22px,
+    #120d22;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.testata{width:100%;max-width:60rem;padding:1rem 1.25rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.testata a{color:#c9b6f5;text-decoration:none;font:500 .85rem/1.2 Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.testata a:hover{opacity:1;text-decoration:underline}
+h1{margin:1.4rem 0 .2rem;font:600 clamp(1.6rem,5vw,2.3rem)/1 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(90deg,#b89bff,#f0d9ff 45%,#8fd3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sotto{margin:0 1rem;text-wrap:balance;font-style:italic;opacity:.7;text-align:center;font-size:.95rem}
+
+/* ---------- La carta ---------- */
+.tavolo{
+  --w:min(76vw,330px);
+  position:relative;margin:2rem 0 1.6rem;width:var(--w);aspect-ratio:63/88;
+  perspective:1100px;
+}
+.tavolo::after{ /* ombra sul tavolo */
+  content:"";position:absolute;left:10%;right:10%;bottom:-9%;height:9%;
+  background:radial-gradient(ellipse at center,rgba(150,90,255,.45),transparent 70%);filter:blur(8px);z-index:-1
+}
+.carta{
+  --rx:0deg;--ry:0deg;--mx:50%;--my:50%;--ang:0deg;
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateX(var(--rx)) rotateY(var(--ry));
+  cursor:pointer;touch-action:pan-y;
+}
+.giro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.45,.05,.55,.95)}
+.giro.lungo{transition-duration:1.15s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+.faccia{
+  position:absolute;inset:0;border-radius:18px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 0 0 1.5px rgba(235,215,255,.9),0 0 18px 3px rgba(176,120,255,.65),0 0 55px 8px rgba(120,70,255,.35),0 25px 50px rgba(0,0,0,.55);
+}
+.fronte{transform:rotateY(180deg)}
+
+/* bordo olografico (anello) */
+.bordo{position:absolute;inset:0;border-radius:inherit;padding:4px;pointer-events:none;z-index:5;
+  background:conic-gradient(from var(--ang),#ff7bf2,#9d7bff,#6fe3ff,#b5ffcf,#ffe48a,#ff8fbf,#ff7bf2);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:.9;filter:saturate(1.2)}
+/* arcobaleno che scorre col movimento */
+.olo{position:absolute;inset:0;pointer-events:none;z-index:6;mix-blend-mode:color-dodge;opacity:.45;
+  background:repeating-linear-gradient(115deg,
+    rgba(255,90,220,0) 0%,hsla(290,100%,70%,.55) 7%,hsla(200,100%,70%,.5) 14%,hsla(140,100%,72%,.35) 20%,hsla(50,100%,70%,.45) 26%,rgba(255,90,220,0) 34%);
+  background-size:260% 260%;background-position:var(--mx) var(--my)}
+/* riflesso di luce */
+.luce{position:absolute;inset:0;pointer-events:none;z-index:7;mix-blend-mode:overlay;
+  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.75) 0%,rgba(255,255,255,.15) 28%,transparent 55%)}
+
+/* --- dorso --- */
+.dorso{
+  background:
+    radial-gradient(circle at 50% 50%,rgba(190,140,255,.35),transparent 55%),
+    repeating-conic-gradient(from 45deg at 50% 50%,rgba(255,255,255,.05) 0 25%,transparent 0 50%) 0 0/26px 26px,
+    linear-gradient(160deg,#4a2795,#25114f 55%,#3d1c7a);
+}
+.dorso .cornice{position:absolute;inset:14px;border-radius:11px;border:1.5px solid rgba(225,205,255,.55);
+  box-shadow:inset 0 0 22px rgba(160,110,255,.35)}
+.dorso svg{position:absolute;left:50%;top:50%;width:68%;transform:translate(-50%,-55%);overflow:visible;
+  filter:drop-shadow(0 0 8px rgba(200,160,255,.8))}
+.dorso .scritta{position:absolute;left:0;right:0;bottom:12%;text-align:center;
+  font:500 .9rem/1 Oswald,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#e7dcff;opacity:.85;padding-left:.35em}
+
+/* --- fronte --- */
+.fronte{
+  display:flex;flex-direction:column;align-items:center;
+  padding:7% 7.5% 6%;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(200,150,255,.35),transparent 60%),
+    linear-gradient(165deg,#5a32b0 0%,#3a1d80 45%,#2a145e 100%);
+}
+.intro{margin:0 0 6%;text-align:center;font:italic 400 clamp(.78rem,3.4vw,.98rem)/1.3 "Source Serif 4",serif;color:#f1e8ff;text-shadow:0 0 10px rgba(200,160,255,.6)}
+.ritratto{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;
+  box-shadow:0 0 0 2px rgba(240,225,255,.95),0 0 14px 2px rgba(200,150,255,.8),inset 0 0 20px rgba(0,0,0,.25)}
+.ritratto img{display:block;width:100%;height:100%;object-fit:cover}
+.ritratto::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 25px rgba(60,20,120,.35)}
+.riga{width:100%;height:2px;margin:6% 0 4%;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#e9dbff 15%,#b38cff 50%,#e9dbff 85%,transparent);box-shadow:0 0 8px rgba(200,160,255,.9)}
+.nome{margin:0;text-align:center;font:600 clamp(1.5rem,7.5vw,2.05rem)/1.05 Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;
+  background:linear-gradient(90deg,#d7c3ff,#ffffff 50%,#c2e6ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 6px rgba(190,140,255,.7))}
+.fonte{margin:auto 0 0;padding-top:.6em;text-align:center;font:400 clamp(.66rem,2.8vw,.8rem)/1.3 "Source Serif 4",serif;color:#dccdfb}
+.fonte b{display:block;font:500 .95em/1.2 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f3ecff;margin-top:.25em}
+
+/* ---------- Pulsante ---------- */
+.pesca{
+  position:relative;margin:.4rem 0 .6rem;padding:.85rem 2.2rem;border:0;border-radius:999px;cursor:pointer;
+  font:600 1.05rem/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(135deg,#8a5cff,#613dc1 55%,#4b2aa3);
+  box-shadow:0 0 0 1.5px rgba(230,210,255,.7),0 0 22px rgba(150,100,255,.55),0 8px 20px rgba(0,0,0,.4);
+  transition:transform .15s,box-shadow .2s,opacity .2s
+}
+.pesca:hover{transform:translateY(-1px);box-shadow:0 0 0 1.5px rgba(240,225,255,.9),0 0 30px rgba(170,120,255,.75),0 10px 24px rgba(0,0,0,.45)}
+.pesca:active{transform:translateY(1px) scale(.98)}
+.pesca:disabled{opacity:.6;cursor:default}
+.pesca:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nota{margin:.3rem 1rem 0;font-size:.8rem;opacity:.55;text-align:center;min-height:1.2em}
+.piede{margin-top:auto;padding:2rem 1rem 1.2rem;font-size:.72rem;opacity:.45;text-align:center;max-width:36rem}
+
+@media (prefers-reduced-motion:reduce){
+  .giro,.giro.lungo{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+<header class="testata">
+  <a href="/">← Beto's Guide to Everything</a>
+</header>
+
+<h1>Soul Draft</h1>
+<p class="sotto">Pesca una carta: il destino sceglie la tua prossima vita.</p>
+
+<div class="tavolo">
+  <div class="carta" id="carta" role="img" aria-label="Carta coperta">
+    <div class="giro" id="giro">
+      <div class="faccia dorso" aria-hidden="true">
+        <div class="cornice"></div>
+        <svg viewBox="0 0 200 200" fill="none" stroke="#f0e6ff" stroke-width="2">
+          <circle cx="100" cy="100" r="92" opacity=".55"/>
+          <circle cx="100" cy="100" r="80" stroke-dasharray="2 6" opacity=".8"/>
+          <path d="M100 18 L118 82 L182 100 L118 118 L100 182 L82 118 L18 100 L82 82 Z" opacity=".9"/>
+          <path d="M100 46 L110 90 L154 100 L110 110 L100 154 L90 110 L46 100 L90 90 Z" fill="rgba(240,225,255,.18)"/>
+          <circle cx="100" cy="100" r="16" fill="#2b145c"/>
+          <text x="100" y="109" text-anchor="middle" fill="#fff" stroke="none" font-family="Oswald,sans-serif" font-weight="600" font-size="26">?</text>
+        </svg>
+        <div class="scritta">Soul Draft</div>
+        <div class="olo"></div><div class="luce"></div><div class="bordo"></div>
+      </div>
+      <div class="faccia fronte" aria-live="polite">
+        <p class="intro">Benvenuto al mondo,<br>ti sei reincarnato in:</p>
+        <div class="ritratto"><img id="img" alt="" width="400" height="400"></div>
+        <div class="riga"></div>
+        <h2 class="nome" id="nome"></h2>
+        <p class="fonte"><span id="manuale"></span><b id="pagina"></b></p>
+        <div class="olo"></div><div class="luce"></div><div class="bordo"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="pesca" id="pesca" type="button">Pesca la carta</button>
+<p class="nota" id="nota"></p>
+
+<p class="piede">Blog amatoriale non ufficiale, non approvato né sponsorizzato da Wizards of the Coast. Nomi, manuali e pagine sono riferimenti; le illustrazioni sono di Beto.</p>
+
+<script src="specie.js"></script>
+<script>
+(function(){
+  const SPECIE = window.SPECIE || [];
+  const carta = document.getElementById('carta');
+  const giro = document.getElementById('giro');
+  const pesca = document.getElementById('pesca');
+  const nota = document.getElementById('nota');
+  const img = document.getElementById('img');
+  const nome = document.getElementById('nome');
+  const manuale = document.getElementById('manuale');
+  const pagina = document.getElementById('pagina');
+  const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // precarica le immagini
+  SPECIE.forEach(s => { const i = new Image(); i.src = 'specie/' + s.immagine; });
+
+  /* ---------- Pesca ---------- */
+  let angolo = 0, scoperta = false, ultima = -1, occupato = false;
+  const attendi = ms => new Promise(r => setTimeout(r, ms));
+
+  function scegli(){
+    if (SPECIE.length < 2) return 0;
+    let n; do { n = Math.floor(Math.random() * SPECIE.length); } while (n === ultima);
+    return n;
+  }
+  function mostra(n){
+    const s = SPECIE[n]; ultima = n;
+    img.src = 'specie/' + s.immagine; img.alt = s.nome;
+    nome.textContent = s.nome;
+    manuale.textContent = s.manuale;
+    pagina.textContent = 'pagina ' + s.pagina;
+    carta.setAttribute('aria-label', 'Ti sei reincarnato in: ' + s.nome + ', ' + s.manuale + ', pagina ' + s.pagina);
+  }
+  function gira(gradi, lungo){
+    angolo += gradi;
+    giro.classList.toggle('lungo', !!lungo);
+    giro.style.transform = 'rotateY(' + angolo + 'deg)';
+    return attendi(ridotto ? 20 : (lungo ? 1150 : 550));
+  }
+  async function draft(){
+    if (occupato || !SPECIE.length) return;
+    occupato = true; pesca.disabled = true;
+    chiediGiroscopio();
+    if (scoperta) await gira(180, false);      // torna sul dorso
+    mostra(scegli());
+    if (img.decode) { try { await img.decode(); } catch(e){} }
+    await gira(540, true);                      // giro e mezzo, si scopre
+    scoperta = true;
+    pesca.textContent = 'Reincarnati di nuovo';
+    occupato = false; pesca.disabled = false;
+  }
+  pesca.addEventListener('click', draft);
+  carta.addEventListener('click', draft);
+
+  /* ---------- Inclinazione e riflesso ---------- */
+  const MAX = 16;                // gradi massimi di inclinazione
+  let tx = 0, ty = 0, cx = 0, cy = 0;  // bersaglio e valore attuale (-1..1)
+  let ultimoInput = -1e9, giroscopioAttivo = false;
+
+  function puntatore(e){
+    const r = carta.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+    ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    ultimoInput = performance.now();
+  }
+  window.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') puntatore(e); });
+  carta.addEventListener('pointerdown', puntatore);
+
+  let base = null;
+  function orientamento(e){
+    if (e.beta == null) return;
+    if (!base) base = { b: e.beta, g: e.gamma };
+    tx = Math.max(-1, Math.min(1, (e.gamma - base.g) / 25));
+    ty = Math.max(-1, Math.min(1, (e.beta - base.b) / 25));
+    giroscopioAttivo = true; ultimoInput = performance.now();
+  }
+  function chiediGiroscopio(){
+    if (giroscopioAttivo || !window.DeviceOrientationEvent) return;
+    const D = window.DeviceOrientationEvent;
+    if (typeof D.requestPermission === 'function') {   // iPhone / iPad
+      D.requestPermission().then(s => {
+        if (s === 'granted') window.addEventListener('deviceorientation', orientamento);
+        else if (matchMedia('(pointer: coarse)').matches) nota.textContent = 'Senza permesso al movimento, il riflesso si muove da solo.';
+      }).catch(() => {});
+    } else {
+      window.addEventListener('deviceorientation', orientamento);
+    }
+  }
+  // su Android e computer non serve permesso: proviamo subito
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+    window.addEventListener('deviceorientation', orientamento);
+  }
+
+  function ciclo(t){
+    // senza input recente: ondeggia da sola
+    if (!ridotto && t - ultimoInput > 2500) {
+      tx = Math.sin(t / 1700) * .55;
+      ty = Math.sin(t / 2300 + 1) * .35;
+    }
+    const k = (t - ultimoInput > 2500) ? .04 : .12;
+    cx += (tx - cx) * k; cy += (ty - cy) * k;
+    const s = carta.style;
+    s.setProperty('--ry', (cx * MAX).toFixed(2) + 'deg');
+    s.setProperty('--rx', (-cy * MAX).toFixed(2) + 'deg');
+    s.setProperty('--mx', (50 + cx * 50).toFixed(1) + '%');
+    s.setProperty('--my', (50 + cy * 50).toFixed(1) + '%');
+    s.setProperty('--ang', (cx * 120 + cy * 60).toFixed(1) + 'deg');
+    requestAnimationFrame(ciclo);
+  }
+  if (ridotto) { carta.style.setProperty('--mx','35%'); carta.style.setProperty('--my','30%'); }
+  else requestAnimationFrame(ciclo);
+})();
+</script>
+</body>
+</html>
