@@ -69,6 +69,7 @@ Ultimo aggiornamento: 7 dicembre 2026.
 - `holeesheet/`: **Holee Sheet** (builder di schede mostro A4, pagina unica `index.html` + `modern-screenshot.js` per l’export JPEG).
   Pubblica dall’11/12/2026: in `webapp.json` (banner `assets/img/holeesheet-banner.webp`, di Beto), nella sitemap, senza `noindex`. Provata su Chrome e iPhone.
   Copiata così com’è come Fu.MBLE (passthrough + ignore in `eleventy.config.js`).
+- `souldraft/`: **Soul Draft** (carta che si gira e mostra una specie a caso, effetto olografico CSS 3D + giroscopio). **In prova** dal 13/12/2026: `noindex`, non linkata in menu/webapp.json/sitemap. Specie in `souldraft/specie.js`, immagini (di Daniel) in `souldraft/specie/`. Passthrough + ignore come Holee Sheet.
 - Le **bozze** (`bozza: true`) non vengono pubblicate affatto (preprocessore in `eleventy.config.js`).
 
 ## Grafica (dal PSD `TEMPLATE_SITO.psd` di Beto)
