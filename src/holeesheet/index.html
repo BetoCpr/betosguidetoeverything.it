@@ -85,6 +85,10 @@ button,input,select,textarea{font:inherit}
 @media (max-width:900px){.area{grid-template-columns:minmax(0,1fr)}.anteprima{position:static;order:-1}}
 .legale{max-width:1340px;margin:0 auto;padding:.5rem 1rem 2rem;font-size:.8rem;color:var(--muted);text-align:center;line-height:1.5}
 .legale a{color:var(--accento)}
+.caffe{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 .9rem;padding:.45rem 1rem;border:2px solid #8e72c8;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font:600 1rem/1 Oswald,sans-serif}
+.legale .caffe{color:var(--ink)}
+.caffe:hover{background:var(--soft)}
+.caffe svg{width:1.05rem;height:1.05rem;flex:none}
 .su{position:fixed;right:1rem;bottom:1rem;z-index:20;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--accento);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
 .su.visibile{opacity:1;pointer-events:auto}
 .check{display:flex;align-items:center;gap:.4rem;color:var(--ink)}
@@ -348,7 +352,7 @@ dialog .azioni{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
   <p class="info" data-t="iStampa"></p>
 </section>
 </main>
-<footer class="legale"><p data-th="legale"></p></footer>
+<footer class="legale"><a class="caffe" href="https://www.paypal.com/paypalme/betocap?locale.x=it_IT&amp;country.x=IT" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg><span data-th="caffe">Offrimi un caffè &lt;3</span></a><p data-th="legale"></p></footer>
 <button class="su" id="b-su" type="button" data-ta="su">↑</button>
 
 <dialog id="arch">
@@ -420,6 +424,7 @@ it: {
   pVoceNome:"Nome (es. Artiglio)", pVoceTesto:"Testo", su:"Su", giu:"Giù", togli:"Togli", aggiungi:"+ Aggiungi a", intro:"Introduzione", pIntro:"Usi delle azioni leggendarie: 3 (4 nella tana)…",
   lImg:"Immagine", fImg:"Immagine del mostro", fPos:"Posizione", oAlto:"In alto, a tutta pagina", oCol:"Nella colonna, prima della scheda", oDopo:"Nella colonna, dopo la scheda",
   fAlt:"Altezza (se in alto):", togliImg:"Togli immagine", fCrediti:"Crediti dell’immagine (autore, fonte, licenza)", pCrediti:"es. Mario Rossi, ArtStation, CC BY 4.0", crediti:"Immagine:", fMolt:"Fondi l’immagine col foglio (effetto moltiplica: il bianco sparisce)", su:"Torna su",
+  caffe:"Offrimi un caffè &lt;3",
   legale:"Holee Sheet è uno strumento amatoriale non ufficiale di Beto’s Guide to Everything, non approvato né sponsorizzato da Wizards of the Coast. Compatibile con la 5.5e (edizione 2024).<br>Include materiale tratto dal <a href=\"https://www.dndbeyond.com/srd\" target=\"_blank\" rel=\"noopener\">System Reference Document 5.2.1</a> (“SRD 5.2.1”) di Wizards of the Coast LLC. L’SRD 5.2.1 è concesso in licenza <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\" target=\"_blank\" rel=\"noopener\">Creative Commons Attribution 4.0 International</a>.",
   lDescr:"Descrizione", fTitolo:"Titolo", pDescrTit:"Descrizione", fDescr:"Testo (storia, comportamento, consigli per il DM)",
   lImp:"Impaginazione", fCol:"Colonne", oDue:"Due", oUna:"Una", fTesto:"Testo", oAuto:"Dimensione automatica", oScelgo:"Scelgo io", fDim:"Dimensione:",
@@ -468,6 +473,7 @@ en: {
   pVoceNome:"Name (e.g. Claw)", pVoceTesto:"Text", su:"Up", giu:"Down", togli:"Remove", aggiungi:"+ Add to", intro:"Introduction", pIntro:"Legendary Action Uses: 3 (4 in Lair)…",
   lImg:"Image", fImg:"Monster image", fPos:"Position", oAlto:"On top, full width", oCol:"In the column, before the stat block", oDopo:"In the column, after the stat block",
   fAlt:"Height (if on top):", togliImg:"Remove image", fCrediti:"Image credits (artist, source, license)", pCrediti:"e.g. Jane Doe, ArtStation, CC BY 4.0", crediti:"Image:", fMolt:"Blend the image with the paper (multiply: white disappears)", su:"Back to top",
+  caffe:"Buy me a coffee &lt;3",
   legale:"Holee Sheet is an unofficial fan tool by Beto’s Guide to Everything, not approved or endorsed by Wizards of the Coast. Compatible with 5.5e (2024 edition).<br>This work includes material from the <a href=\"https://www.dndbeyond.com/srd\" target=\"_blank\" rel=\"noopener\">System Reference Document 5.2.1</a> (“SRD 5.2.1”) by Wizards of the Coast LLC. The SRD 5.2.1 is licensed under the <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\" target=\"_blank\" rel=\"noopener\">Creative Commons Attribution 4.0 International License</a>.",
   lDescr:"Description", fTitolo:"Title", pDescrTit:"Description", fDescr:"Text (lore, behavior, tips for the DM)",
   lImp:"Layout", fCol:"Columns", oDue:"Two", oUna:"One", fTesto:"Text", oAuto:"Automatic size", oScelgo:"Let me choose", fDim:"Size:",

@@ -49,9 +49,10 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
 
 /* ---------- La carta ---------- */
 .tavolo{
-  --w:min(76vw,330px);
+  /* larghezza: limitata anche dall'altezza dello schermo, così carta e pulsante stanno sempre nella schermata */
+  --w:max(190px,min(76vw,330px,calc((100svh - 250px) * .716)));
   position:relative;margin:2rem 0 1.6rem;width:var(--w);aspect-ratio:63/88;
-  perspective:1100px;
+  perspective:1100px;container-type:inline-size;
 }
 .tavolo::after{ /* ombra sul tavolo */
   content:"";position:absolute;left:10%;right:10%;bottom:-9%;height:9%;
@@ -121,7 +122,7 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
 .dorso .logo{position:absolute;left:50%;top:47%;width:30%;transform:translate(-50%,-50%);
   filter:drop-shadow(0 0 6px rgba(220,190,255,.9)) drop-shadow(0 0 18px rgba(150,100,255,.7))}
 .dorso .scritta{position:absolute;left:0;right:0;bottom:10%;text-align:center;
-  font:400 clamp(1.1rem,5vw,1.35rem)/1 "Rubik Burned",sans-serif;letter-spacing:.08em;color:#efe6ff;opacity:.9;text-shadow:0 0 10px rgba(190,140,255,.8)}
+  font:400 max(.75rem,6.5cqw)/1 "Rubik Burned",sans-serif;letter-spacing:.08em;color:#efe6ff;opacity:.9;text-shadow:0 0 10px rgba(190,140,255,.8)}
 
 /* --- fronte --- */
 .fronte{
@@ -131,20 +132,20 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
     radial-gradient(ellipse at 50% 0%,rgba(200,150,255,.35),transparent 60%),
     linear-gradient(165deg,#5a32b0 0%,#3a1d80 45%,#2a145e 100%);
 }
-.intro{margin:0 0 6%;text-align:center;font:italic 400 clamp(.85rem,3.6vw,1.05rem)/1.3 "Source Sans 3",sans-serif;color:#f1e8ff;text-shadow:0 0 10px rgba(200,160,255,.6)}
+.intro{margin:0 0 6%;text-align:center;font:italic 400 max(.6rem,5.1cqw)/1.3 "Source Sans 3",sans-serif;color:#f1e8ff;text-shadow:0 0 10px rgba(200,160,255,.6)}
 .ritratto{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;
   box-shadow:0 0 0 2px rgba(240,225,255,.95),0 0 14px 2px rgba(200,150,255,.8),inset 0 0 20px rgba(0,0,0,.25)}
 .ritratto img{display:block;width:100%;height:100%;object-fit:cover}
 .ritratto::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 25px rgba(60,20,120,.35)}
 .riga{width:100%;height:2px;margin:6% 0 4%;border-radius:2px;
   background:linear-gradient(90deg,transparent,#e9dbff 15%,#b38cff 50%,#e9dbff 85%,transparent);box-shadow:0 0 8px rgba(200,160,255,.9)}
-.nome.lungo{font-size:clamp(1.15rem,5.6vw,1.6rem)}
+.nome.lungo{font-size:max(.8rem,7.75cqw)}
 .titolo{display:flex;align-items:center;justify-content:center;gap:.45em;max-width:100%}
-.titolo img{height:clamp(1.6rem,7.5vw,2.1rem);width:auto;flex:none;filter:drop-shadow(0 0 5px rgba(200,160,255,.9))}
-.nome{margin:0;text-align:left;font:700 clamp(1.5rem,7.2vw,2rem)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.01em;
+.titolo img{height:max(1rem,10.2cqw);width:auto;flex:none;filter:drop-shadow(0 0 5px rgba(200,160,255,.9))}
+.nome{margin:0;text-align:left;font:700 max(.95rem,9.7cqw)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.01em;
   background:linear-gradient(90deg,#d7c3ff,#ffffff 50%,#c2e6ff);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 6px rgba(190,140,255,.7))}
-.fonte{margin:auto 0 0;padding-top:.6em;text-align:center;font:400 clamp(.74rem,3vw,.88rem)/1.3 "Source Sans 3",sans-serif;color:#e2d6fc;letter-spacing:.01em}
+.fonte{margin:auto 0 0;padding-top:.6em;text-align:center;font:400 max(.55rem,4.25cqw)/1.3 "Source Sans 3",sans-serif;color:#e2d6fc;letter-spacing:.01em}
 
 /* ---------- Pulsante ---------- */
 .pesca{
@@ -158,10 +159,20 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
 .pesca:active{transform:translateY(1px) scale(.98)}
 .pesca:disabled{opacity:.6;cursor:default}
 .pesca:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.caffe{display:inline-flex;align-items:center;gap:.55rem;margin:.9rem 0 0;padding:.5rem 1.1rem;border-radius:999px;background:#f4efff;color:#1d1433;text-decoration:none;
+  font:600 .95rem/1 Oswald,sans-serif;letter-spacing:.03em;box-shadow:0 0 0 2px #8e72c8,0 0 16px rgba(142,114,200,.45);transition:transform .15s,box-shadow .2s}
+.caffe:hover{transform:translateY(-1px);box-shadow:0 0 0 2px #b79cff,0 0 22px rgba(170,130,255,.6)}
+.caffe:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.caffe svg{width:1.05rem;height:1.05rem;flex:none}
 .nota{margin:.3rem 1rem 0;font-size:.8rem;opacity:.55;text-align:center;min-height:1.2em}
 .piede{margin-top:auto;padding:2rem 1rem 1.2rem;font:400 .74rem/1.5 "Source Sans 3",sans-serif;color:#8f86a8;text-align:center;max-width:30rem}
 .piede a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 
+@media (max-height:560px){
+  h1{margin-top:.4rem;font-size:1.8rem}
+  .sotto{display:none}
+  .tavolo{margin:1rem 0 1.1rem;--w:max(140px,min(76vw,330px,calc((100svh - 175px) * .716)))}
+}
 @media (prefers-reduced-motion:reduce){
   .giro,.giro.lungo{transition-duration:.01s}
   .dorso::before,.dorso .ruota,.dorso .stella{animation:none}
@@ -206,6 +217,7 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
 
 <button class="pesca" id="pesca" type="button">Pesca la carta</button>
 <p class="nota" id="nota"></p>
+<a class="caffe" href="https://www.paypal.com/paypalme/betocap?locale.x=it_IT&amp;country.x=IT" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg><span data-t="caffe">Offrimi un caffè &lt;3</span></a>
 
 <p class="piede" data-t="piede">Soul Draft è un contenuto amatoriale non ufficiale, non approvato né sponsorizzato da Wizards of the Coast. Compatibile con la 5.5e (edizione 2024).<br>Quest’opera include materiale tratto dal <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer">System Reference Document 5.2.1</a> (“SRD 5.2.1”) di Wizards of the Coast LLC. L’SRD 5.2.1 è concesso in licenza <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International</a>.</p>
 
@@ -225,12 +237,14 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
           intro: 'Benvenuto al mondo,<br>ti sei reincarnato in:',
           piede: 'Soul Draft è un contenuto amatoriale non ufficiale, non approvato né sponsorizzato da Wizards of the Coast. Compatibile con la 5.5e (edizione 2024).<br>Quest’opera include materiale tratto dal <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer">System Reference Document 5.2.1</a> (“SRD 5.2.1”) di Wizards of the Coast LLC. L’SRD 5.2.1 è concesso in licenza <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International</a>.',
           pesca: 'Pesca la carta', ancora: 'Reincarnati di nuovo', coperta: 'Carta coperta', esito: 'Ti sei reincarnato in: ',
-          permesso: 'Senza permesso al movimento, il riflesso si muove da solo.' },
+          permesso: 'Senza permesso al movimento, il riflesso si muove da solo.',
+          caffe: 'Offrimi un caffè &lt;3' },
     en: { sotto: 'Draw a card: fate picks your next life.',
           intro: 'Welcome to the world,<br>you have been reincarnated as:',
           piede: 'Soul Draft is unofficial fan content, not approved or sponsored by Wizards of the Coast. Compatible with 5.5e (2024 Edition).<br>This work includes material from the <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer">System Reference Document 5.2.1</a> (“SRD 5.2.1”) by Wizards of the Coast LLC. The SRD 5.2.1 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International License</a>.',
           pesca: 'Draw the card', ancora: 'Reincarnate again', coperta: 'Face-down card', esito: 'You have been reincarnated as: ',
-          permesso: 'Without motion access, the shine moves on its own.' }
+          permesso: 'Without motion access, the shine moves on its own.',
+          caffe: 'Buy me a coffee &lt;3' }
   };
   let lingua = 'it';
   try { lingua = localStorage.getItem('souldraft-lingua') || ''; } catch(e){}
