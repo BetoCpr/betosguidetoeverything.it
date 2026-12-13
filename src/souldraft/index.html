@@ -138,6 +138,7 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
 .ritratto::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 25px rgba(60,20,120,.35)}
 .riga{width:100%;height:2px;margin:6% 0 4%;border-radius:2px;
   background:linear-gradient(90deg,transparent,#e9dbff 15%,#b38cff 50%,#e9dbff 85%,transparent);box-shadow:0 0 8px rgba(200,160,255,.9)}
+.nome.lungo{font-size:clamp(1.15rem,5.6vw,1.6rem)}
 .titolo{display:flex;align-items:center;justify-content:center;gap:.45em;max-width:100%}
 .titolo img{height:clamp(1.6rem,7.5vw,2.1rem);width:auto;flex:none;filter:drop-shadow(0 0 5px rgba(200,160,255,.9))}
 .nome{margin:0;text-align:left;font:700 clamp(1.5rem,7.2vw,2rem)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.01em;
@@ -247,11 +248,18 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
     lingua = b.dataset.lingua;
     try { localStorage.setItem('souldraft-lingua', lingua); } catch(e){}
     applicaLingua();
+  prepara();
   }));
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // precarica le immagini
-  SPECIE.forEach(s => { const i = new Image(); i.src = 'specie/' + s.immagine; });
+  // precarica solo la prossima carta, non tutte
+  let prossima = -1;
+  function prepara(){
+    if (!SPECIE.length) return;
+    prossima = scegli();
+    const i = new Image(); i.src = 'specie/' + SPECIE[prossima].immagine;
+  }
 
   /* ---------- Pesca ---------- */
   let angolo = 0, scoperta = false, ultima = -1, occupato = false;
@@ -267,7 +275,7 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
     if (!img.src.endsWith(s.immagine)) img.src = 'specie/' + s.immagine;
     const nn = (lingua === 'en' && s.nome_en) || s.nome;
     const m = (lingua === 'en' && s.manuale_en) || s.manuale;
-    img.alt = nn; nome.textContent = nn; manuale.textContent = m;
+    img.alt = nn; nome.textContent = nn; nome.classList.toggle('lungo', nn.length > 14); manuale.textContent = m;
     carta.setAttribute('aria-label', T('esito') + nn + ', ' + m);
   }
   function gira(gradi, lungo){
@@ -281,10 +289,11 @@ h1{margin:1.2rem 0 .3rem;font:400 clamp(2.2rem,8vw,3.2rem)/1 "Rubik Burned",Oswa
     occupato = true; pesca.disabled = true;
     chiediGiroscopio();
     if (scoperta) await gira(180, false);      // torna sul dorso
-    mostra(scegli());
+    mostra(prossima >= 0 ? prossima : scegli());
     if (img.decode) { try { await img.decode(); } catch(e){} }
     await gira(540, true);                      // giro e mezzo, si scopre
     scoperta = true;
+    prepara();
     pesca.textContent = T('ancora');
     occupato = false; pesca.disabled = false;
   }
