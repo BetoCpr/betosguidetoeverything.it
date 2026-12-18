@@ -419,3 +419,4 @@ address{font-style:normal;margin-bottom:.8rem}
 .neve-pulsante:focus-visible { outline: 3px solid #8e72c8; outline-offset: 2px; }
 .neve-pulsante.spenta { background: #fff; color: #5b3cc4; border-color: #5b3cc4; opacity: .75; }
 @media print { .neve, .neve-pulsante { display: none; } }
+.testo .figura-doppia .figura-coppia{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start}
