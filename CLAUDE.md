@@ -70,6 +70,7 @@ Ultimo aggiornamento: 7 dicembre 2026.
   Pubblica dall’11/12/2026: in `webapp.json` (banner `assets/img/holeesheet-banner.webp`, di Beto), nella sitemap, senza `noindex`. Provata su Chrome e iPhone.
   Copiata così com’è come Fu.MBLE (passthrough + ignore in `eleventy.config.js`).
 - `souldraft/`: **Soul Draft** (carta che si gira e mostra una specie a caso, effetto olografico CSS 3D + giroscopio). **Pubblica** dal 13/12/2026 (ok di Daniel): in `webapp.json`, nella sitemap, senza `noindex`; citata nella privacy (salva solo la lingua). Bilingue IT/EN (pulsanti in alto, testi in `TESTI` dentro `index.html`). Specie in `souldraft/specie.js` (nome, nome_en, manuale, manuale_en, immagine; niente numero di pagina, scelta di Daniel), immagini in `souldraft/specie/`. Logo `souldraft/logo.svg` (bianco). Icona e manifest in `souldraft/` (icone di Daniel); banner `assets/img/souldraft-banner.webp`, icona `assets/souldraft-icon.png`. Disclaimer e bandierine come Fu.MBLE. Font della carta in `souldraft/fonts/` (Rubik Burned titolo, Playfair Display nome, Source Sans 3 resto). Passthrough + ignore come Holee Sheet.
+- `assets/neve.js`: **nevicata stagionale** (1/12–6/1, da sola), pulsante ❄ in basso a sinistra per spegnerla (scelta salvata in localStorage, citata nella privacy). Niente neve con “riduci animazioni”. Voluta da Daniel il 18/12/2026.
 - Le **bozze** (`bozza: true`) non vengono pubblicate affatto (preprocessore in `eleventy.config.js`).
 
 ## Grafica (dal PSD `TEMPLATE_SITO.psd` di Beto)

@@ -8,6 +8,23 @@
   if (!inStagione) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  // Pulsante ❄ per spegnere/riaccendere: la scelta resta salvata nel browser.
+  var spenta = false;
+  try { spenta = localStorage.getItem("neve") === "spenta"; } catch (e) {}
+  var pulsante = document.createElement("button");
+  pulsante.type = "button";
+  pulsante.className = "neve-pulsante";
+  pulsante.textContent = "\u2744\uFE0E";
+  document.body.appendChild(pulsante);
+  function aggiornaPulsante() {
+    var testo = spenta ? "Accendi la neve" : "Spegni la neve";
+    pulsante.setAttribute("aria-label", testo);
+    pulsante.title = testo;
+    pulsante.setAttribute("aria-pressed", spenta ? "false" : "true");
+    pulsante.classList.toggle("spenta", spenta);
+  }
+  aggiornaPulsante();
+
   var tela = document.createElement("canvas");
   tela.className = "neve";
   tela.setAttribute("aria-hidden", "true");
@@ -42,7 +59,7 @@
     fiocchi.length = quanti;
   }
 
-  var ultimo = 0, attivo = true;
+  var ultimo = 0, attivo = !spenta;
   function disegna(t) {
     if (!attivo) return;
     var dt = ultimo ? Math.min((t - ultimo) / 16.7, 3) : 1;
@@ -67,12 +84,23 @@
     requestAnimationFrame(disegna);
   }
 
-  // scheda nascosta = niente lavoro
-  document.addEventListener("visibilitychange", function () {
-    attivo = !document.hidden;
-    if (attivo) { ultimo = 0; requestAnimationFrame(disegna); }
+  function avvia() {
+    var prima = attivo;
+    attivo = !spenta && !document.hidden;
+    tela.style.display = spenta ? "none" : "";
+    if (attivo && !prima) { ultimo = 0; requestAnimationFrame(disegna); }
+  }
+
+  pulsante.addEventListener("click", function () {
+    spenta = !spenta;
+    try { localStorage.setItem("neve", spenta ? "spenta" : "accesa"); } catch (e) {}
+    aggiornaPulsante();
+    avvia();
   });
+  // scheda nascosta = niente lavoro
+  document.addEventListener("visibilitychange", avvia);
   window.addEventListener("resize", dimensiona);
   dimensiona();
-  requestAnimationFrame(disegna);
+  tela.style.display = spenta ? "none" : "";
+  if (attivo) requestAnimationFrame(disegna);
 })();
