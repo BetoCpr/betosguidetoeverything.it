@@ -8,7 +8,7 @@ categorie:
 evidenza: false
 immagine: /assets/articoli/reptile-god-slider.jpg
 immagine_alt: La copertina originale di N1 dipinta da Tim Truman, con due uomini lucertola giganti che affrontano un guerriero e un mago sotto un lampo di luce
-bozza: true
+bozza: false
 allegati: []
 ---
 
@@ -70,5 +70,3 @@ Io intanto mi sono iscritto alla pagina. Non si sa mai: il Dio Rettile potrebbe 
 </figure>
 
 E voi? Avete giocato o masterato N1 in passato? [Scrivetemi](/contatti/) e raccontatemelo.
-
-_Fonti: annuncio di Goodman Games riportato da [ICv2](https://icv2.com/articles/news/view/64132/goodman-games-partners-wizards-coast-revive-ad-d-module-d-d-5-5e) e [GeekNative](https://www.geeknative.com/249203/dungeons-dragons-against-the-cult-of-the-reptile-god-returns-for-5-5e/) (17 dicembre 2026), [pagina di pre-lancio su BackerKit](https://www.backerkit.com/c/projects/goodman-games/dungeons-dragons-against-the-cult-of-the-reptile-god/pre-launch), [voce Wikipedia su Against the Cult of the Reptile God](https://en.wikipedia.org/wiki/Against_the_Cult_of_the_Reptile_God)._
