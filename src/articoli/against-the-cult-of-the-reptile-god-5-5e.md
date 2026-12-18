@@ -55,7 +55,7 @@ Il progetto arriverà su **BackerKit a marzo 2027**. Per ora c’è solo la [pag
 
 Non è la prima volta che Goodman Games mette le mani sui classici TSR: con la linea _Original Adventures Reincarnated_ ha già riportato in vita diversi moduli storici, con la ristampa dell’originale accanto alla conversione. N1 segue la stessa strada, ma con un’espansione molto più ambiziosa.
 
-## Il mio punto di vista
+## Cosa ne pensiamo io e Valindra
 
 Il salto da 3 a 14 livelli è la parte più interessante, e anche quella con più incognite. Orlane era nata come un’avventura compatta: un mistero in un villaggio con un finale in un dungeon. Trasformarla in una campagna che accompagna i personaggi fino al 14° livello significa costruirci intorno parecchio materiale nuovo.
 Non sappiamo ancora come sarà gestito: se Orlane resterà il cuore della storia o diventerà solo l’inizio. Aspettiamo di vedere le anteprime durante il crowdfunding.
