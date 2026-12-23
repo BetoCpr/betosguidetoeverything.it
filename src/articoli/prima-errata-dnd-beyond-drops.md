@@ -8,7 +8,7 @@ categorie:
 evidenza: false
 immagine: /assets/articoli/errata-drops-slider.jpg
 immagine_alt: Una vallata verde con un villaggio dai tetti a punta e, sullo sfondo, enormi archi di pietra in rovina
-bozza: true
+bozza: false
 allegati: []
 ---
 
