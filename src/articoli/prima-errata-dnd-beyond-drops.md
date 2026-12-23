@@ -27,7 +27,7 @@ Tradotto: contro gli arcieri funziona ancora. Contro l’orco che ti è già arr
 ## Le altre vittime (e i miracolati)
 
 - **Fey Tormentor** ora bersaglia una sola creatura invece di tre, e l’effetto finisce all’inizio del tuo turno successivo, non più alla fine. Il tormento si fa intimo. In compenso si usa un numero di volte pari al bonus di competenza per riposo lungo, mentre prima era una e basta.
-- **Pack Fighting** saluta il +1 fisso (+2 se anche l’alleato aveva il talento). Ora il bonus ai danni è pari a metà del bonus di competenza, o a tutto il bonus se un alleato entro 1,5 metri dal bersaglio ha lo stesso talento. Occhio però: si arrotonda per difetto, quindi da soli resta +1 fino all’8° livello. Il bullismo di gruppo, finalmente, paga. Ma solo se siete bulli diplomati.
+- **Pack Fighting** saluta il +1 fisso (+2 se anche l’alleato aveva il talento). Ora il bonus ai danni è pari a metà del bonus di competenza, o a tutto il bonus se un alleato entro 1,5 metri dal bersaglio ha lo stesso talento. Occhio però: si arrotonda per difetto, quindi se il talento ce l’hai solo tu resta +1 fino all’8° livello. Il bullismo di gruppo, finalmente, paga. Ma solo se siete bulli diplomati.
 - **Shadow Trapper** passa da 1d4 + modificatore di caratteristica a metà del livello + modificatore. Fino al 5° livello in media ci perdi qualcosina, dal 6° in poi ci guadagni, e al 20° quel d4 lo guardi come le foto delle medie.
 
 ## E poi, in ordine sparso
