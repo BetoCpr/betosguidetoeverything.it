@@ -6,8 +6,8 @@ categorie:
   - D&D Beyond Drops
   - News & Update
 evidenza: false
-immagine: ''
-immagine_alt: ''
+immagine: /assets/articoli/errata-drops-slider.jpg
+immagine_alt: Una vallata verde con un villaggio dai tetti a punta e, sullo sfondo, enormi archi di pietra in rovina
 bozza: true
 allegati: []
 ---
@@ -43,4 +43,6 @@ L’elenco completo è nella pagina dell’errata.
 
 Bella domanda. Per _Chilling Fog_ direi di sì: era troppo forte e andava ridimensionata. Per gli altri dipende dal livello a cui giocate e da quanti amici avete.
 
-Il guaio è fare il confronto. D&D Beyond ha già aggiornato il compendio, quindi le vecchie versioni sono sparite peggio delle pozioni di cura dall’inventario del barbaro. Tocca andare a caccia di vecchi articoli e post in giro per la rete, come archeologi, ma con meno fruste e più schede del browser.
+Il mio problema è un altro: i Drops si pagano con l’abbonamento, e scoprire dopo che un incantesimo era da ritoccare fa un po’ l’effetto del playtest a pagamento. Meglio un’errata oggi che una nebbia rotta per sempre, sia chiaro. Però la prossima volta provatela prima su un nano.
+
+Intanto un consiglio pratico: se al tavolo avete uno di questi talenti o incantesimi, rileggetelo **prima** della sessione. Scoprire che la nebbia si è ristretta mentre il drago prende fiato è un’esperienza formativa, ma breve.
