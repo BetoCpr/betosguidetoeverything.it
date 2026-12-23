@@ -43,4 +43,4 @@ L’elenco completo è nella pagina dell’errata.
 
 Bella domanda. Per _Chilling Fog_ direi di sì: era troppo forte e andava ridimensionata. Per gli altri dipende dal livello a cui giocate e da quanti amici avete.
 
-Il guaio è fare il confronto. D&D Beyond ha già aggiornato il compendio, quindi le vecchie versioni sono sparite peggio delle pozioni di cura dall’inventario del barbaro. Lo ha notato anche [EN World](https://www.enworld.org/threads/d-d-beyond-releases-errata-for-d-d-beyond-drops-content.721836/): tocca andare a caccia di vecchi articoli e post in giro per la rete, come archeologi, ma con meno fruste e più schede del browser.
+Il guaio è fare il confronto. D&D Beyond ha già aggiornato il compendio, quindi le vecchie versioni sono sparite peggio delle pozioni di cura dall’inventario del barbaro. Tocca andare a caccia di vecchi articoli e post in giro per la rete, come archeologi, ma con meno fruste e più schede del browser.
