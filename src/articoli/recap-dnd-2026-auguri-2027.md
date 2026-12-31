@@ -7,7 +7,7 @@ categorie:
 evidenza: true
 immagine: /assets/articoli/recap-2026-festa.jpg
 immagine_alt: Una festa di paese con petali rosa nell’aria, una folla che balla e un orco in giacca blu accolto a braccia aperte
-bozza: true
+bozza: false
 allegati: []
 ---
 
