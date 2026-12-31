@@ -427,6 +427,11 @@ address{font-style:normal;margin-bottom:.8rem}
 .testo .figura-copertine .figura-fila{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:end;justify-items:center}
 .testo .figura-copertine img{width:100%;max-width:160px}
 @media (max-width:600px){.testo .figura-copertine .figura-fila{grid-template-columns:repeat(2,1fr)}}
+/* Immagine quadrata accanto al testo (oroscopo): di fianco su computer, sopra su telefono */
+.testo .figura-segno{float:left;width:44%;margin:.4rem 1.2rem .8rem 0}
+.testo h2:has(+ .figura-segno),.testo .figura-segno ~ h2{clear:both}
+.testo .figura-segno ~ blockquote{overflow:hidden}
+@media (max-width:600px){.testo .figura-segno{float:none;width:100%;max-width:340px;margin:1rem auto}}
 /* Newsletter: riquadro laterale, invito a fine articolo, pagina con il modulo */
 .newsletter{text-align:center}
 .newsletter p{font-size:.95rem;margin:.3rem 0 .8rem}
