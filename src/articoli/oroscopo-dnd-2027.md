@@ -11,15 +11,13 @@ bozza: true
 allegati: []
 ---
 
-L’oroscopo di fine anno lo fanno tutti, quindi lo faccio anch’io. Ne avevo scritto uno carino, una classe per ogni segno, dove andava bene più o meno a tutti e il Barbaro prendeva 10. Poi l’ho fatto rileggere al Sistema, cioè l’intelligenza artificiale che gestisce il dungeon, e me l’ha restituito così.
-
-Se avete letto *Dungeon Crawler Carl* riconoscerete il tipo di umorismo. Se non l’avete letto, sappiate che non ce l’ha con voi in particolare.
+L’oroscopo di fine anno lo fanno tutti, quindi lo faccio anch’io. Ne avevo scritto uno carino, una classe per ogni segno, dove andava bene più o meno a tutti e il Barbaro prendeva 10. Poi l’ho fatto rileggere ai miei Gatti, coloro che gestiscono la mia vita, e l’hanno corretto così.
 
 ## Ariete: Barbaro
 
 <figure class="figura figura-segno"><img src="/assets/articoli/oroscopo-2027-ariete.webp" alt="Un barbaro con elmo dalle corna di ariete che urla impugnando un’ascia infuocata" loading="lazy" width="720" height="720"></figure>
 
-Benvenuto, Ariete. Il Sistema ha aperto la tua scheda e alla voce Intelligenza ha trovato un 8 e una macchia di sugo. Entri nel 2027 già in Ira e senza bussare, come eri entrato nel 2026 e nella cella frigorifera di quel ristorante. In amore usi Attacco irruento, cioè vantaggio per te e vantaggio per chiunque ti risponda, e a giudicare dallo storico ti rispondono benissimo. Sul lavoro tieni presente che l’Ira dura al massimo dieci minuti, mentre la riunione del lunedì ne dura novanta. Gli amici continueranno a invitarti finché esisteranno porte chiuse a chiave.
+Benvenuto, Ariete. Ci siamo sdraiati sulla tua scheda e alla voce Intelligenza abbiamo trovato un 8 e una macchia di sugo, che abbiamo leccato. Entri nel 2027 già in Ira e senza bussare, come eri entrato nel 2026 e nella cella frigorifera di quel ristorante. In amore usi Attacco irruento, cioè vantaggio per te e vantaggio per chiunque ti risponda, e a giudicare dallo storico ti rispondono benissimo. Sul lavoro tieni presente che l’Ira dura al massimo dieci minuti, mentre la riunione del lunedì ne dura novanta. Gli amici continueranno a invitarti finché esisteranno porte chiuse a chiave.
 
 **Voto: 4/10**
 
@@ -27,7 +25,7 @@ Benvenuto, Ariete. Il Sistema ha aperto la tua scheda e alla voce Intelligenza h
 
 <figure class="figura figura-segno"><img src="/assets/articoli/oroscopo-2027-toro.webp" alt="Un guerriero in armatura pesante con elmo cornuto e scudo a testa di toro" loading="lazy" width="720" height="720"></figure>
 
-Potevi avere sangue di drago, un patto con gli abissi o la facoltà di diventare un orso, e hai scelto quello con la spada. Il Sistema ti rispetta, un po’ come si rispetta un termosifone. In amore Azione impetuosa ti permette di dichiararti due volte nello stesso turno, però con le regole 2024 l’azione in più non vale per la Magia, quindi quella dovrà mettercela l’altra persona. In ufficio avrai più attacchi che scadenze e li userai tutti sulla stampante.
+Potevi avere sangue di drago, un patto con gli abissi o la facoltà di diventare un orso, e hai scelto quello con la spada. Noi Gatti ti rispettiamo come rispettiamo il termosifone, e detto da noi è tanto. In amore Azione impetuosa ti permette di dichiararti due volte nello stesso turno, però con le regole 2024 l’azione in più non vale per la Magia, quindi quella dovrà mettercela l’altra persona. In ufficio avrai più attacchi che scadenze e li userai tutti sulla stampante.
 
 **Voto: 6/10**, come a scuola
 
@@ -35,7 +33,7 @@ Potevi avere sangue di drago, un patto con gli abissi o la facoltà di diventare
 
 <figure class="figura figura-segno"><img src="/assets/articoli/oroscopo-2027-gemelli.webp" alt="Due bardi identici, uno con il liuto e uno con la spada, avvolti da una scia di note" loading="lazy" width="720" height="720"></figure>
 
-Sì, hai Carisma 20. Ce l’hai detto tu, in rima, mentre gli altri cercavano di finire il riposo lungo. Nel 2027 proverai a sedurre un drago, una porta e il commercialista, e con la porta andrà sorprendentemente bene. Una relazione però non è una prova di Inganno, soprattutto se dall’altra parte c’è qualcuno con maestria in Intuizione. Agli amici regalerai la tua Ispirazione bardica e loro falliranno il tiro salvezza di due punti, moriranno malissimo e si ricorderanno del dado in macchina, tornando a casa. Il Sistema potrebbe mandare un promemoria, ma preferisce guardare.
+Sì, hai Carisma 20. Ce l’hai detto tu, in rima, mentre gli altri cercavano di finire il riposo lungo. Nel 2027 proverai a sedurre un drago, una porta e il commercialista, e con la porta andrà sorprendentemente bene. Una relazione però non è una prova di Inganno, soprattutto se dall’altra parte c’è qualcuno con maestria in Intuizione. Agli amici regalerai la tua Ispirazione bardica e loro falliranno il tiro salvezza di due punti, moriranno malissimo e si ricorderanno del dado in macchina, tornando a casa. Noi potremmo avvisarli, ma preferiamo guardare dallo schienale del divano.
 
 **Voto: 5/10**
 
@@ -53,7 +51,7 @@ Nessuno voleva fare il Chierico. Nemmeno tu, ma alla sessione zero sei arrivato 
 
 <figure class="figura figura-segno"><img src="/assets/articoli/oroscopo-2027-leone.webp" alt="Un paladino in armatura dorata con accanto un leone di luce" loading="lazy" width="720" height="720"></figure>
 
-La tua aura si vede a tre isolati, il che è strano, perché da regolamento è invisibile e arriva a tre metri. In amore hai giurato solennemente e, incredibile, mantieni, anche se lo fai presente ogni venti minuti. Gli amici ti stanno vicino per il bonus ai tiri salvezza. Abbiamo chiesto se ci fosse un secondo motivo e hanno cambiato argomento. Sul lavoro vorresti una Punizione divina a ogni colpo, ma nel 2024 è diventata un incantesimo da azione bonus e ne fai una per turno. Sappiamo che non l’hai superata, abbiamo ricevuto le tue lettere.
+La tua aura si vede a tre isolati, il che è strano, perché da regolamento è invisibile e arriva a tre metri. In amore hai giurato solennemente e, incredibile, mantieni, anche se lo fai presente ogni venti minuti. Gli amici ti stanno vicino per il bonus ai tiri salvezza. Abbiamo chiesto se ci fosse un secondo motivo e hanno cambiato argomento. Sul lavoro vorresti una Punizione divina a ogni colpo, ma nel 2024 è diventata un incantesimo da azione bonus e ne fai una per turno. Sappiamo che non l’hai superata, abbiamo ricevuto le tue lettere e ci abbiamo dormito sopra.
 
 **Voto: 7/10**, più il modificatore di Carisma, se proprio insisti
 
@@ -61,7 +59,7 @@ La tua aura si vede a tre isolati, il che è strano, perché da regolamento è i
 
 <figure class="figura figura-segno"><img src="/assets/articoli/oroscopo-2027-vergine.webp" alt="Un mago incappucciato con il bastone, circondato da libri e sfere fluttuanti" loading="lazy" width="720" height="720"></figure>
 
-Alle sette del mattino hai già preparato gli incantesimi della giornata, e sono quelli sbagliati. In amore procedi con metodo e leggi anche le note a margine, che hai scritto tu e che ti danno ragione. Gli amici sono pochi e scelti. Erano di più prima della Palla di fuoco in corridoio, quando avevi garantito che ci stavano tutti, e tecnicamente ci stavano. Sul lavoro apprezzano la tua pazienza, l’unica cosa che hai più alta dei libri che ti porti dietro. Quanto ai punti ferita, un gatto ben motivato resta un pericolo.
+Alle sette del mattino hai già preparato gli incantesimi della giornata, e sono quelli sbagliati. In amore procedi con metodo e leggi anche le note a margine, che hai scritto tu e che ti danno ragione. Gli amici sono pochi e scelti. Erano di più prima della Palla di fuoco in corridoio, quando avevi garantito che ci stavano tutti, e tecnicamente ci stavano. Sul lavoro apprezzano la tua pazienza, l’unica cosa che hai più alta dei libri che ti porti dietro. Quanto ai punti ferita, uno qualsiasi di noi, se motivato, ti stende.
 
 **Voto: 6/10**
 
@@ -87,7 +85,7 @@ Osservi, aspetti, colpisci. Più che altro aspetti, perché senza vantaggio o se
 
 <figure class="figura figura-segno"><img src="/assets/articoli/oroscopo-2027-sagittario.webp" alt="Un ranger in verde che tende l’arco su un ramo, con un gufo alle spalle" loading="lazy" width="720" height="720"></figure>
 
-Abbiamo indetto una riunione per capire che cosa fai. È emerso che lanci il Marchio del cacciatore, ti concentri sul Marchio del cacciatore e poi sposti il Marchio del cacciatore. Al livello 20, dopo anni di carriera, il suo dado passa da un d6 a un d10, e qui in ufficio qualcuno si è commosso. In amore lascialo perdere: dura un’ora, ti aiuta a ritrovare la persona marchiata e un giudice lo chiamerebbe in un altro modo. Il gruppo si affida a te per non perdersi. Ha anche il telefono, ma non sa come dirtelo.
+Abbiamo indetto una riunione per capire che cosa fai. È emerso che lanci il Marchio del cacciatore, ti concentri sul Marchio del cacciatore e poi sposti il Marchio del cacciatore. Al livello 20, dopo anni di carriera, il suo dado passa da un d6 a un d10, e uno di noi si è commosso, oppure era una palla di pelo. In amore lascialo perdere: dura un’ora, ti aiuta a ritrovare la persona marchiata e un giudice lo chiamerebbe in un altro modo. Il gruppo si affida a te per non perdersi. Ha anche il telefono, ma non sa come dirtelo.
 
 **Voto: 3/10**
 
@@ -113,18 +111,18 @@ Il tuo talento è innato. Lo dici spesso, di solito mentre qualcosa va a fuoco. 
 
 <figure class="figura figura-segno"><img src="/assets/articoli/oroscopo-2027-pesci.webp" alt="Un warlock con una lanterna viola tra due pesci spettrali" loading="lazy" width="720" height="720"></figure>
 
-Hai firmato al livello 1 e scoprirai con chi al livello 3. Il Sistema di contratti orrendi se ne intende, li scrive, e davanti al tuo ha preso appunti. Qualcosa dagli abissi ti sussurra tre consigli per il 2027: bevi più acqua, chiama tua madre, spezza il Terzo Sigillo. I primi due sono buoni. In amore leggi le clausole, comprese quelle che si muovono. Sul lavoro hai due slot, li finisci entro le nove e un quarto e vai avanti a deflagrazione occulta fino alle sei. Per tornare in gioco ti basta un riposo breve, e infatti ne chiedi uno ogni volta che si apre una porta.
+Hai firmato al livello 1 e scoprirai con chi al livello 3. Noi di contratti orrendi ce ne intendiamo, ne abbiamo uno con Beto, e davanti al tuo abbiamo preso appunti. Qualcosa dagli abissi ti sussurra tre consigli per il 2027: bevi più acqua, chiama tua madre, spezza il Terzo Sigillo. I primi due sono buoni. In amore leggi le clausole, comprese quelle che si muovono. Sul lavoro hai due slot, li finisci entro le nove e un quarto e vai avanti a deflagrazione occulta fino alle sei. Per tornare in gioco ti basta un riposo breve, e infatti ne chiedi uno ogni volta che si apre una porta.
 
 **Voto: 9/10**. Ce l’ha chiesto il tuo patrono, con una certa insistenza
 
 ## Ofiuco: Artefice
 
-Il tredicesimo segno, quello che lo zodiaco si dimentica, per la classe che il Manuale del Giocatore si è dimenticato. Ti hanno messo in un altro libro, da comprare a parte. Il Sistema non ha previsioni per te perché il modulo non prevedeva la tua casella, però ha visto che te ne stai già costruendo una.
+Il tredicesimo segno, quello che lo zodiaco si dimentica, per la classe che il Manuale del Giocatore si è dimenticato. Ti hanno messo in un altro libro, da comprare a parte. Non abbiamo previsioni per te, però abbiamo visto che costruisci cose e ci servirebbe una scatola.
 
 **Voto: non pervenuto**
 
 ## Reclami
 
-Io al Barbaro avevo dato 10, ci tengo a dirlo. Se il vostro segno è stato trattato male potete lamentarvi [dalla pagina contatti](/contatti/), leggo tutto. Il Sistema invece i reclami li legge ad alta voce agli altri.
+Io al Barbaro avevo dato 10, ci tengo a dirlo. Se il vostro segno è stato trattato male potete lamentarvi [dalla pagina contatti](/contatti/), leggo tutto. I Gatti invece i reclami li buttano giù dal tavolo, uno alla volta, guardandovi negli occhi.
 
 Buon 2027, e tirate bene.
