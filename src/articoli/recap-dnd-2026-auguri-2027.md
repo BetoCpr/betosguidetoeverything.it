@@ -13,7 +13,7 @@ allegati: []
 
 Ultimo dell’anno, quindi mi tocca il riassunto. Lo fanno tutti e non vedo perché dovrei salvarmi proprio io, che oltretutto questo blog l’ho riaperto da neanche un mese.
 
-La scusa me l’ha data [il pezzo di fine anno di Christian Hoffer su EN World](https://www.enworld.org/threads/the-year-that-was-in-dungeons-dragons.721934/), che vi consiglio se masticate l’inglese. Lui dice che per D&D il 2026 è stato un buon anno. Io dico più o meno di sì, con un paio di “però” che trovate più sotto.
+Per D&D è stato un buon anno? Secondo me più o meno sì, con un paio di “però” che trovate più sotto.
 
 ## Quanta roba è uscita
 
