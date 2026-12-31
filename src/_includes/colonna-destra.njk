@@ -11,6 +11,13 @@
     <button class="bio-altro" type="button" aria-expanded="false" aria-controls="bio-testo">Continua a leggere</button>
     {%- include "social.njk" %}
   </section>
+  {%- if newsletter.modulo and not nascondiNewsletter %}
+  <section class="newsletter">
+    <h2 class="titoletto">Newsletter</h2>
+    <p>Un’email quando esce un nuovo articolo. Niente spam.</p>
+    <a class="pill-paypal" href="/newsletter/">Iscriviti</a>
+  </section>
+  {%- endif %}
   <section class="categorie">
     <h2 class="titoletto">Categorie</h2>
     <ul>

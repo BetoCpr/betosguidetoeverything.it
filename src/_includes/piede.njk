@@ -14,6 +14,7 @@
       <h2 class="titoletto">Link veloci</h2>
       <ul class="link-veloci">
         {%- for v in sito.menu %}<li><a href="{{ v.url }}">{{ v.testo }}</a></li>{% endfor %}
+        {% if newsletter.modulo %}<li><a href="/newsletter/">Newsletter</a></li>{% endif %}
         <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </section>

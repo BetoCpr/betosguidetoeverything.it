@@ -427,3 +427,10 @@ address{font-style:normal;margin-bottom:.8rem}
 .testo .figura-copertine .figura-fila{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:end;justify-items:center}
 .testo .figura-copertine img{width:100%;max-width:160px}
 @media (max-width:600px){.testo .figura-copertine .figura-fila{grid-template-columns:repeat(2,1fr)}}
+/* Newsletter: riquadro laterale, invito a fine articolo, pagina con il modulo */
+.newsletter{text-align:center}
+.newsletter p{font-size:.95rem;margin:.3rem 0 .8rem}
+.newsletter-fine{margin:2rem 0 1rem;padding:1.4rem;background:var(--soft);border-radius:.6rem;text-align:center}
+.newsletter-fine p{margin:0 0 .9rem}
+.newsletter-modulo{margin:1.5rem 0;min-height:8rem}
+.newsletter-nota{font-size:.9rem;color:var(--muted)}

@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Newsletter
+description: Un’email quando esce un nuovo articolo su Beto’s Guide to Everything. Niente spam, ti cancelli quando vuoi.
+permalink: "{{ '/newsletter/' if newsletter.modulo else false }}"
+eleventyExcludeFromCollections: true
+nascondiNewsletter: true
+---
+<h1 class="pagina-titolo">Newsletter</h1>
+<p>Lascia la tua email e ti scrivo quando esce un nuovo articolo. Tutto qui: niente spam, niente offerte imperdibili, e ti cancelli quando vuoi con il link in fondo a ogni messaggio.</p>
+<div class="newsletter-modulo">
+  <div style="text-align:left" class="sender-form-field" data-sender-form-id="{{ newsletter.modulo }}"></div>
+  <p class="newsletter-nota">Non vedi il modulo? <a href="https://stats.sender.net/forms/{{ newsletter.modulo }}/view" target="_blank" rel="noopener">Aprilo da qui</a>.</p>
+  <noscript><p class="avviso">Per il modulo serve JavaScript. In alternativa scrivimi a <a href="mailto:{{ contatti.email }}">{{ contatti.email }}</a> e ti aggiungo io.</p></noscript>
+</div>
+<p class="newsletter-nota">Dopo l’iscrizione ti arriva un’email con un link da cliccare per confermare. Se non la vedi, guarda nello spam. Il modulo e gli invii sono gestiti da Sender: i dettagli sono nell’<a href="/privacy/">informativa sulla privacy</a>.</p>
+{#- Lo script di Sender si carica solo in questa pagina, non nel resto del sito (vedi privacy) #}
+<script>
+(function(s,e,n,d,er){s['Sender']=er;s[er]=s[er]||function(){(s[er].q=s[er].q||[]).push(arguments)},s[er].l=1*new Date();s[er].on=function(event,callback){s[er].listeners=s[er].listeners||{};(s[er].listeners[event]=s[er].listeners[event]||[]).push(callback)};var a=e.createElement(n),m=e.getElementsByTagName(n)[0];a.async=1;a.src=d;m.parentNode.insertBefore(a,m)})(window,document,'script','https://cdn.sender.net/accounts_resources/universal.js','sender');
+sender('{{ newsletter.account }}')
+</script>
