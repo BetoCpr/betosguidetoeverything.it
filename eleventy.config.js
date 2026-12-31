@@ -150,6 +150,40 @@ export default function (eleventyConfig) {
     return righe.join("\n");
   });
 
+  // Anteprime dei video YouTube: scaricate durante la build e servite dal nostro sito,
+  // così la pagina continua a non contattare YouTube finché non si preme play (vedi privacy).
+  // Se il download non riesce resta il riquadro viola di sempre: la build non si blocca.
+  const YT_IMG = process.env.YT_IMG_BASE || "https://i.ytimg.com/vi";
+  const anteprimeYt = new Map();
+  async function anteprimaYt(id) {
+    for (const nome of ["maxresdefault", "hqdefault"]) {
+      try {
+        const r = await fetch(`${YT_IMG}/${id}/${nome}.jpg`, { signal: AbortSignal.timeout(8000) });
+        if (!r.ok) continue;
+        const url = `/assets/video/${id}.jpg`;
+        const dest = path.join("_site", url);
+        mkdirSync(path.dirname(dest), { recursive: true });
+        await sharp(Buffer.from(await r.arrayBuffer()))
+          .resize(1280, 720, { fit: "cover", withoutEnlargement: true })
+          .jpeg({ quality: 78, mozjpeg: true }).toFile(dest);
+        return url;
+      } catch { /* si prova la misura successiva */ }
+    }
+    console.warn(`[video] anteprima non disponibile per ${id}`);
+    return null;
+  }
+  eleventyConfig.addTransform("anteprimeVideo", async function (html) {
+    if (!String(this.page.outputPath || "").endsWith(".html")) return html;
+    const re = /<div class="video-yt" data-yt="([\w-]{6,20})">/g;
+    for (const id of new Set([...html.matchAll(re)].map((m) => m[1]))) {
+      if (!anteprimeYt.has(id)) anteprimeYt.set(id, anteprimaYt(id));
+      const url = await anteprimeYt.get(id);
+      if (url) html = html.replaceAll(`<div class="video-yt" data-yt="${id}">`,
+        `<div class="video-yt con-anteprima" data-yt="${id}" style="background-image:url(${url})">`);
+    }
+    return html;
+  });
+
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
     markdownTemplateEngine: "njk",
