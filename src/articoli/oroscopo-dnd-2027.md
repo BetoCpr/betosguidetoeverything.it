@@ -8,7 +8,7 @@ evidenza: false
 immagine: /assets/articoli/oroscopo-2027-copertina.jpg
 immagine_alt: Una druida del Circolo delle Stelle con gli occhi luminosi tende la mano verso un cielo stellato
 immagine_fuoco: 10% 50%
-bozza: true
+bozza: false
 allegati: []
 ---
 
