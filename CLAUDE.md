@@ -32,12 +32,17 @@ Ultimo aggiornamento: 7 dicembre 2026.
   (“Sign In Using Access Token”, permesso Contents read/write solo su questo repo). Il pulsante “Sign In with GitHub” non funziona: non c’è un servizio OAuth.
 - **Modulo contatti**: Web3Forms, la chiave (pubblica per natura) è in `src/_data/contatti.json` → `chiave_modulo`.
   I messaggi arrivano a beto.caprera@gmail.com. Gratis fino a 250 messaggi al mese.
+- **Newsletter**: Sender (sender.net, piano gratuito: 2.500 iscritti, 15.000 email al mese), pagina `/newsletter/`, dati in
+  `src/_data/newsletter.json` (se `modulo` è vuoto, pagina e riquadri spariscono dal sito). Doppia conferma attiva. Lo script di Sender
+  si carica **solo** in `/newsletter/`: lo dichiara la privacy, non spostarlo in `base.njk`. L’invio a ogni articolo è manuale, da Sender.
+- **Video YouTube**: la build scarica le anteprime in `/assets/video/` (transform in `eleventy.config.js`); la pagina non deve mai
+  richiamare immagini da YouTube (privacy). Senza rete resta il riquadro viola.
 
 ## Dominio, DNS e posta — attenzione
 
 - Dominio registrato su **OVH**. DNS gestiti da **Cloudflare** (nameserver `indie.ns.cloudflare.com`, `johnathan.ns.cloudflare.com`). DNSSEC disattivato.
 - Posta **info@betosguidetoeverything.it** su OVH (Zimbra). Su Cloudflare **non vanno toccati** questi record:
-  4 MX `mx0/mx1/mx2/mx3.mail.ovh.net` (priorità 1/5/50/100), TXT SPF `v=spf1 include:mx.ovh.com ~all`,
+  4 MX `mx0/mx1/mx2/mx3.mail.ovh.net` (priorità 1/5/50/100), TXT SPF `v=spf1 include:mx.ovh.com include:sendersrv.com ~all` (uno solo: OVH + Sender), CNAME `sender._domainkey` (DKIM di Sender, DNS only),
   SRV `_autodiscover._tcp`, i due CNAME DKIM `ovhmo-selector-1._domainkey` e `ovhmo-selector-2._domainkey`
   (devono restare **DNS only, nuvola grigia**), TXT `_dmarc` (`p=none`).
 - La zona DNS su OVH non conta più: si modifica solo su Cloudflare.
@@ -51,7 +56,7 @@ Ultimo aggiornamento: 7 dicembre 2026.
   **Risorse** nel menu = categoria “Risorse & Homebrew”.
 - `compendio/*.md` pagine del Compendio 5.5e (tabelle raggruppate per `gruppo`, colonne con titolo configurabile);
   `compendio/index.njk` indice.
-- `contatti/` modulo + pagina “grazie”; `cerca.njk` ricerca; `privacy.njk` informativa (art. 13 GDPR, aggiornata il 12/12/2026: statistiche Cloudflare Web Analytics, dati salvati da Fu.MBLE e Holee Sheet);
+- `contatti/` modulo + pagina “grazie”; `cerca.njk` ricerca; `privacy.njk` informativa (art. 13 GDPR, aggiornata il 31/12/2026: newsletter con Sender, statistiche Cloudflare Web Analytics, dati salvati da Fu.MBLE e Holee Sheet);
   `web-app.njk`; `404.njk`.
 - `sitemap.njk` → `/sitemap.xml` (indirizzo da dare a Google Search Console) e `robots.njk` → `/robots.txt`.
   Le pagine escluse dalle raccolte (indici di articoli e compendio, privacy, categorie) sono aggiunte a mano nella sitemap:
