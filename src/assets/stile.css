@@ -420,3 +420,7 @@ address{font-style:normal;margin-bottom:.8rem}
 .neve-pulsante.spenta { background: #fff; color: #5b3cc4; border-color: #5b3cc4; opacity: .75; }
 @media print { .neve, .neve-pulsante { display: none; } }
 .testo .figura-doppia .figura-coppia{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start}
+/* Fila di copertine negli articoli (4 su computer, 2 su telefono) */
+.testo .figura-copertine .figura-fila{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:end;justify-items:center}
+.testo .figura-copertine img{width:100%;max-width:160px}
+@media (max-width:600px){.testo .figura-copertine .figura-fila{grid-template-columns:repeat(2,1fr)}}
