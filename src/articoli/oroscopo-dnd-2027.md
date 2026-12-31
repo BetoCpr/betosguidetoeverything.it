@@ -1,17 +1,20 @@
 ---
 title: 'L’oroscopo D&D del 2027'
 description: 'Un segno, una classe e pochissima pietà: le previsioni per il 2027 di chi gioca a D&D 5.5e, dal Barbaro dell’Ariete al Warlock dei Pesci.'
-date: 2026-12-31
+date: 2027-01-01
 categorie:
   - News & Update
 evidenza: false
-immagine: /assets/articoli/oroscopo-2027-slider.jpg
-immagine_alt: Cinque segni dell’oroscopo affiancati, da sinistra barbaro, mago, paladino, druido e stregone
+immagine: /assets/articoli/oroscopo-2027-copertina.jpg
+immagine_alt: Una druida del Circolo delle Stelle con gli occhi luminosi tende la mano verso un cielo stellato
+immagine_fuoco: 10% 50%
 bozza: true
 allegati: []
 ---
 
 L’oroscopo di fine anno lo fanno tutti, quindi lo faccio anch’io. Ne avevo scritto uno carino, una classe per ogni segno, dove andava bene più o meno a tutti e il Barbaro prendeva 10. Poi l’ho fatto rileggere ai miei Gatti, coloro che gestiscono la mia vita, e l’hanno corretto così.
+
+<figure class="figura"><img src="/assets/articoli/oroscopo-2027-gatti.webp" alt="Tre gatti sdraiati su una coperta bordeaux: un siamese, un gatto nero e un gatto grigio che guarda storto" width="1600" height="759"><figcaption>I veri autori dell’articolo. Da sinistra: Valindra, Halaster e Zephyros.</figcaption></figure>
 
 ## Ariete: Barbaro
 

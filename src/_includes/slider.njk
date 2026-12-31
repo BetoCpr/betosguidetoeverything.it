@@ -4,7 +4,7 @@
   <div class="slider-binario" tabindex="0">
     {%- for a in slide %}
     <a class="slide" href="{{ a.url }}" aria-roledescription="slide" aria-label="{{ loop.index }} di {{ slide.length }}: {{ a.data.title }}">
-      {%- if a.data.immagine %}<img src="{{ a.data.immagine }}" alt="" {% if not loop.first %}loading="lazy"{% endif %}>{% endif %}
+      {%- if a.data.immagine %}<img src="{{ a.data.immagine }}" alt="" {% if a.data.immagine_fuoco %}style="object-position:{{ a.data.immagine_fuoco }}" {% endif %}{% if not loop.first %}loading="lazy"{% endif %}>{% endif %}
       <span class="slide-testo">
         <span class="slide-etichetta">{{ "Ultimo articolo" if loop.first else "In evidenza" }}</span>
         <span class="slide-titolo">{{ a.data.title }}</span>

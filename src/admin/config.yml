@@ -42,6 +42,7 @@ collections:
       - { name: evidenza, label: In evidenza nello slider della home, widget: boolean, default: false, required: false }
       - { name: immagine, label: Immagine di copertina, widget: image, required: false }
       - { name: immagine_alt, label: Descrizione dell’immagine, widget: string, required: false }
+      - { name: immagine_fuoco, label: "Punto da tenere visibile nella copertina (es. 10% 50%)", widget: string, required: false }
       - { name: bozza, label: Bozza (non pubblicare ancora), widget: boolean, default: false, required: false }
       - { name: body, label: Testo, widget: markdown }
       - name: allegati

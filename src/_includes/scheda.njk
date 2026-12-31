@@ -2,7 +2,7 @@
 <article class="scheda{% if grande %} scheda-grande{% endif %}">
   <a class="scheda-img" href="{{ a.url }}" tabindex="-1" aria-hidden="true">
     {%- if a.data.immagine %}
-    <img src="{{ a.data.immagine }}" alt="" loading="lazy">
+    <img src="{{ a.data.immagine }}" alt="" {% if a.data.immagine_fuoco %}style="object-position:{{ a.data.immagine_fuoco }}" {% endif %}loading="lazy">
     {%- else %}
     <span class="segnaposto"><img src="/assets/img/logo-testata.webp" alt=""></span>
     {%- endif %}
