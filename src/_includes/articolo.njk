@@ -24,6 +24,12 @@ tipo: articolo
   </section>
   {%- endif %}
 </article>
+{%- if profilo.gruppo %}
+<aside class="newsletter-fine gruppo-fine">
+  <p>Hai qualcosa da dire? Ne parliamo nel gruppo Facebook.</p>
+  <a class="pulsante pulsante-pieno" href="{{ profilo.gruppo }}" target="_blank" rel="noopener">Entra nel gruppo</a>
+</aside>
+{%- endif %}
 {%- if newsletter.modulo %}
 <aside class="newsletter-fine">
   <p>Ti è piaciuto? Ti scrivo io quando esce il prossimo.</p>
